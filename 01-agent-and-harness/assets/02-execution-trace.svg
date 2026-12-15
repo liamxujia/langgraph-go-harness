@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="342" viewBox="0 0 576 342" role="img">
+  <title lang="zh-CN">一次成功修复的执行记录</title>
+  <title lang="en">Execution trace for one successful repair</title>
+  <title lang="ru">Запись о успешном исправлении</title>
+  <title lang="de">Protokoll einer erfolgreichen Reparaturaktion</title>
+  <title lang="ja">一回の成功した修復実行記録</title>
+  <title lang="fr">Enregistrement d'une réparation réussie</title>
+  <title lang="es">Registro de ejecución de una reparación exitosa</title>
+  <title lang="it">Registro dell’esecuzione di una correzione riuscita</title>
+  <title lang="pt">Registro de execução de uma correção bem-sucedida</title>
+  <title lang="pl">Zapis sukcesu naprawy</title>
+  <title lang="nl">Het verslag van een succesvolle reparatie</title>
+  <title lang="cs">Záznam o úspěšné opravě</title>
+  <title lang="tr">Bir kez başarılı onarım işlem kaydı</title>
+  <title lang="id">Catatan pelaksanaan perbaikan yang berhasil</title>
+  <title lang="vi">Hồ sơ thực hiện việc khắc phục thành công một lần</title>
+  <title lang="ko">한 번 성공적인 수정 작업 기록</title>
+  <title lang="sv">En logg över en framgångsrik reparation.</title>
+  <title lang="ar">سجل تنفيذ الإصلاح الناجح مرة واحدة</title>
+  <title lang="uk">Запис успішного відновлення</title>
+  <title lang="ro">Înregistrarea unei reparații reușite</title>
+  <title lang="fa">سوابق اجرای یک تعمیر موفق</title>
+  <title lang="hu">Egy sikeres helyreállítási esemény részletei</title>
+  <title lang="da">Log over en vellykket reparation</title>
+  <title lang="el">Αναλυτική καταγραφή μιας επιτυχημένης διαδικασίας επισκευής.</title>
+  <desc lang="zh-CN">左列是第一次模型生成、写入和失败测试；失败输出从右侧传入第二次模型调用。右列修改代码、写入、测试通过并完成。</desc>
+  <desc lang="en">The left column shows the first model call, write, and failing test. The model call in the right column receives the current source and failure output. It revises the code, the builder writes it, and the test passes.</desc>
+  <desc lang="ru">В левой колонке указаны результаты первого вызова модели: генерация, запись данных и ошибки. Ошибки отображаются справа, что позволяет провести второй вызов модели. В правой колонке указаны изменения кода, запись данных, успешные тесты и завершение процесса.</desc>
+  <desc lang="de">Die linke Spalte zeigt die Tests zur Erstellung, Schreibung und Fehlermeldungen des ersten Modells. Die Fehlermeldungen werden von der rechten Seite zur zweiten Modellanwendung weitergeleitet. In der rechten Spalte werden die Codeänderungen, die Schreiboperationen sowie die erfolgreichen Tests angezeigt.</desc>
+  <desc lang="ja">左列には、最初のモデルの生成、書き込み、および失敗テストが記載されています。失敗時の出力は右側から、2回目のモデル呼び出しに送られます。右列ではコードが修正され、書き込みが行われ、テストが成功し完了します。</desc>
+  <desc lang="fr">La colonne gauche représente les tests de génération, d’écriture et d’échec du premier modèle ; les résultats d’échec sont transmis de la droite pour la deuxième appel du modèle. La colonne droite montre les modifications du code, l’écriture, les tests réussis et la finalisation.</desc>
+  <desc lang="es">La columna izquierda muestra las pruebas de generación, escritura y fallo del primer modelo; los resultados de fallo se transmiten desde la derecha para la segunda llamada al modelo. La columna derecha muestra los cambios en el código, la escritura, las pruebas que son exitosas y el proceso completado.</desc>
+  <desc lang="it">La colonna sinistra rappresenta i test di generazione, scrittura e fallimento del primo modello; i messaggi di fallimento vengono inviati dalla parte destra per la seconda chiamata al modello. La colonna destra indica le modifiche al codice, le operazioni di scrittura, i test che hanno avuto successo e il completamento del processo.</desc>
+  <desc lang="pt">A coluna esquerda mostra os testes de geração, escrita e falha do primeiro modelo; os resultados de falha são recebidos na coluna direita para a segunda chamada ao modelo. A coluna direita mostra as alterações no código, a escrita, os testes que foram bem-sucedidos e o processo concluído.</desc>
+  <desc lang="pl">Lewa kolumna to pierwsze testy generacji modelu, zapisu i niepowodzenia; wyjścia niepowodzenia są przekazywane z prawej strony do drugiego wywołania modelu. Prawa kolumna to zmodyfikowane kod, zapis, testy udane i ukończenie.</desc>
+  <desc lang="nl">In de linkerkolom staan de resultaten van de eerste modelgeneratie, opslag en testen die mislukt zijn. De foutberichten worden van rechts gebruikt voor de tweede modelopdracht. In de rechterkolom worden de codeveranderingen, opslagen en tests goed afgerond.</desc>
+  <desc lang="cs">V levé koloně jsou testy generování, zápisu a selhání prvního modelu; výstup selhání je přijat z pravé strany pro druhou volbu modelu. V pravé koloně jsou kód upraven, zapsán, test úspěšný a dokončen.</desc>
+  <desc lang="tr">Sol sütun, ilk model üretimi, yazma ve başarısız testlerdir; başarısız çıktılar sağ taraftan ikinci model çağrısına aktarılır. Sağ sütunda kod değiştirilmiş, yazılmış, test geçmiştir ve tamamlanmıştır.</desc>
+  <desc lang="id">Baris kiri menunjukkan proses pembuatan model pertama, penulisan data, dan uji kegagalan; hasil kegagalan tersebut dikirim ke sisi kanan untuk digunakan dalam panggilan model kedua. Baris kanan menunjukkan perubahan kode, penulisan data, uji yang berhasil, dan proses penyelesaiannya.</desc>
+  <desc lang="vi">Cột bên trái là kết quả của các thử nghiệm tạo mô hình, ghi dữ liệu và thất bại lần đầu; kết quả thất bại được chuyển vào cột bên phải để thực hiện lệnh gọi mô hình lần thứ hai. Cột bên phải là thông tin về việc sửa đổi mã nguồn, ghi dữ liệu, thử nghiệm thành công và hoàn tất.</desc>
+  <desc lang="ko">왼쪽 열에는 첫 번째 모델 생성, 기록 및 실패 테스트가 있습니다. 실패 결과는 오른쪽에서 두 번째 모델 호출에 전달됩니다. 오른쪽 열에서는 코드 수정, 기록, 테스트 통과 및 완료가 나타납니다.</desc>
+  <desc lang="sv">I den vänstra kolumnen visas den första modellgenereringen, skrivningen och feltestningen. Felresultaten kommer från höger och används i den andra modelluppropningen. I den högra kolumnen visas kodmodifiering, skrivning, testning och slutförande.</desc>
+  <desc lang="ar">العمود الأيسر يظهر اختبارات إنشاء النموذج الأول، الكتابة، والفشل؛ أما ناتج الفشل في يتم إدخاله من الجانب الأيمن لطلب النموذج الثاني. أما العمود الأيمن، فهو يظهر التعديلات على الكود، الكتابة، والاختبارات الناجحة.</desc>
+  <desc lang="uk">У лівому стовпці показані результати першого виконання моделі, запису та тестування з помилками; результати помилок передаються з правого боку для другого виклику моделі. У правому стовпці код змінений, записано, тест пройдено та завершено.</desc>
+  <desc lang="ro">În coloana din stânga se găsesc rezultatele primei generări a modelului, scrierea și testarea inițială, precum și rezultatele erorilor. Rezultatele erorilor sunt introduse din partea dreaptă pentru a doua iterație a modelului. În coloana din dreapta se găsesc modificările codului, scrierea, testarea reușită și finalizarea procesului.</desc>
+  <desc lang="fa">راسته چپ شامل تست‌های تولید، نوشتن و شکست اولین مدل است؛ خروجی شکست از سمت راست برای فراخوانی دومین مدل استفاده می‌شود. راسته چپ شامل تغییر کد، نوشتن، تست موفقیت‌آمیز و تکمیل کار است.</desc>
+  <desc lang="hu">Az első oszlopban a modell létrehozása, az adatok beírása és a tesztelés történik, amely során hibák is előfordulhatnak. A hibás eredmények a jobb oldaltól érkeznek, és felhasználásra kerülnek a második modell számára. Az utolsó oszlopban a kód módosítása, az adatok beírása és a sikeres tesztelés történik, majd a folyamat befejeződik.</desc>
+  <desc lang="da">I den venstre kolonne er der vist den første modelgenerering, skrivning og fejltester. Fejldataene kommer fra højre side og bruges i den anden modelkald. I den højre kolonne er koden blevet ændret, skrevet, testet og gennemført.</desc>
+  <desc lang="el">Στην αριστερή στήλη παρουσιάζονται η πρώτη δημιουργία μοντέλου, η εγγραφή και οι δοκιμές αποτυχίας. Η έξοδος αποτυχίας εισάγεται από την δεξιά πλευρά για τη δεύτερη κλήση του μοντέλου. Στην δεξιά στήλη, πραγματοποιούνται οι αλλαγές στον κώδικα, η εγγραφή και οι επιτυχημένες δοκιμές, ολοκληρώνοντας τη διαδικασία.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .retry { stroke-dasharray: 7 5; }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="meaning" x="130" y="64">第一次生成接口</text>
+      <text class="meaning" x="446" y="64">根据错误修改接口</text>
+      <text class="meaning" x="130" y="148">写入文件</text>
+      <text class="meaning" x="446" y="148">写入修改后的文件</text>
+      <text class="meaning" x="130" y="232">测试失败</text>
+      <text class="meaning" x="446" y="232">测试通过</text>
+      <text class="meaning" x="446" y="316">本轮完成</text>
+      <text class="condition" x="181" y="300">带回当前代码和测试输出</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="meaning" x="130" y="64">generate endpoint</text>
+      <text class="meaning" x="446" y="64">revise endpoint</text>
+      <text class="meaning" x="130" y="148">save file</text>
+      <text class="meaning" x="446" y="148">save revision</text>
+      <text class="meaning" x="130" y="232">fail</text>
+      <text class="meaning" x="446" y="232">pass</text>
+      <text class="meaning" x="446" y="316">task complete</text>
+      <text class="condition" x="181" y="300">Current code and test output</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="meaning" x="130" y="64">создать обработчик</text>
+      <text class="meaning" x="446" y="64">исправить обработчик</text>
+      <text class="meaning" x="130" y="148">записать файл</text>
+      <text class="meaning" x="446" y="148">сохранить правку</text>
+      <text class="meaning" x="130" y="232">сбой</text>
+      <text class="meaning" x="446" y="232">успех</text>
+      <text class="meaning" x="446" y="316">задача завершена</text>
+      <text class="condition" x="181" y="300">Текущий код и вывод теста</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="meaning" x="130" y="64">Endpunkt erzeugen</text>
+      <text class="meaning" x="446" y="64">Endpunkt ändern</text>
+      <text class="meaning" x="130" y="148">Datei speichern</text>
+      <text class="meaning" x="446" y="148">Änderung speichern</text>
+      <text class="meaning" x="130" y="232">fehlgeschlagen</text>
+      <text class="meaning" x="446" y="232">bestanden</text>
+      <text class="meaning" x="446" y="316">Aufgabe erledigt</text>
+      <text class="condition" x="181" y="300">Aktueller Code und Testausgabe</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="meaning" x="130" y="64">エンドポイント生成</text>
+      <text class="meaning" x="446" y="64">エンドポイント修正</text>
+      <text class="meaning" x="130" y="148">ファイル保存</text>
+      <text class="meaning" x="446" y="148">修正内容を保存</text>
+      <text class="meaning" x="130" y="232">失敗</text>
+      <text class="meaning" x="446" y="232">成功</text>
+      <text class="meaning" x="446" y="316">タスク完了</text>
+      <text class="condition" x="181" y="300">現在のコードとテスト出力</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="meaning" x="130" y="64">créer le point d’accès</text>
+      <text class="meaning" x="446" y="64">corriger le point d’accès</text>
+      <text class="meaning" x="130" y="148">écrire le fichier</text>
+      <text class="meaning" x="446" y="148">écrire la correction</text>
+      <text class="meaning" x="130" y="232">échec</text>
+      <text class="meaning" x="446" y="232">réussi</text>
+      <text class="meaning" x="446" y="316">tâche terminée</text>
+      <text class="condition" x="181" y="300">Code actuel et sortie du test</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="meaning" x="130" y="64">crear el endpoint</text>
+      <text class="meaning" x="446" y="64">corregir el endpoint</text>
+      <text class="meaning" x="130" y="148">guardar archivo</text>
+      <text class="meaning" x="446" y="148">guardar el cambio</text>
+      <text class="meaning" x="130" y="232">fallo</text>
+      <text class="meaning" x="446" y="232">éxito</text>
+      <text class="meaning" x="446" y="316">tarea terminada</text>
+      <text class="condition" x="181" y="300" style="font-size:16px">Código actual y salida de la prueba</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="meaning" x="130" y="64">genera endpoint</text>
+      <text class="meaning" x="446" y="64">correggi endpoint</text>
+      <text class="meaning" x="130" y="148">salva file</text>
+      <text class="meaning" x="446" y="148">salva modifica</text>
+      <text class="meaning" x="130" y="232">fallito</text>
+      <text class="meaning" x="446" y="232">superato</text>
+      <text class="meaning" x="446" y="316">compito completato</text>
+      <text class="condition" x="181" y="300">Codice attuale e output del test</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="meaning" x="130" y="64">gerar endpoint</text>
+      <text class="meaning" x="446" y="64">corrigir endpoint</text>
+      <text class="meaning" x="130" y="148">gravar arquivo</text>
+      <text class="meaning" x="446" y="148">gravar alteração</text>
+      <text class="meaning" x="130" y="232">falhou</text>
+      <text class="meaning" x="446" y="232">passou</text>
+      <text class="meaning" x="446" y="316">tarefa concluída</text>
+      <text class="condition" x="181" y="300">Código atual e saída do teste</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="meaning" x="130" y="64">utwórz endpoint</text>
+      <text class="meaning" x="446" y="64">popraw endpoint</text>
+      <text class="meaning" x="130" y="148">zapisz plik</text>
+      <text class="meaning" x="446" y="148">zapisz poprawkę</text>
+      <text class="meaning" x="130" y="232">błąd</text>
+      <text class="meaning" x="446" y="232">sukces</text>
+      <text class="meaning" x="446" y="316">koniec zadania</text>
+      <text class="condition" x="181" y="300">Bieżący kod i wyjście testu</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="meaning" x="130" y="64">genereer endpoint</text>
+      <text class="meaning" x="446" y="64">herstel endpoint</text>
+      <text class="meaning" x="130" y="148">sla bestand op</text>
+      <text class="meaning" x="446" y="148">sla wijziging op</text>
+      <text class="meaning" x="130" y="232">mislukt</text>
+      <text class="meaning" x="446" y="232">geslaagd</text>
+      <text class="meaning" x="446" y="316">taak voltooid</text>
+      <text class="condition" x="181" y="300">Huidige code en testuitvoer</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="meaning" x="130" y="64">vytvořit endpoint</text>
+      <text class="meaning" x="446" y="64">opravit endpoint</text>
+      <text class="meaning" x="130" y="148">uložit soubor</text>
+      <text class="meaning" x="446" y="148">uložit změnu</text>
+      <text class="meaning" x="130" y="232">chyba</text>
+      <text class="meaning" x="446" y="232">úspěch</text>
+      <text class="meaning" x="446" y="316">úloha dokončena</text>
+      <text class="condition" x="181" y="300">Aktuální kód a výstup testu</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="meaning" x="130" y="64">uç nokta üret</text>
+      <text class="meaning" x="446" y="64">uç noktayı düzelt</text>
+      <text class="meaning" x="130" y="148">dosyayı kaydet</text>
+      <text class="meaning" x="446" y="148">değişikliği kaydet</text>
+      <text class="meaning" x="130" y="232">başarısız</text>
+      <text class="meaning" x="446" y="232">başarılı</text>
+      <text class="meaning" x="446" y="316">görev tamam</text>
+      <text class="condition" x="181" y="300">Güncel kod ve test çıktısı</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="meaning" x="130" y="64">buat endpoint</text>
+      <text class="meaning" x="446" y="64">perbaiki endpoint</text>
+      <text class="meaning" x="130" y="148">simpan berkas</text>
+      <text class="meaning" x="446" y="148">simpan perubahan</text>
+      <text class="meaning" x="130" y="232">gagal</text>
+      <text class="meaning" x="446" y="232">lulus</text>
+      <text class="meaning" x="446" y="316">tugas selesai</text>
+      <text class="condition" x="181" y="300">Kode terkini dan keluaran uji</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="meaning" x="130" y="64">tạo điểm cuối</text>
+      <text class="meaning" x="446" y="64">sửa điểm cuối</text>
+      <text class="meaning" x="130" y="148">lưu tệp</text>
+      <text class="meaning" x="446" y="148">lưu thay đổi</text>
+      <text class="meaning" x="130" y="232">không đạt</text>
+      <text class="meaning" x="446" y="232">đạt</text>
+      <text class="meaning" x="446" y="316">hoàn thành</text>
+      <text class="condition" x="181" y="300">Mã hiện tại và đầu ra kiểm thử</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="meaning" x="130" y="64">엔드포인트 생성</text>
+      <text class="meaning" x="446" y="64">엔드포인트 수정</text>
+      <text class="meaning" x="130" y="148">파일 저장</text>
+      <text class="meaning" x="446" y="148">수정 사항 저장</text>
+      <text class="meaning" x="130" y="232">실패</text>
+      <text class="meaning" x="446" y="232">통과</text>
+      <text class="meaning" x="446" y="316">작업 완료</text>
+      <text class="condition" x="181" y="300">현재 코드와 테스트 출력</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="meaning" x="130" y="64">skapa ändpunkt</text>
+      <text class="meaning" x="446" y="64">rätta ändpunkt</text>
+      <text class="meaning" x="130" y="148">spara fil</text>
+      <text class="meaning" x="446" y="148">spara ändring</text>
+      <text class="meaning" x="130" y="232">fel</text>
+      <text class="meaning" x="446" y="232">godkänt</text>
+      <text class="meaning" x="446" y="316">uppgiften klar</text>
+      <text class="condition" x="181" y="300">Aktuell kod och testutdata</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="meaning" x="130" y="64">إنشاء نقطة النهاية</text>
+      <text class="meaning" x="446" y="64">إصلاح نقطة النهاية</text>
+      <text class="meaning" x="130" y="148">حفظ الملف</text>
+      <text class="meaning" x="446" y="148">حفظ التعديل</text>
+      <text class="meaning" x="130" y="232">فشل</text>
+      <text class="meaning" x="446" y="232">نجاح</text>
+      <text class="meaning" x="446" y="316">اكتملت المهمة</text>
+      <text class="condition" x="181" y="300">الشيفرة الحالية ومخرجات الاختبار</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="meaning" x="130" y="64">створити обробник</text>
+      <text class="meaning" x="446" y="64">виправити обробник</text>
+      <text class="meaning" x="130" y="148">записати файл</text>
+      <text class="meaning" x="446" y="148">зберегти зміну</text>
+      <text class="meaning" x="130" y="232">збій</text>
+      <text class="meaning" x="446" y="232">успіх</text>
+      <text class="meaning" x="446" y="316">завдання виконано</text>
+      <text class="condition" x="181" y="300">Поточний код і вивід тесту</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="meaning" x="130" y="64">creează un endpoint</text>
+      <text class="meaning" x="446" y="64">corectează endpointul</text>
+      <text class="meaning" x="130" y="148">salvează fișierul</text>
+      <text class="meaning" x="446" y="148">salvează modificarea</text>
+      <text class="meaning" x="130" y="232">eșec</text>
+      <text class="meaning" x="446" y="232">reușită</text>
+      <text class="meaning" x="446" y="316">sarcină încheiată</text>
+      <text class="condition" x="181" y="300">Codul actual și ieșirea testului</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="meaning" x="130" y="64">ساخت نقطهٔ پایانی</text>
+      <text class="meaning" x="446" y="64">اصلاح نقطهٔ پایانی</text>
+      <text class="meaning" x="130" y="148">ذخیرهٔ فایل</text>
+      <text class="meaning" x="446" y="148">ذخیرهٔ تغییر</text>
+      <text class="meaning" x="130" y="232">شکست</text>
+      <text class="meaning" x="446" y="232">موفق</text>
+      <text class="meaning" x="446" y="316">کار کامل شد</text>
+      <text class="condition" x="181" y="300">کد فعلی و خروجی آزمون</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="meaning" x="130" y="64">végpont létrehozása</text>
+      <text class="meaning" x="446" y="64">végpont javítása</text>
+      <text class="meaning" x="130" y="148">fájl mentése</text>
+      <text class="meaning" x="446" y="148">javítás mentése</text>
+      <text class="meaning" x="130" y="232">hiba</text>
+      <text class="meaning" x="446" y="232">siker</text>
+      <text class="meaning" x="446" y="316">a feladat kész</text>
+      <text class="condition" x="181" y="300">Jelenlegi kód és tesztkimenet</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="meaning" x="130" y="64">opret endepunkt</text>
+      <text class="meaning" x="446" y="64">ret endepunkt</text>
+      <text class="meaning" x="130" y="148">gem fil</text>
+      <text class="meaning" x="446" y="148">gem rettelse</text>
+      <text class="meaning" x="130" y="232">fejl</text>
+      <text class="meaning" x="446" y="232">bestået</text>
+      <text class="meaning" x="446" y="316">opgave færdig</text>
+      <text class="condition" x="181" y="300">Aktuel kode og testoutput</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="meaning" x="130" y="64">δημιουργία endpoint</text>
+      <text class="meaning" x="446" y="64">διόρθωση endpoint</text>
+      <text class="meaning" x="130" y="148">αποθήκευση αρχείου</text>
+      <text class="meaning" x="446" y="148">αποθήκευση αλλαγής</text>
+      <text class="meaning" x="130" y="232">αποτυχία</text>
+      <text class="meaning" x="446" y="232">επιτυχία</text>
+      <text class="meaning" x="446" y="316">ολοκλήρωση εργασίας</text>
+      <text class="condition" x="181" y="299" style="font-size:15px">Τρέχων κώδικας και έξοδος δοκιμής</text>
+    </g>
+  </defs>
+  <rect width="576" height="342" fill="#F7F8FA" />
+  <g>
+    <path id="first-model-write" class="edge" d="M130 74 V100" />
+    <path id="first-write-test" class="edge" d="M130 158 V184" />
+    <path id="test-repair" class="edge retry" d="M130 242 V256 Q130 268 142 268 H276 Q288 268 288 256 V57 Q288 45 300 45 H332" />
+    <path id="repair-write" class="edge" d="M446 74 V100" />
+    <path id="repair-test" class="edge" d="M446 158 V184" />
+    <path id="test-done" class="edge passed" d="M446 242 V268" />
+  </g>
+  <g>
+    <rect class="operation" x="16" y="16" width="228" height="58" rx="10" />
+    <text class="code" x="130" y="41">model</text>
+    <rect class="operation" x="332" y="16" width="228" height="58" rx="10" />
+    <text class="code" x="446" y="41">model</text>
+    <rect class="operation" x="16" y="100" width="228" height="58" rx="10" />
+    <text class="code" x="130" y="125">write</text>
+    <rect class="operation" x="332" y="100" width="228" height="58" rx="10" />
+    <text class="code" x="446" y="125">write</text>
+    <rect class="operation" x="16" y="184" width="228" height="58" rx="10" />
+    <text class="code" x="130" y="209">test</text>
+    <rect class="operation" x="332" y="184" width="228" height="58" rx="10" />
+    <text class="code" x="446" y="209">test</text>
+    <rect class="operation" x="332" y="268" width="228" height="58" rx="10" />
+    <text class="code" x="446" y="293">done</text>
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

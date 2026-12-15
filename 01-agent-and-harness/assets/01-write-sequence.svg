@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="688" height="500" viewBox="0 0 688 500" role="img">
+  <title lang="zh-CN">文件写入请求的参与者泳道图</title>
+  <title lang="en">One file write, from request to result</title>
+  <title lang="ru">Диаграмма участников запросов на запись файла</title>
+  <title lang="de">Kanaldiagramm der Teilnehmer an den Datei-Schreibanfragen</title>
+  <title lang="ja">ファイル書き込み要求の参加者パイプ図</title>
+  <title lang="fr">Diagram de canaux des participants à la demande d'écriture de fichier</title>
+  <title lang="es">Diagrama de canales de los participantes en la solicitud de escritura de archivo</title>
+  <title lang="it">Diagramma dei canali dei partecipanti alla richiesta di scrittura del file</title>
+  <title lang="pt">Diagram de canais dos participantes na solicitação de escrita de arquivo</title>
+  <title lang="pl">Diagram kanali uczestników żądania zapisu pliku</title>
+  <title lang="nl">Diagram van de deelnemers aan de bestandopdrachtopslag</title>
+  <title lang="cs">Diagram kanálů účastníků požadavku na zápis souboru</title>
+  <title lang="tr">Belge yazma isteği katılımcı kanalları diyagramı</title>
+  <title lang="id">Gambar jalur peserta yang meminta penulisan dokumen</title>
+  <title lang="vi">Biểu đồ kênh của các tham gia yêu cầu ghi dữ liệu vào tệp</title>
+  <title lang="ko">파일 쓰기 요청의 참여자 트랜지션 다이</title>
+  <title lang="sv">Flödesschema för deltagare i förfrågan om att skriva en fil</title>
+  <title lang="ar">رسم ممرات المشاركين في طلب كتابة الملف</title>
+  <title lang="uk">Діаграма участків учасників запиту на запис файлу</title>
+  <title lang="ro">Diagrama activelor implicate în cererea de scriere a unui fișier</title>
+  <title lang="fa">نمودو شبکه شرکت‌کنندگان در درخواست نوشتن فایل</title>
+  <title lang="hu">A fájl írási kéréshez kapcsolódó aktor-diagram</title>
+  <title lang="da">Diagram over deltagere i anmodning om at skrive en fil</title>
+  <title lang="el">Διάγραμμα ρευμάτων για τους συμμετέχοντες στην αίτηση εγγραφής αρχείου</title>
+  <desc lang="zh-CN">从上到下依次为构建器提供需求，模型返回代码和写入请求，构建器检查参数，调用文件工具并把执行结果交回模型。</desc>
+  <desc lang="en">From top to bottom, the builder supplies the requirement. The model returns code and a write request. The builder checks the arguments, calls the file tool, and gives the model the result.</desc>
+  <desc lang="ru">Сверху вниз: конструктор предоставляет требования, модель возвращает код и запросы к записи. Конструктор проверяет параметры, вызывает инструменты файла и возвращает результат выполнения модели.</desc>
+  <desc lang="de">Von oben nach unten: Der Builder stellt die Anforderungen bereit, das Modell gibt Code und Schreibanfragen zurück. Der Builder überprüft die Parameter, ruft die Tools auf und übermittelt das Ausführungsergebnis wieder an das Modell.</desc>
+  <desc lang="ja">上から下へは、ビルダーが要求を提供し、モデルがコードと書き込み要求を返す。ビルダーはパラメータをチェックし、ファイルツールを呼び出して実行結果をモデルに戻す。</desc>
+  <desc lang="fr">De haut en bas, le constructeur fournit les exigences, le modèle renvoie le code et les requêtes d’écriture, le constructeur vérifie les paramètres, appelle l’outil de fichier et renvoie les résultats de l’exécution au modèle.</desc>
+  <desc lang="es">De arriba hacia abajo, el constructor proporciona las necesidades; el modelo devuelve código y solicitudes de escritura. El constructor verifica los parámetros, llama a las herramientas del archivo y devuelve el resultado de la ejecución al modelo.</desc>
+  <desc lang="it">Da alto a basso, il costruttore fornisce le richieste; il modello restituisce il codice e le richieste di scrittura. Il costruttore verifica i parametri, chiama gli strumenti del file e restituisce il risultato dell’esecuzione al modello.</desc>
+  <desc lang="pt">De cima para baixo, o construtor fornece as requisições, o modelo retorna o código e as solicitações de escrita. O construtor verifica os parâmetros, chama as ferramentas de arquivo e devolve o resultado da execução ao modelo.</desc>
+  <desc lang="pl">Z góry na dół budler dostarcza wymagania, model zwraca kod i żądanie zapisu, budler sprawdza parametry, wywołuje narzędzie pliku i oddaje wynik wykonania modelowi.</desc>
+  <desc lang="nl">Van boven naar onder geven de builder de vereisten door, het model retourneert code en schrijfopdrachten. De builder controleert de parameters, roept de toolfiche op en stuurt de uitvoeringsresultaten terug naar het model.</desc>
+  <desc lang="cs">Z vzhledu nahoru dolů poskytuje konstruktor požadavky, model vrací kód a zápisové požadavky, konstruktor kontroluje parametry, volá nástroj souboru a vrací výsledek provádění zpět modelu.</desc>
+  <desc lang="tr">Yukarıdan aşağıya doğru, oluşturucu ihtiyaçları sağlar, model kod ve yazma isteklerini döndürür, oluşturucu parametreleri kontrol eder, dosya aracını çağırır ve çalışma sonucunu tekrar model'e geri gönderir.</desc>
+  <desc lang="id">Dari atas ke bawah, builder memberikan permintaan, model mengembalikan kode dan permintaan penulisan. Builder memeriksa parameter, memanggil alat file, dan mengembalikan hasil eksekusi kepada model.</desc>
+  <desc lang="vi">Từ trên xuống dưới, trình xây dựng cung cấp các yêu cầu cần thiết; mô hình trả về mã nguồn và các yêu cầu ghi đè. Trình xây dựng kiểm tra các tham số, gọi các công cụ liên quan đến tệp tin, và trả lại kết quả thực thi cho mô hình.</desc>
+  <desc lang="ko">위에서 아래로 순서대로 빌드러가 요구사항을 제공하고, 모델은 코드와 쓰기 요청을 반환합니다. 빌드러는 매개변수를 확인한 후 파일 도구를 호출하고 실행 결과를 모델에 다시 전달합니다.</desc>
+  <desc lang="sv">Från toppen till botten, tillhandahåller byggaren behov, modellen returnerar kod och skrivförfrågningar, byggaren kontrollerar parametrarna, anropar filverktygen och returnerar resultatet till modellen.</desc>
+  <desc lang="ar">من الأعلى إلى الأسفل، يقدم المُنشئ المتطلبات، ويُرجع النموذج الكود والطلبات الإدخال، بينما يقوم المُنشئ بفحص المعاملات، ويستخدم أدوات الملفات، ثم يعيد نتائج التنفيذ إلى النموذج.</desc>
+  <desc lang="uk">Від верхнього до нижнього рядка – це процес, який виконує конструктор: він передає необхідні дані, модель повертає код та запити на запис. Конструктор перевіряє параметри, викликає інструмент файлу та повертає результат виконання моделі.</desc>
+  <desc lang="ro">De la sus la jos, procesul implică furnizarea de cerințe către constructor, iar modelul returnează cod și solicitări de scriere. Constructorul verifică parametrii, apelează instrumentele de fișiere și transmite rezultatele înapoi modelului.</desc>
+  <desc lang="fa">از بالا به پایین، فرآیند ساخت‌بافی نیازها را ارائه می‌دهد؛ مدل نیز کد و درخواست‌های نوشتاری را برمی‌گرداند. ساخت‌بافی، پارامترها را بررسی کرده، ابزارهای مربوط به فایل‌ها را فراخوانی می‌کند و نتایج اجرا را دوباره به مدل بازمی‌گرداند.</desc>
+  <desc lang="hu">A rendszer a felső rétegből (a "felépítő"-ból) kapott igények alapján működik: az "felépítő" kódokat és írási kéréseket kap a modelltől, majd ellenőrzi a paramétereket, és a fájlkezelő eszközök segítségével végrehajtja a kérést. Az eredményt visszaadja a modellnek.</desc>
+  <desc lang="da">Fra toppen til bunden leverer byggeren behov, modellen returnerer kode og skriveanmodninger, byggeren kontrollerer parametrene, kalder filværktøjerne og returnerer resultatet til modellen.</desc>
+  <desc lang="el">Από το πάνω προς τα κάτω, ο κατασκευαστής λαμβάνει τις απαιτήσεις, το μοντέλο επιστρέφει τον κώδικα και την αίτηση εγγραφής, ο κατασκευαστής ελέγχει τις παραμέτρους, καλεί τα εργαλεία αρχείων και επιστρέφει τα αποτελέσματα στο μοντέλο.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .condition { font-size: 17px; font-weight: 600; }
+      .lane { fill: none; stroke: #C7CCD6; stroke-width: 1.5; stroke-dasharray: 5 5; }
+      .reply { stroke-dasharray: 7 5; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="condition" x="118" y="45">构建器</text>
+      <text class="condition" x="344" y="45">AI 模型</text>
+      <text class="condition" x="570" y="45">文件写入工具</text>
+      <text class="condition" x="118" y="244">检查路径和</text>
+      <text class="meaning" x="118" y="267">写入参数</text>
+      <text class="condition" x="231" y="113">提供需求和项目目录信息</text>
+      <text class="condition" x="231" y="181">返回菜单代码和写入请求</text>
+      <text class="condition" x="344" y="321">写入指定文件</text>
+      <text class="condition" x="344" y="387">返回写入结果</text>
+      <text class="condition" x="231" y="451">提供本次文件写入结果</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="condition" x="118" y="45">Builder</text>
+      <text class="condition" x="344" y="45">AI model</text>
+      <text class="condition" x="570" y="45">File tool</text>
+      <text class="condition" x="118" y="244">Check path</text>
+      <text class="meaning" x="118" y="267">and arguments</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Send requirement</tspan> <tspan x="231" y="113">and project details</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Return menu code</tspan> <tspan x="231" y="181">and write request</tspan></text>
+      <text class="condition" x="344" y="321">Write the target file</text>
+      <text class="condition" x="344" y="387">Return write result</text>
+      <text class="condition" x="231" y="451" style="font-size:16px">Send write result to model</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="condition" x="118" y="45">Сборщик</text>
+      <text class="condition" x="344" y="45">ИИ-модель</text>
+      <text class="condition" x="570" y="44" style="font-size:15px">Файловый инструмент</text>
+      <text class="condition" x="118" y="244">Проверить путь</text>
+      <text class="meaning" x="118" y="267">и аргументы</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Передать требования</tspan> <tspan x="231" y="113">и сведения о проекте</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Вернуть код меню</tspan> <tspan x="231" y="181">и запрос на запись</tspan></text>
+      <text class="condition" x="344" y="321">Записать целевой файл</text>
+      <text class="condition" x="344" y="387">Вернуть результат записи</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Передать результат</tspan> <tspan x="231" y="451">записи модели</tspan></text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="condition" x="118" y="45">Builder</text>
+      <text class="condition" x="344" y="45">KI-Modell</text>
+      <text class="condition" x="570" y="45">Dateiwerkzeug</text>
+      <text class="condition" x="118" y="244">Pfad und</text>
+      <text class="meaning" x="118" y="267">Argumente prüfen</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Anforderung und</tspan> <tspan x="231" y="113">Projektdaten senden</tspan></text>
+      <text class="condition" x="231" y="180" style="font-size:15px"><tspan x="231" y="160">Menücode und</tspan> <tspan x="231" y="180">Schreibauftrag zurückgeben</tspan></text>
+      <text class="condition" x="344" y="321">Zieldatei schreiben</text>
+      <text class="condition" x="344" y="387">Schreibergebnis zurückgeben</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Schreibergebnis</tspan> <tspan x="231" y="451">ans Modell senden</tspan></text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="condition" x="118" y="45">ビルダー</text>
+      <text class="condition" x="344" y="45">AI モデル</text>
+      <text class="condition" x="570" y="45">ファイルツール</text>
+      <text class="condition" x="118" y="244">パスと</text>
+      <text class="meaning" x="118" y="267">引数を検査</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">要件と</tspan><tspan x="231" y="113">プロジェクト情報を送信</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">メニューのコードと</tspan><tspan x="231" y="181">書き込み要求を返す</tspan></text>
+      <text class="condition" x="344" y="321">対象ファイルに書き込み</text>
+      <text class="condition" x="344" y="387">書き込み結果を返す</text>
+      <text class="condition" x="231" y="450" style="font-size:15px">書き込み結果をモデルへ送る</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="condition" x="118" y="45">Générateur</text>
+      <text class="condition" x="344" y="45">Modèle d’IA</text>
+      <text class="condition" x="570" y="45">Outil de fichiers</text>
+      <text class="condition" x="118" y="244">Vérifier le chemin</text>
+      <text class="meaning" x="118" y="267">et les arguments</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Envoyer le besoin et</tspan> <tspan x="231" y="113">les détails du projet</tspan></text>
+      <text class="condition" x="231" y="181" style="font-size:16px"><tspan x="231" y="161">Renvoyer le code du menu</tspan> <tspan x="231" y="181">et la demande d’écriture</tspan></text>
+      <text class="condition" x="344" y="321">Écrire le fichier cible</text>
+      <text class="condition" x="344" y="387">Renvoyer le résultat de l’écriture</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Transmettre ce</tspan> <tspan x="231" y="451">résultat au modèle</tspan></text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="condition" x="118" y="45">Constructor</text>
+      <text class="condition" x="344" y="45">Modelo de IA</text>
+      <text class="condition" x="570" y="44" style="font-size:14px">Herramienta de archivos</text>
+      <text class="condition" x="118" y="244">Comprobar ruta</text>
+      <text class="meaning" x="118" y="267">y argumentos</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Enviar requisitos y</tspan> <tspan x="231" y="113">datos del proyecto</tspan></text>
+      <text class="condition" x="231" y="181" style="font-size:16px"><tspan x="231" y="161">Devolver código del menú</tspan> <tspan x="231" y="181">y solicitud de escritura</tspan></text>
+      <text class="condition" x="344" y="321">Escribir el archivo de destino</text>
+      <text class="condition" x="344" y="387">Devolver el resultado de escritura</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Enviar el resultado</tspan> <tspan x="231" y="451">al modelo</tspan></text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="condition" x="118" y="45">Generatore</text>
+      <text class="condition" x="344" y="45">Modello IA</text>
+      <text class="condition" x="570" y="45">Strumento per file</text>
+      <text class="condition" x="118" y="244">Verifica percorso</text>
+      <text class="meaning" x="118" y="267">e argomenti</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Invia requisiti e</tspan> <tspan x="231" y="113">dati del progetto</tspan></text>
+      <text class="condition" x="231" y="180" style="font-size:15px"><tspan x="231" y="160">Restituisci codice del menu</tspan> <tspan x="231" y="180">e richiesta di scrittura</tspan></text>
+      <text class="condition" x="344" y="321">Scrivi il file richiesto</text>
+      <text class="condition" x="344" y="387">Restituisci l’esito della scrittura</text>
+      <text class="condition" x="231" y="451">Invia l’esito al modello</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="condition" x="118" y="45">Construtor</text>
+      <text class="condition" x="344" y="45">Modelo de IA</text>
+      <text class="condition" x="570" y="44" style="font-size:15px">Ferramenta de arquivos</text>
+      <text class="condition" x="118" y="244">Verificar caminho</text>
+      <text class="meaning" x="118" y="267">e argumentos</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Enviar requisito e</tspan> <tspan x="231" y="113">dados do projeto</tspan></text>
+      <text class="condition" x="231" y="181" style="font-size:16px"><tspan x="231" y="161">Devolver código do menu</tspan> <tspan x="231" y="181">e pedido de gravação</tspan></text>
+      <text class="condition" x="344" y="321">Gravar o arquivo de destino</text>
+      <text class="condition" x="344" y="387">Devolver resultado da gravação</text>
+      <text class="condition" x="231" y="450" style="font-size:15px">Enviar resultado ao modelo</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="condition" x="118" y="45">Generator</text>
+      <text class="condition" x="344" y="45">Model AI</text>
+      <text class="condition" x="570" y="45">Narzędzie do plików</text>
+      <text class="condition" x="118" y="244">Sprawdź ścieżkę</text>
+      <text class="meaning" x="118" y="267">i argumenty</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Wyślij wymagania</tspan> <tspan x="231" y="113">i dane projektu</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Zwróć kod menu</tspan> <tspan x="231" y="181">i żądanie zapisu</tspan></text>
+      <text class="condition" x="344" y="321">Zapisz plik docelowy</text>
+      <text class="condition" x="344" y="387">Zwróć wynik zapisu</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Wyślij wynik</tspan> <tspan x="231" y="451">zapisu do modelu</tspan></text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="condition" x="118" y="45">Bouwer</text>
+      <text class="condition" x="344" y="45">AI-model</text>
+      <text class="condition" x="570" y="45">Bestandstool</text>
+      <text class="condition" x="118" y="244">Controleer pad</text>
+      <text class="meaning" x="118" y="267">en argumenten</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Stuur eisen en</tspan> <tspan x="231" y="113">projectgegevens</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Stuur menucode en</tspan> <tspan x="231" y="181">schrijfverzoek terug</tspan></text>
+      <text class="condition" x="344" y="321">Schrijf het doelbestand</text>
+      <text class="condition" x="344" y="387">Geef schrijfresultaat terug</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Stuur schrijfresultaat</tspan> <tspan x="231" y="451">naar model</tspan></text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="condition" x="118" y="45">Generátor</text>
+      <text class="condition" x="344" y="45">Model AI</text>
+      <text class="condition" x="570" y="45">Souborový nástroj</text>
+      <text class="condition" x="118" y="244">Ověřit cestu</text>
+      <text class="meaning" x="118" y="267">a argumenty</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Poslat požadavek</tspan> <tspan x="231" y="113">a údaje projektu</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Vrátit kód nabídky a</tspan> <tspan x="231" y="181">požadavek na zápis</tspan></text>
+      <text class="condition" x="344" y="321">Zapsat cílový soubor</text>
+      <text class="condition" x="344" y="387">Vrátit výsledek zápisu</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Poslat výsledek</tspan> <tspan x="231" y="451">zápisu modelu</tspan></text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="condition" x="118" y="45">Oluşturucu</text>
+      <text class="condition" x="344" y="45">Yapay zekâ modeli</text>
+      <text class="condition" x="570" y="45">Dosya aracı</text>
+      <text class="condition" x="118" y="244">Yolu ve</text>
+      <text class="meaning" x="118" y="266" style="font-size:13px">bağımsız değişkenleri denetle</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Gereksinimi ve proje</tspan> <tspan x="231" y="113">bilgisini gönder</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Menü kodunu ve</tspan> <tspan x="231" y="181">yazma isteğini döndür</tspan></text>
+      <text class="condition" x="344" y="321">Hedef dosyayı yaz</text>
+      <text class="condition" x="344" y="387">Yazma sonucunu döndür</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Yazma sonucunu</tspan> <tspan x="231" y="451">modele gönder</tspan></text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="condition" x="118" y="45">Pembangun</text>
+      <text class="condition" x="344" y="45">Model AI</text>
+      <text class="condition" x="570" y="45">Alat berkas</text>
+      <text class="condition" x="118" y="244">Periksa jalur</text>
+      <text class="meaning" x="118" y="267">dan argumen</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Kirim kebutuhan dan</tspan> <tspan x="231" y="113">informasi proyek</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Kembalikan kode menu</tspan> <tspan x="231" y="181">dan permintaan tulis</tspan></text>
+      <text class="condition" x="344" y="321">Tulis berkas tujuan</text>
+      <text class="condition" x="344" y="387">Kembalikan hasil penulisan</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Kirim hasil</tspan> <tspan x="231" y="451">penulisan ke model</tspan></text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="condition" x="118" y="45">Trình dựng</text>
+      <text class="condition" x="344" y="45">Mô hình AI</text>
+      <text class="condition" x="570" y="45">Công cụ xử lý tệp</text>
+      <text class="condition" x="118" y="244">Kiểm tra đường dẫn</text>
+      <text class="meaning" x="118" y="267">và tham số</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Gửi yêu cầu và</tspan> <tspan x="231" y="113">thông tin dự án</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Trả mã thực đơn</tspan> <tspan x="231" y="181">và yêu cầu ghi</tspan></text>
+      <text class="condition" x="344" y="321">Ghi tệp đích</text>
+      <text class="condition" x="344" y="387">Trả kết quả ghi</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Gửi kết quả ghi</tspan> <tspan x="231" y="451">cho mô hình</tspan></text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="condition" x="118" y="45">빌더</text>
+      <text class="condition" x="344" y="45">AI 모델</text>
+      <text class="condition" x="570" y="45">파일 도구</text>
+      <text class="condition" x="118" y="244">경로 및</text>
+      <text class="meaning" x="118" y="267">인자 검사</text>
+      <text class="condition" x="231" y="113" style="font-size:16px">요구 사항과 프로젝트 정보 전달</text>
+      <text class="condition" x="231" y="181">메뉴 코드와 쓰기 요청 반환</text>
+      <text class="condition" x="344" y="321">대상 파일에 쓰기</text>
+      <text class="condition" x="344" y="387">쓰기 결과 반환</text>
+      <text class="condition" x="231" y="451">모델에 쓰기 결과 전달</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="condition" x="118" y="45">Byggare</text>
+      <text class="condition" x="344" y="45">AI-modell</text>
+      <text class="condition" x="570" y="45">Filverktyg</text>
+      <text class="condition" x="118" y="244">Kontrollera sökväg</text>
+      <text class="meaning" x="118" y="267">och argument</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Skicka krav och</tspan> <tspan x="231" y="113">projektuppgifter</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Returnera menykod</tspan> <tspan x="231" y="181">och skrivbegäran</tspan></text>
+      <text class="condition" x="344" y="321">Skriv målfilen</text>
+      <text class="condition" x="344" y="387">Returnera skrivresultatet</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Skicka skrivresultatet</tspan> <tspan x="231" y="451">till modellen</tspan></text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="condition" x="118" y="45">أداة البناء</text>
+      <text class="condition" x="344" y="45">نموذج ذكاء اصطناعي</text>
+      <text class="condition" x="570" y="45">أداة الملفات</text>
+      <text class="condition" x="118" y="244">التحقق من المسار</text>
+      <text class="meaning" x="118" y="267">والوسائط</text>
+      <text class="condition" x="231" y="113">إرسال المطلوب وبيانات المشروع</text>
+      <text class="condition" x="231" y="181">إرجاع شيفرة القائمة وطلب الكتابة</text>
+      <text class="condition" x="344" y="321">كتابة الملف المستهدف</text>
+      <text class="condition" x="344" y="387">إرجاع نتيجة الكتابة</text>
+      <text class="condition" x="231" y="451">إرسال نتيجة الكتابة إلى النموذج</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="condition" x="118" y="45">Збирач</text>
+      <text class="condition" x="344" y="45">Модель ШІ</text>
+      <text class="condition" x="570" y="45" style="font-size:16px">Файловий інструмент</text>
+      <text class="condition" x="118" y="244">Перевірити шлях</text>
+      <text class="meaning" x="118" y="267">і аргументи</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Передати вимоги й</tspan> <tspan x="231" y="113">відомості про проєкт</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Повернути код меню</tspan> <tspan x="231" y="181">й запит на запис</tspan></text>
+      <text class="condition" x="344" y="321">Записати цільовий файл</text>
+      <text class="condition" x="344" y="387">Повернути результат запису</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Передати результат</tspan> <tspan x="231" y="451">запису моделі</tspan></text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="condition" x="118" y="45">Generator</text>
+      <text class="condition" x="344" y="45">Model IA</text>
+      <text class="condition" x="570" y="45">Instrument de fișiere</text>
+      <text class="condition" x="118" y="244">Verifică calea</text>
+      <text class="meaning" x="118" y="267">și argumentele</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Trimite cerința și</tspan> <tspan x="231" y="113">datele proiectului</tspan></text>
+      <text class="condition" x="231" y="181" style="font-size:16px"><tspan x="231" y="161">Returnează codul meniului</tspan> <tspan x="231" y="181">și cererea de scriere</tspan></text>
+      <text class="condition" x="344" y="321">Scrie fișierul țintă</text>
+      <text class="condition" x="344" y="387">Returnează rezultatul scrierii</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Trimite rezultatul</tspan> <tspan x="231" y="451">scrierii modelului</tspan></text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="condition" x="118" y="45">سازنده</text>
+      <text class="condition" x="344" y="45">مدل هوش مصنوعی</text>
+      <text class="condition" x="570" y="45">ابزار فایل</text>
+      <text class="condition" x="118" y="244">بررسی مسیر</text>
+      <text class="meaning" x="118" y="267">و آرگومان‌ها</text>
+      <text class="condition" x="231" y="113">ارسال نیازمندی و اطلاعات پروژه</text>
+      <text class="condition" x="231" y="181" style="font-size:16px">بازگرداندن کد منو و درخواست نوشتن</text>
+      <text class="condition" x="344" y="321">نوشتن فایل مقصد</text>
+      <text class="condition" x="344" y="387">بازگرداندن نتیجهٔ نوشتن</text>
+      <text class="condition" x="231" y="451">ارسال نتیجهٔ نوشتن به مدل</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="condition" x="118" y="45">Építő</text>
+      <text class="condition" x="344" y="45">MI-modell</text>
+      <text class="condition" x="570" y="45">Fájlkezelő eszköz</text>
+      <text class="condition" x="118" y="244">Útvonal és</text>
+      <text class="meaning" x="118" y="266" style="font-size:14px">argumentumok ellenőrzése</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Követelmény és</tspan> <tspan x="231" y="113">projektadatok küldése</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Menükód és írási</tspan> <tspan x="231" y="181">kérés visszaadása</tspan></text>
+      <text class="condition" x="344" y="321">Célfájl írása</text>
+      <text class="condition" x="344" y="387">Az írás eredményének visszaadása</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Az írás eredménye</tspan> <tspan x="231" y="451">a modellhez kerül</tspan></text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="condition" x="118" y="45">Bygger</text>
+      <text class="condition" x="344" y="45">AI-model</text>
+      <text class="condition" x="570" y="45">Filværktøj</text>
+      <text class="condition" x="118" y="244">Kontrollér sti</text>
+      <text class="meaning" x="118" y="267">og argumenter</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Send krav og</tspan> <tspan x="231" y="113">projektoplysninger</tspan></text>
+      <text class="condition" x="231" y="181"><tspan x="231" y="161">Returnér menukode</tspan> <tspan x="231" y="181">og skriveanmodning</tspan></text>
+      <text class="condition" x="344" y="321">Skriv målfilen</text>
+      <text class="condition" x="344" y="387">Returnér skriveresultatet</text>
+      <text class="condition" x="231" y="451"><tspan x="231" y="431">Send skriveresultatet</tspan> <tspan x="231" y="451">til modellen</tspan></text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="condition" x="118" y="45" style="font-size:16px">Εργαλείο κατασκευής</text>
+      <text class="condition" x="344" y="45">Μοντέλο ΤΝ</text>
+      <text class="condition" x="570" y="45">Εργαλείο αρχείων</text>
+      <text class="condition" x="118" y="244">Έλεγχος διαδρομής</text>
+      <text class="meaning" x="118" y="267">και ορισμάτων</text>
+      <text class="condition" x="231" y="113"><tspan x="231" y="93">Αποστολή απαίτησης</tspan> <tspan x="231" y="113">και στοιχείων έργου</tspan></text>
+      <text class="condition" x="231" y="181" style="font-size:16px"><tspan x="231" y="161">Επιστροφή κώδικα μενού</tspan> <tspan x="231" y="181">και αιτήματος εγγραφής</tspan></text>
+      <text class="condition" x="344" y="321">Εγγραφή αρχείου προορισμού</text>
+      <text class="condition" x="344" y="387">Επιστροφή αποτελέσματος εγγραφής</text>
+      <text class="condition" x="231" y="451" style="font-size:16px"><tspan x="231" y="431">Αποστολή αποτελέσματος</tspan> <tspan x="231" y="451">στο μοντέλο</tspan></text>
+    </g>
+  </defs>
+  <rect width="688" height="500" fill="#F7F8FA" />
+  <g>
+    <path class="lane" d="M118 62 V220 M118 278 V484" />
+    <path class="lane" d="M344 62 V298 M344 334 V366 M344 400 V484" />
+    <path class="lane" d="M570 62 V484" />
+    <path id="builder-model" class="edge" d="M118 126 H344" />
+    <path id="model-builder" class="edge reply" d="M344 194 H118" />
+    <path id="builder-file" class="edge" d="M118 334 H570" />
+    <path id="file-builder" class="edge reply" d="M570 400 H118" />
+    <path id="builder-result" class="edge" d="M118 464 H344" />
+  </g>
+  <g>
+    <rect class="operation" x="20" y="16" width="196" height="46" rx="10" />
+    <rect class="operation" x="246" y="16" width="196" height="46" rx="10" />
+    <rect class="operation" x="472" y="16" width="196" height="46" rx="10" />
+    <rect class="operation" x="20" y="220" width="196" height="58" rx="10" />
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

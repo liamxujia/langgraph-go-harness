@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="244" viewBox="0 0 568 244" role="img">
+  <title lang="zh-CN">测试失败时误加的固定边仍会安排预览</title>
+  <title lang="en">An extra fixed edge still schedules a preview after a failed test</title>
+  <title lang="ru">Если тест не проходит, фиксированные края все равно будут отображаться в просмотре.</title>
+  <title lang="de">Die festgelegten Kanten, die bei einem Testfehler hinzugefügt werden, werden weiterhin vorbereitet.</title>
+  <title lang="ja">テストが失敗した場合でも、誤って追加された固定辺はプレビューとして表示されます</title>
+  <title lang="fr">Les bords fixés ajoutés par erreur lors d’une échec de test seront toujours planifiés pour une vue préliminaire</title>
+  <title lang="es">Las bordes fijados que se añaden incorrectamente cuando el test falla, todavía se organizarán para una vista previa.</title>
+  <title lang="it">Le bordi fissati aggiunti in modo errato quando il test fallisce verranno comunque visualizzati come preview.</title>
+  <title lang="pt">As bordas fixadas adicionadas erroneamente quando o teste falha ainda serão exibidas como preview.</title>
+  <title lang="pl">Powiększenie stałych krawędzi, gdy testy zawodzą, nadal będzie wyświetlane w preview.</title>
+  <title lang="nl">De vastgehouden randen die worden toegepast wanneer de test mislukt, worden nog steeds gepland voor een preview.</title>
+  <title lang="cs">Při neúspěchu testování budou stále zařazeny pevné okraje, které byly přidány chybně.</title>
+  <title lang="tr">Test başarısız olduğunda hatalı eklenen sabit kenarlar hala önizleme yapılır</title>
+  <title lang="id">Garis tetap yang ditambahkan secara salah saat uji gagal tetap akan diatur sebagai preview.</title>
+  <title lang="vi">Các cạnh được gắn sai do thất bại trong bài kiểm tra vẫn sẽ được sắp xếp để xem trước</title>
+  <title lang="ko">테스트 실패 시 잘못 추가된 고정 변수는 여전히 미리보기가 적용됩니다.</title>
+  <title lang="sv">Även om testet misslyckas kommer den fasta kanten att visas i förhandsvisningen.</title>
+  <title lang="ar">ستتم ترتيب العناصر الثابتة التي تم إضافتها بشكل خاطئ عند فشل الاختبار.</title>
+  <title lang="uk">Фіксовані краї, які додано при невдалому тестуванні, все одно будуть розташовані для перегляду.</title>
+  <title lang="ro">În cazul în care testul eșuează, marginile fixe introduse anterior vor continua să fie afișate în pre-vizualizare.</title>
+  <title lang="fa">اگر تست شکست بخورد، لبه‌های ثابتی که به اشتباه اضافه شده‌اند، همچنان برای نمایش در نظر گرفته خواهند شد.</title>
+  <title lang="hu">Ha a teszt sikertelen, a beállított szélvonal továbbra is megjelenítve lesz.</title>
+  <title lang="da">Selv hvis testen mislykkes, vil den fastsatte kant stadig blive vist i forhåndsvisningen.</title>
+  <title lang="el">Μια σταθερή ακμή που προστέθηκε κατά λάθος προγραμματίζει προεπισκόπηση ακόμη και αν αποτύχει η δοκιμή</title>
+  <desc lang="zh-CN">test 测试失败且还有一次修复机会。红色实线是误加的固定边，指向 preview。蓝色虚线是 Command 这一次给出的去向，指向 model。因此预览和修复都被安排。</desc>
+  <desc lang="en">The test fails with one repair available. The red solid edge is the extra fixed edge to preview. The blue dashed edge is the command’s destination for this invocation. Both preview and model will be scheduled.</desc>
+  <desc lang="ru">Тест провалился, но есть еще один шанс его исправить. Красная линия указывает на неправильно добавленную границу, направленную к preview. Синяя линия указывает на направление действий Command в данный момент, направленное к model. Таким образом, как preview, так и исправление уже предусмотрены.</desc>
+  <desc lang="de">Der Test ist fehlgeschlagen – es gibt jedoch noch eine Chance zur Korrektur. Die rote feste Linie zeigt die falsch angebrachten Fixpunkte; sie zeigt auf „Preview“. Die blaue verschwommene Linie zeigt den Weg, den Command in dieser Runde vorgibt – sie zeigt auf „Model“. Somit sind sowohl der Preview als auch die Korrekturen vorhanden.</desc>
+  <desc lang="ja">テストは失敗しましたが、修正の機会がもう一つあります。赤い実線は誤って追加された固定線で、previewを指しています。青い点線はCommandが今回与える方向を示しており、modelを指しています。したがって、previewと修正の両方が実行されます。</desc>
+  <desc lang="fr">Le test a échoué, mais il reste une chance de corriger. La ligne rouge ferme indique une bordure fixée ajoutée par erreur, pointant vers le preview. La ligne bleue floue indique la destination donnée par Command cette fois-ci, pointant vers le modèle. Ainsi, le preview et la correction sont tous deux planifiés.</desc>
+  <desc lang="es">El test falló, pero todavía hay una oportunidad para corregirlo. La línea roja contínua representa los bordes fijados incorrectamente; apunta hacia “preview”. La línea azul flotante indica el destino que Command ha elegido esta vez; apunta hacia “model”. Por lo tanto, tanto el preview como la corrección están planificadas.</desc>
+  <desc lang="it">Il test ha fallito, ma c’è ancora una possibilità di correzione. La linea rossa piena indica i bordi errati, e punta verso “preview”. La linea blu trasparente indica la direzione indicata da Command, e punta verso “model”. Quindi, sia il preview che la correzione sono state implementate.</desc>
+  <desc lang="pt">O teste falhou, mas ainda há uma chance de correção. A linha vermelha contínua indica os limites fixos incorretos, apontando para o preview. A linha azul transparente indica o destino dado pela Command nesta vez, apontando para o modelo. Portanto, tanto o preview quanto a correção estão planejados.</desc>
+  <desc lang="pl">Test nie udaje, a jest jeszcze jedna szansa na naprawę. Czerwona linia pełna to błędnie dodana krawędź stabilizacji, wskazująca na preview. Niebieska lina pusta to miejsce przeznaczenia Command w tym przypadku, wskazujące na model. Dlatego zarówno preview, jak i naprawa są zaplanowane.</desc>
+  <desc lang="nl">Het testen mislukt, maar er is nog een kans om het op te lossen. De rode lijn geeft de vastgehouden randen aan; deze wijst naar de preview. De blauwe lijn geeft de bestemming van Command aan; deze wijst naar het model. Dus zowel de preview als de correctie zijn geregeld.</desc>
+  <desc lang="cs">Test selhal a ještě je jedna šance na opravu. Červená čára s bodem ukazuje chybně přidaný fix, směřující k preview. Modrá čára s tečkou ukazuje směr, který Command tentokrát určil, směřující k modelu. Proto jsou preview i oprava zařízeny.</desc>
+  <desc lang="tr">test test başarısız oldu ve bir düzeltme şansı var. Kırmızı katı çizgi, hata yapılan sabit kenarıdır ve preview’a işaret eder. Mavi sivri çizgi ise Command’ın bu sefer verdiği yönü gösterir ve modeli işaret eder. Dolayısıyla hem preview hem de düzeltme planlanmıştır.</desc>
+  <desc lang="id">Uji gagal, tetapi masih ada kesempatan untuk memperbaikinya. Garis tebal berwarna merah merupakan batas yang ditambahkan secara salah, yang mengarah ke preview. Garis transparan berwarna biru menunjukkan arah pergerakan Command kali ini, yang mengarah ke model. Dengan demikian, both preview dan perbaikan dapat dilakukan.</desc>
+  <desc lang="vi">Thử nghiệm thất bại, nhưng vẫn còn một cơ hội để sửa chữa. Đường kẻ đỏ là đường gắn sai, chỉ đến mục “preview”. Đường kẻ xanh là hướng đi mà Command đưa ra lần này, chỉ đến mục “model”. Vì vậy, cả việc xem trước và việc sửa chữa đều được sắp xếp xong.</desc>
+  <desc lang="ko">테스트가 실패했지만 수정할 기회가 한 번 더 있습니다. 빨간색 실선은 잘못 추가된 고정선으로, preview를 가리킵니다. 파란색 점선은 Command이 이번에 지정한 경로로, model을 가리킵니다. 따라서 preview와 수정이 모두 처리됩니다.</desc>
+  <desc lang="sv">Testet misslyckades och det finns en återstående chans att åtgärda. Den röda, fasta linjen indikerar ett felaktigt tillagt kant, som pekar mot förhandsvisningen. Den blå, sträckta linjen visar den riktning som "Command" har gett, och pekar mot modellen. Därför är både förhandsvisningen och åtgärdandet planerat.</desc>
+  <desc lang="ar">فشل الاختبار، ولا يزال هناك فرصة لإصلاحه. الخط الأحمر المحدد يمثل الحافة الثابتة المضافة بشكل خاطئ، وهو يشير إلى النسخة التجريبية. الخط الأزرق الضبابي يشير إلى الاتجاه الذي سيتجه إليه “Command” في هذه المرة، وهو يشير إلى النموذج. لذلك، تم ترتيب النسخة التجريبية والإصلاح معًا.</desc>
+  <desc lang="uk">Тест провалився, але ще є можливість виправити його. Червоний контур — це помилково доданий фіксований край, вказує на preview. Синій контур — це напрямок, який Command дає цього разу, вказує на model. Таким чином, preview та виправлення вже розташовані.</desc>
+  <desc lang="ro">Testul a eșuat și există încă o șansă de a fi reparat. Linia roșie continuă este o adăugare accidentală, indicând spre previzualizare. Linia albastră punctată reprezintă direcția indicată de comanda, care se referă la model. Astfel, atât previzualizarea, cât și repararea au fost programate.</desc>
+  <desc lang="fa">آزمایش شکست خورد، اما هنوز یک فرصت برای اصلاح وجود دارد. خط قرمز مشخص شده، لبه‌های ثابتی است که به سمت preview اشاره دارد؛ خط آبی نیز نشان می‌دهد که Command این بار به سمت model هدایت خواهد شد. بنابراین، هم پیشنمایش و هم اصلاح، انجام شده‌اند.</desc>
+  <desc lang="hu">A teszt sikertelen volt, és még van egy esély a javításra. A piros vonal a hibásan hozzáadott, fixált oldalt jelzi, amely a előnézet irányába mutat. A kék vonal pedig a "Command" által meghatározott célpontot jelzi, amely a modellre mutat. Így az előnézet és a javítás is meg van határozva.</desc>
+  <desc lang="da">Testet mislykkedes, og der er stadig en mulighed for at rette fejlen. Den røde, solide linje markerer den fejlagtigt tilføjede kant, der peger mod preview. Den blå, stiplete linje angiver, hvor Command har placeret modellen, og peger mod modellen. Dermed er både preview og reparation blevet planlagt.</desc>
+  <desc lang="el">Η δοκιμή στον κόμβο test απέτυχε και απομένει μία προσπάθεια διόρθωσης. Η κόκκινη συνεχής γραμμή είναι η σταθερή ακμή που προστέθηκε κατά λάθος και οδηγεί στο preview. Η μπλε διακεκομμένη γραμμή οδηγεί στο model, τον προορισμό που επιστρέφει αυτή τη φορά το Command. Έτσι προγραμματίζονται τόσο η προεπισκόπηση όσο και η διόρθωση.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .retry { stroke-dasharray: 7 5; }
+      .wrong { stroke: #B42318; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="condition" x="206" y="141">误加的固定边</text>
+      <text class="condition" x="362" y="141">本次 Goto</text>
+      <text class="meaning" x="284" y="64">测试失败，还能修复</text>
+      <text class="meaning" x="122" y="218">生成点单表单预览</text>
+      <text class="meaning" x="446" y="218">请求模型修复</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="condition" x="206" y="141">Fixed edge</text>
+      <text class="condition" x="362" y="141">Goto</text>
+      <text class="meaning" x="284" y="64">Failed, repair available</text>
+      <text class="meaning" x="122" y="218">Render order form</text>
+      <text class="meaning" x="446" y="218">Request repair</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="condition" x="206" y="139" style="font-size:12px"><tspan x="206" y="129">Лишнее</tspan> <tspan x="206" y="149">фиксированное ребро</tspan></text>
+      <text class="condition" x="362" y="141">Цель Goto</text>
+      <text class="meaning" x="284" y="64">Сбой, попытка осталась</text>
+      <text class="meaning" x="122" y="218">Показать форму заказа</text>
+      <text class="meaning" x="446" y="218">Запросить исправление</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Falsche</tspan> <tspan x="206" y="151">feste Kante</tspan></text>
+      <text class="condition" x="362" y="141">Ziel von Goto</text>
+      <text class="meaning" x="284" y="64">Fehler, Versuch frei</text>
+      <text class="meaning" x="122" y="218">Bestellformular anzeigen</text>
+      <text class="meaning" x="446" y="218">Korrektur anfordern</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">誤って追加した</tspan><tspan x="206" y="151">固定辺</tspan></text>
+      <text class="condition" x="362" y="141">今回の Goto</text>
+      <text class="meaning" x="284" y="64">失敗・修正可能</text>
+      <text class="meaning" x="122" y="218">注文フォームを表示</text>
+      <text class="meaning" x="446" y="218">修正を依頼</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Arête fixe</tspan> <tspan x="206" y="151">ajoutée en trop</tspan></text>
+      <text class="condition" x="362" y="141">Cible de Goto</text>
+      <text class="meaning" x="284" y="64">Échec, essai restant</text>
+      <text class="meaning" x="122" y="218">Afficher le formulaire</text>
+      <text class="meaning" x="446" y="218" style="font-size:16px">Demander une correction</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Arista fija</tspan> <tspan x="206" y="151">añadida de más</tspan></text>
+      <text class="condition" x="362" y="141">Destino de Goto</text>
+      <text class="meaning" x="284" y="64">Fallo, queda un intento</text>
+      <text class="meaning" x="122" y="218">Mostrar el formulario</text>
+      <text class="meaning" x="446" y="218">Solicitar corrección</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="condition" x="206" y="140" style="font-size:15px"><tspan x="206" y="130">Arco fisso</tspan> <tspan x="206" y="150">aggiunto per errore</tspan></text>
+      <text class="condition" x="362" y="141"><tspan x="362" y="131">Destinazione</tspan> <tspan x="362" y="151">di Goto</tspan></text>
+      <text class="meaning" x="284" y="64" style="font-size:16px">Errore, tentativo disponibile</text>
+      <text class="meaning" x="122" y="218">Mostra il modulo d’ordine</text>
+      <text class="meaning" x="446" y="218">Richiedi correzione</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Aresta fixa</tspan> <tspan x="206" y="151">indevida</tspan></text>
+      <text class="condition" x="362" y="141">Destino de Goto</text>
+      <text class="meaning" x="284" y="64">Falha, resta tentativa</text>
+      <text class="meaning" x="122" y="217" style="font-size:15px">Exibir formulário de pedido</text>
+      <text class="meaning" x="446" y="218">Solicitar correção</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Błędna stała</tspan> <tspan x="206" y="151">krawędź</tspan></text>
+      <text class="condition" x="362" y="141">Cel Goto</text>
+      <text class="meaning" x="284" y="64">Błąd, jest próba</text>
+      <text class="meaning" x="122" y="218">Wyświetl formularz</text>
+      <text class="meaning" x="446" y="218">Poproś o poprawkę</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Onjuiste vaste</tspan> <tspan x="206" y="151">verbinding</tspan></text>
+      <text class="condition" x="362" y="141">Doel van Goto</text>
+      <text class="meaning" x="284" y="64">Fout, poging over</text>
+      <text class="meaning" x="122" y="218">Toon bestelformulier</text>
+      <text class="meaning" x="446" y="218">Vraag herstel aan</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Chybná</tspan> <tspan x="206" y="151">pevná hrana</tspan></text>
+      <text class="condition" x="362" y="141">Cíl Goto</text>
+      <text class="meaning" x="284" y="64">Chyba, zbývá pokus</text>
+      <text class="meaning" x="122" y="218">Zobrazit formulář</text>
+      <text class="meaning" x="446" y="218">Vyžádat opravu</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="condition" x="206" y="141">Hatalı sabit kenar</text>
+      <text class="condition" x="362" y="141">Goto hedefi</text>
+      <text class="meaning" x="284" y="64">Hata, hak var</text>
+      <text class="meaning" x="122" y="218">Sipariş formunu göster</text>
+      <text class="meaning" x="446" y="218">Düzeltme iste</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Sisi tetap</tspan> <tspan x="206" y="151">yang keliru</tspan></text>
+      <text class="condition" x="362" y="141">Tujuan Goto</text>
+      <text class="meaning" x="284" y="63" style="font-size:15px">Gagal, masih ada kesempatan</text>
+      <text class="meaning" x="122" y="217" style="font-size:15px">Tampilkan formulir pesanan</text>
+      <text class="meaning" x="446" y="218">Minta perbaikan</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Cạnh cố định</tspan> <tspan x="206" y="151">thêm nhầm</tspan></text>
+      <text class="condition" x="362" y="141">Đích của Goto</text>
+      <text class="meaning" x="284" y="64">Lỗi, còn lượt sửa</text>
+      <text class="meaning" x="122" y="218">Hiện biểu mẫu đặt món</text>
+      <text class="meaning" x="446" y="218">Yêu cầu sửa</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="condition" x="206" y="141" style="font-size:16px">잘못 추가한 고정 간선</text>
+      <text class="condition" x="362" y="141">Goto 대상</text>
+      <text class="meaning" x="284" y="64">실패, 수정 가능</text>
+      <text class="meaning" x="122" y="218">주문 양식 표시</text>
+      <text class="meaning" x="446" y="218">수정 요청</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="condition" x="206" y="141">Felaktig fast kant</text>
+      <text class="condition" x="362" y="141">Mål för Goto</text>
+      <text class="meaning" x="284" y="64">Fel, försök kvar</text>
+      <text class="meaning" x="122" y="218">Visa beställningsformulär</text>
+      <text class="meaning" x="446" y="218">Begär rättning</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="condition" x="206" y="141">حافة ثابتة أُضيفت خطأً</text>
+      <text class="condition" x="362" y="141">وجهة Goto</text>
+      <text class="meaning" x="284" y="64">فشل مع بقاء محاولة</text>
+      <text class="meaning" x="122" y="218">عرض نموذج الطلب</text>
+      <text class="meaning" x="446" y="218">طلب إصلاح</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="condition" x="206" y="141" style="font-size:16px"><tspan x="206" y="131">Хибне</tspan> <tspan x="206" y="151">фіксоване ребро</tspan></text>
+      <text class="condition" x="362" y="141">Ціль Goto</text>
+      <text class="meaning" x="284" y="64">Збій, ще є спроба</text>
+      <text class="meaning" x="122" y="217" style="font-size:14px">Показати форму замовлення</text>
+      <text class="meaning" x="446" y="218" style="font-size:16px">Запросити виправлення</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Muchie fixă</tspan> <tspan x="206" y="151">adăugată greșit</tspan></text>
+      <text class="condition" x="362" y="141">Ținta Goto</text>
+      <text class="meaning" x="284" y="64">Eșec, mai este o încercare</text>
+      <text class="meaning" x="122" y="218">Afișează formularul</text>
+      <text class="meaning" x="446" y="218">Solicită o corecție</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="condition" x="206" y="141">یال ثابتِ اشتباه</text>
+      <text class="condition" x="362" y="141">مقصد Goto</text>
+      <text class="meaning" x="284" y="64">شکست، فرصت باقی است</text>
+      <text class="meaning" x="122" y="218">نمایش فرم سفارش</text>
+      <text class="meaning" x="446" y="218">درخواست اصلاح</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="condition" x="206" y="141">Téves rögzített él</text>
+      <text class="condition" x="362" y="141">A Goto célja</text>
+      <text class="meaning" x="284" y="64">Hiba, még javítható</text>
+      <text class="meaning" x="122" y="217" style="font-size:14px">Rendelési űrlap megjelenítése</text>
+      <text class="meaning" x="446" y="218">Javítás kérése</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="condition" x="206" y="141">Forkert fast kant</text>
+      <text class="condition" x="362" y="141">Mål for Goto</text>
+      <text class="meaning" x="284" y="64">Fejl, forsøg tilbage</text>
+      <text class="meaning" x="122" y="218">Vis bestillingsformular</text>
+      <text class="meaning" x="446" y="218">Anmod om rettelse</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="condition" x="206" y="141"><tspan x="206" y="131">Εσφαλμένη</tspan> <tspan x="206" y="151">σταθερή ακμή</tspan></text>
+      <text class="condition" x="362" y="141">Στόχος του Goto</text>
+      <text class="meaning" x="284" y="63" style="font-size:14px">Αποτυχία, απομένει προσπάθεια</text>
+      <text class="meaning" x="122" y="217" style="font-size:13px">Εμφάνιση φόρμας παραγγελίας</text>
+      <text class="meaning" x="446" y="218">Αίτημα διόρθωσης</text>
+    </g>
+  </defs>
+  <rect width="568" height="244" fill="#F7F8FA" />
+  <g>
+    <title lang="zh-CN">两个后继</title>
+    <title lang="en">Two successors</title>
+    <path id="test-preview" class="edge wrong" d="M236 74 V90 Q236 102 224 102 H134 Q122 102 122 114 V170" />
+    <path id="test-model" class="edge retry" d="M332 74 V90 Q332 102 344 102 H434 Q446 102 446 114 V170" />
+  </g>
+  <g>
+    <title lang="zh-CN">订单接口测试</title>
+    <title lang="en">Order endpoint test</title>
+    <rect class="operation" x="170" y="16" width="228" height="58" rx="10" />
+    <text class="code" x="284" y="41">test</text>
+  </g>
+  <g>
+    <title lang="zh-CN">预览节点</title>
+    <title lang="en">Preview node</title>
+    <rect class="operation" x="16" y="170" width="212" height="58" rx="10" />
+    <text class="code" x="122" y="195">preview</text>
+  </g>
+  <g>
+    <title lang="zh-CN">模型节点</title>
+    <title lang="en">Model node</title>
+    <rect class="operation" x="340" y="170" width="212" height="58" rx="10" />
+    <text class="code" x="446" y="195">model</text>
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

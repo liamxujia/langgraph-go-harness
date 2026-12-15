@@ -1,0 +1,22 @@
+package coffee
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func TestSubmitOrder(t *testing.T) {
+	req := httptest.NewRequest(http.MethodPost, "/orders",
+		strings.NewReader("product_id=americano"))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	response := httptest.NewRecorder()
+	submitOrder(response, req)
+	if response.Code != http.StatusOK {
+		t.Fatalf("期望状态 200，实际 %d；响应：%s", response.Code, response.Body.String())
+	}
+	if response.Body.String() != "americano" {
+		t.Fatalf("期望商品 americano，实际 %q", response.Body.String())
+	}
+}

@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="572" viewBox="0 0 460 572" role="img">
+  <title lang="zh-CN">run 准备并启动一次任务</title>
+  <title lang="en">How run prepares and starts a task</title>
+  <title lang="ru">Run – подготовка и запуск задачи</title>
+  <title lang="de">Run: Bereiten und starten einer Aufgabe vor.</title>
+  <title lang="ja">run はタスクを準備し、実行を開始する</title>
+  <title lang="fr">run Préparer et lancer une tâche</title>
+  <title lang="es">Run: preparar y iniciar una tarea.</title>
+  <title lang="it">Run: preparare e avviare una task</title>
+  <title lang="pt">Run: preparar e iniciar uma tarefa</title>
+  <title lang="pl">run Przygotowanie i uruchomienie zadania</title>
+  <title lang="nl">Run: bereid een taak voor en start die.</title>
+  <title lang="cs">run Připravit a spustit úlohu</title>
+  <title lang="tr">run bir görevı hazırlamak ve başlatmak</title>
+  <title lang="id">Run: Menyiapkan dan memulai sebuah tugas.</title>
+  <title lang="vi">run chuẩn bị và khởi động một nhiệm vụ</title>
+  <title lang="ko">run 작업을 준비하고 시작합니다.</title>
+  <title lang="sv">Förbered och starta en enskild uppgift.</title>
+  <title lang="ar">run: التحضير وتشغيل مهمة واحدة</title>
+  <title lang="uk">run Підготувати та запустити завдання</title>
+  <title lang="ro">execută și pornește o sarcină</title>
+  <title lang="fa">run: آماده کردن و شروع یک کار</title>
+  <title lang="hu">Elindítás: előkészítés és egy feladat futtatása</title>
+  <title lang="da">forberede og starte en enkelt opgave</title>
+  <title lang="el">εκτέλεση: Προετοιμασία και εκκίνηση μιας εργασίας</title>
+  <desc lang="zh-CN">main 传入模型模式与修复上限。run 选出 Model，创建项目目录，写入菜单和测试文件，再将 Model、LocalTools 与修复上限传给 runGraph，最后返回状态、执行轨迹和错误。</desc>
+  <desc lang="en">main provides the model mode and repair limit. run selects a model, creates the project, installs the menu and endpoint test, and calls runGraph with the model, tools, and limit. It returns the state, trace, and error.</desc>
+  <desc lang="ru">main передает параметры модели и максимальное значение для исправления ошибок. run выбирает модель, создает каталог проекта, записывает меню и файлы тестов, затем передает Model, LocalTools и максимальное значение для исправления ошибок в runGraph. В конце возвращается состояние, траектория выполнения и ошибки.</desc>
+  <desc lang="de">main übermittelt den Modellmodus und die maximale Reparaturgrenze. run wählt das Modell aus, erstellt die Projektverzeichnis, schreibt die Menü- und Testdateien, übermittelt anschließend das Modell, LocalTools und die maximale Reparaturgrenze an runGraph, und gibt schließlich den Status, den Ausführungsverlauf und Fehler zurück.</desc>
+  <desc lang="ja">mainはモデルパターンと修復上限を渡します。runはモデルを選択し、プロジェクトディレクトリを作成し、メニューとテストファイルを書き込み、その後モデル、LocalTools、そして修復上限をrunGraphに渡します。最後に状態、実行トラッキング、エラーを返します。</desc>
+  <desc lang="fr">main transmet le mode du modèle et la limite de réparation. run sélectionne le modèle, crée le dossier du projet, écrit les menus et les fichiers de test, puis transmet le modèle, LocalTools et la limite de réparation à runGraph, avant de retourner l’état, la trace d’exécution et les erreurs.</desc>
+  <desc lang="es">main introduce el modelo de modo y el límite máximo de reparación. run selecciona el modelo, crea la carpeta del proyecto, escribe los menús y archivos de prueba, luego pasa el modelo, LocalTools y el límite máximo de reparación a runGraph, y finalmente devuelve el estado, el recorrido de ejecución y los errores.</desc>
+  <desc lang="it">main trasmette il modello di modalità e il limite massimo di riparazione. run seleziona il Modello, crea la directory del progetto, scrive il menu e i file di test, poi trasmette il Modello, LocalTools e il limite massimo di riparazione a runGraph; infine restituisce lo stato, il percorso di esecuzione e gli errori.</desc>
+  <desc lang="pt">main transmite o modo do modelo e o limite máximo de correção. run seleciona o modelo, cria a pasta do projeto, escreve o menu e os arquivos de teste, depois passa o modelo, LocalTools e o limite máximo de correção para runGraph. Por fim, retorna o status, o trajeto de execução e os erros.</desc>
+  <desc lang="pl">main przekazuje try modelu i limit napraw. run wybiera Model, tworzy katalog projektu, zapisuje menu i pliki testowe, następnie przekazuje Model, LocalTools i limit napraw do runGraph, a na koniec zwraca status, ścieżkę wykonania i błędy.</desc>
+  <desc lang="nl">Het main-systeem stuurt de modellemodus en de beperkingen voor reparaties door. run selecteert het model, creëert de projectmap, schrijft de menu’s en testbestanden op, stuurt Model, LocalTools en de beperkingen voor reparaties naar runGraph, en geeft vervolgens de status, de uitvoeringsgeschiedenis en fouten terug.</desc>
+  <desc lang="cs">main předává modelový model a limit oprav. run vybere Model, vytvoří adresář projektu, zapsáí nabídku a testovací soubory, poté předá Model, LocalTools a limit oprav do runGraph, a nakonec vrací stav, průběh provádění a chyby.</desc>
+  <desc lang="tr">main, model modunu ve onarım sınırını iletir. run, Model'ı seçer, proje dizini oluşturur, menü ve test dosyalarını yazdırır, ardından Model, LocalTools ve onarım sınırını runGraph'a aktarır, son olarak durum, işlem izi ve hataları döndürür.</desc>
+  <desc lang="id">main menerima pola model dan batas pembaikan. run memilih Model, membuat direktori proyek, menulis menu dan file uji, kemudian mentransfer Model, LocalTools, dan batas pembaikan ke runGraph. Akhirnya, return status, jalur eksekusi, dan kesalahan.</desc>
+  <desc lang="vi">main truyền vào mô hình và giới hạn khả năng sửa chữa. run chọn ra mô hình, tạo thư mục dự án, ghi vào menu và tệp kiểm tra, sau đó truyền Model, LocalTools và giới hạn khả năng sửa chữa cho runGraph, cuối cùng trả về trạng thái, đường dẫn thực thi và lỗi.</desc>
+  <desc lang="ko">main은 모델 모드와 수정 한도를 전달합니다. run은 모델을 선택하고 프로젝트 디렉터리를 생성하며 메뉴와 테스트 파일을 작성한 뒤, Model, LocalTools 및 수정 한도를 runGraph에 전달합니다. 마지막으로 상태, 실행 경로, 오류를 반환합니다.</desc>
+  <desc lang="sv">Huvuddelen: Anger modellens inställningar och den maximala gränsen för reparation. kör: Välj modell, skapa projektmapp, skriv in menyer och testfiler, och sedan överför modell, LocalTools och felsökningsdata till runGraph. Slutligen returneras status, exekveringsspår och felmeddelanden.</desc>
+  <desc lang="ar">يتم إدخال نموذج النموذج والحد الأقصى للإصلاح إلى main. بعد ذلك، يتم اختيار النموذج، إنشاء مجلد المشروع، كتابة قائمة القوائم وملفات الاختبار، ثم نقل النموذج وLocalTools والحد الأقصى للإصلاح إلى runGraph. أخيرًا، يتم إرجاع الحالة ومسار التنفيذ والأخطاء.</desc>
+  <desc lang="uk">main передає режим моделі та максимальні значення для виправлення. run вибирає модель, створює каталог проекту, записує меню та файли тестів, потім передає Model, LocalTools та максимальні значення для виправлення до runGraph, і нарешті повертає статус, траєкторію виконання та помилки.</desc>
+  <desc lang="ro">„main” primește modelul și limita maximă de corecție. „run” selectează modelul, creează directorul proiectului, scrie meniul și fișierul de testare, apoi transmite modelul, „LocalTools” și limita maximă de corecție către „runGraph”. În final, returnează starea, traiectoria execuției și eventualele erori.</desc>
+  <desc lang="fa">الگوی مدل ورودی و حد اولیه تعمیرات، به run داده می‌شود. run، مدل را انتخاب کرده، پوشه پروژه را ایجاد می‌کند، منو و فایل‌های تست را نوشتاری می‌کند؛ سپس مدل، LocalTools و حد اولیه تعمیرات را به runGraph ارسال می‌کند. در نهایت، وضعیت، مسیر اجرا و خطاها را بازگردانده می‌شود.</desc>
+  <desc lang="hu">A fő rész a modell beállításait és a helyreállítási felső határt tartalmazza. A "run" funkció kiválaszt egy modellt, létrehoz egy projektkönyvtárat, írja be a menüt és a tesztfájlokat, majd továbbítja a modellt, a helyi eszközöket és a helyreállítási felső határt a runGraph-hez. Végül visszaadja a állapotot, az végrehajtási útvonalat és az esetleges hibákat.</desc>
+  <desc lang="da">Hovedfunktion: Overfører modelmønster og fastsætter grænsen for reparation. udvælg modellen, opret et projektmappe, indsæt menuer og testfiler, og overfør derefter modellen, LocalTools og den maksimale grænse til runGraph. Til sidst returneres status, udførelsessti og eventuelle fejl.</desc>
+  <desc lang="el">"Εισαγωγή του μοντέλου και καθορισμός ορίου διόρθωσης. Η λειτουργία επιλέγει το μοντέλο, δημιουργεί τον κατάλληλο κατάλογο, γράφει τα μενού και τα αρχεία δοκιμών, και στη συνέχεια μεταφέρει το μοντέλο, τα τοπικά εργαλεία και το όριο διόρθωσης στην runGraph. Τέλος, επιστρέφει την κατάσταση, την πορεία εκτέλεσης και τυχόν σφάλματα."</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .terminal { fill: #17191D; }
+      .terminal-label { fill: #FFFFFF; font-size: 16px; font-weight: 600; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .condition { font-size: 17px; font-weight: 600; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="meaning" x="230" y="64">读取 -model 与 -max-repairs</text>
+      <text class="meaning" x="230" y="148">开始一次任务</text>
+      <text class="meaning" x="230" y="232">得到 Model 函数</text>
+      <text class="meaning" x="230" y="316">取得项目目录</text>
+      <text class="condition" x="230" y="460">调用 runGraph</text>
+      <text class="meaning" x="230" y="483">传入 model、LocalTools 与 maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">返回 State、trace、error</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="meaning" x="230" y="64">Read -model and -max-repairs</text>
+      <text class="meaning" x="230" y="148">Start the task</text>
+      <text class="meaning" x="230" y="232">Obtain a Model function</text>
+      <text class="meaning" x="230" y="316">Open the project directory</text>
+      <text class="condition" x="230" y="460">Call runGraph</text>
+      <text class="meaning" x="230" y="483">Pass model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Return State, trace, error</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="meaning" x="230" y="64">Прочитать -model и -max-repairs</text>
+      <text class="meaning" x="230" y="148">Запустить задачу</text>
+      <text class="meaning" x="230" y="232">Получить функцию Model</text>
+      <text class="meaning" x="230" y="316">Открыть каталог проекта</text>
+      <text class="condition" x="230" y="460">Вызвать runGraph</text>
+      <text class="meaning" x="230" y="483">Передать model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Вернуть State, trace, error</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="meaning" x="230" y="64">-model und -max-repairs lesen</text>
+      <text class="meaning" x="230" y="148">Aufgabe starten</text>
+      <text class="meaning" x="230" y="232">Model-Funktion holen</text>
+      <text class="meaning" x="230" y="316">Projektverzeichnis öffnen</text>
+      <text class="condition" x="230" y="460">runGraph aufrufen</text>
+      <text class="meaning" x="230" y="483">model, LocalTools, maxRepairs übergeben</text>
+      <text class="terminal-label" x="230" y="544">State, trace, error zurückgeben</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="meaning" x="230" y="64">-model と -max-repairs を読む</text>
+      <text class="meaning" x="230" y="148">タスクを開始</text>
+      <text class="meaning" x="230" y="232">Model 関数を取得</text>
+      <text class="meaning" x="230" y="316">プロジェクトのディレクトリを開く</text>
+      <text class="condition" x="230" y="460">runGraph を呼ぶ</text>
+      <text class="meaning" x="230" y="483">model、LocalTools、maxRepairs を渡す</text>
+      <text class="terminal-label" x="230" y="544">State、trace、error を返す</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="meaning" x="230" y="64">Lire -model et -max-repairs</text>
+      <text class="meaning" x="230" y="148">Démarrer la tâche</text>
+      <text class="meaning" x="230" y="232">Obtenir une fonction Model</text>
+      <text class="meaning" x="230" y="316">Ouvrir le dossier du projet</text>
+      <text class="condition" x="230" y="460">Appeler runGraph</text>
+      <text class="meaning" x="230" y="483">Passer model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Renvoyer State, trace, error</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="meaning" x="230" y="64">Leer -model y -max-repairs</text>
+      <text class="meaning" x="230" y="148">Iniciar la tarea</text>
+      <text class="meaning" x="230" y="232">Obtener una función Model</text>
+      <text class="meaning" x="230" y="316">Abrir el directorio del proyecto</text>
+      <text class="condition" x="230" y="460">Llamar a runGraph</text>
+      <text class="meaning" x="230" y="483">Pasar model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Devolver State, trace, error</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="meaning" x="230" y="64">Leggi -model e -max-repairs</text>
+      <text class="meaning" x="230" y="148">Avvia il compito</text>
+      <text class="meaning" x="230" y="232">Ottieni una funzione Model</text>
+      <text class="meaning" x="230" y="316">Apri la directory del progetto</text>
+      <text class="condition" x="230" y="460">Chiama runGraph</text>
+      <text class="meaning" x="230" y="483">Passa model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Restituisci State, trace, error</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="meaning" x="230" y="64">Ler -model e -max-repairs</text>
+      <text class="meaning" x="230" y="148">Iniciar a tarefa</text>
+      <text class="meaning" x="230" y="232">Obter uma função Model</text>
+      <text class="meaning" x="230" y="316">Abrir o diretório do projeto</text>
+      <text class="condition" x="230" y="460">Chamar runGraph</text>
+      <text class="meaning" x="230" y="483">Passar model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Devolver State, trace, error</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="meaning" x="230" y="64">Odczytaj -model i -max-repairs</text>
+      <text class="meaning" x="230" y="148">Rozpocznij zadanie</text>
+      <text class="meaning" x="230" y="232">Pobierz funkcję Model</text>
+      <text class="meaning" x="230" y="316">Otwórz katalog projektu</text>
+      <text class="condition" x="230" y="460">Wywołaj runGraph</text>
+      <text class="meaning" x="230" y="483">Przekaż model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Zwróć State, trace, error</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="meaning" x="230" y="64">Lees -model en -max-repairs</text>
+      <text class="meaning" x="230" y="148">Start de taak</text>
+      <text class="meaning" x="230" y="232">Haal een Model-functie op</text>
+      <text class="meaning" x="230" y="316">Open de projectmap</text>
+      <text class="condition" x="230" y="460">Roep runGraph aan</text>
+      <text class="meaning" x="230" y="483">Geef model, LocalTools, maxRepairs mee</text>
+      <text class="terminal-label" x="230" y="544">Geef State, trace, error terug</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="meaning" x="230" y="64">Načíst -model a -max-repairs</text>
+      <text class="meaning" x="230" y="148">Spustit úlohu</text>
+      <text class="meaning" x="230" y="232">Získat funkci Model</text>
+      <text class="meaning" x="230" y="316">Otevřít adresář projektu</text>
+      <text class="condition" x="230" y="460">Zavolat runGraph</text>
+      <text class="meaning" x="230" y="483">Předat model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Vrátit State, trace, error</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="meaning" x="230" y="64">-model ve -max-repairs oku</text>
+      <text class="meaning" x="230" y="148">Görevi başlat</text>
+      <text class="meaning" x="230" y="232">Model işlevini al</text>
+      <text class="meaning" x="230" y="316">Proje dizinini aç</text>
+      <text class="condition" x="230" y="460">runGraph çağır</text>
+      <text class="meaning" x="230" y="483">model, LocalTools, maxRepairs ilet</text>
+      <text class="terminal-label" x="230" y="544">State, trace, error döndür</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="meaning" x="230" y="64">Baca -model dan -max-repairs</text>
+      <text class="meaning" x="230" y="148">Mulai tugas</text>
+      <text class="meaning" x="230" y="232">Ambil fungsi Model</text>
+      <text class="meaning" x="230" y="316">Buka direktori proyek</text>
+      <text class="condition" x="230" y="460">Panggil runGraph</text>
+      <text class="meaning" x="230" y="483">Teruskan model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Kembalikan State, trace, error</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="meaning" x="230" y="64">Đọc -model và -max-repairs</text>
+      <text class="meaning" x="230" y="148">Bắt đầu tác vụ</text>
+      <text class="meaning" x="230" y="232">Lấy hàm Model</text>
+      <text class="meaning" x="230" y="316">Mở thư mục dự án</text>
+      <text class="condition" x="230" y="460">Gọi runGraph</text>
+      <text class="meaning" x="230" y="483">Truyền model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Trả State, trace, error</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="meaning" x="230" y="64">-model 및 -max-repairs 읽기</text>
+      <text class="meaning" x="230" y="148">작업 시작</text>
+      <text class="meaning" x="230" y="232">Model 함수 가져오기</text>
+      <text class="meaning" x="230" y="316">프로젝트 디렉터리 열기</text>
+      <text class="condition" x="230" y="460">runGraph 호출</text>
+      <text class="meaning" x="230" y="483">model, LocalTools, maxRepairs 전달</text>
+      <text class="terminal-label" x="230" y="544">State, trace, error 반환</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="meaning" x="230" y="64">Läs -model och -max-repairs</text>
+      <text class="meaning" x="230" y="148">Starta uppgiften</text>
+      <text class="meaning" x="230" y="232">Hämta en Model-funktion</text>
+      <text class="meaning" x="230" y="316">Öppna projektkatalogen</text>
+      <text class="condition" x="230" y="460">Anropa runGraph</text>
+      <text class="meaning" x="230" y="483">Skicka model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Returnera State, trace, error</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="meaning" x="230" y="64">قراءة ‎-model و‎-max-repairs</text>
+      <text class="meaning" x="230" y="148">بدء المهمة</text>
+      <text class="meaning" x="230" y="232">جلب دالة Model</text>
+      <text class="meaning" x="230" y="316">فتح مجلد المشروع</text>
+      <text class="condition" x="230" y="460">استدعاء runGraph</text>
+      <text class="meaning" x="230" y="483">تمرير model وLocalTools وmaxRepairs</text>
+      <text class="terminal-label" x="230" y="544">إرجاع State وtrace وerror</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="meaning" x="230" y="64">Прочитати -model і -max-repairs</text>
+      <text class="meaning" x="230" y="148">Почати завдання</text>
+      <text class="meaning" x="230" y="232">Отримати функцію Model</text>
+      <text class="meaning" x="230" y="316">Відкрити каталог проєкту</text>
+      <text class="condition" x="230" y="460">Викликати runGraph</text>
+      <text class="meaning" x="230" y="483">Передати model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Повернути State, trace, error</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="meaning" x="230" y="64">Citește -model și -max-repairs</text>
+      <text class="meaning" x="230" y="148">Pornește sarcina</text>
+      <text class="meaning" x="230" y="232">Obține o funcție Model</text>
+      <text class="meaning" x="230" y="316">Deschide directorul proiectului</text>
+      <text class="condition" x="230" y="460">Apelează runGraph</text>
+      <text class="meaning" x="230" y="483">Transmite model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Returnează State, trace, error</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="meaning" x="230" y="64">خواندن ‎-model و ‎-max-repairs</text>
+      <text class="meaning" x="230" y="148">شروع کار</text>
+      <text class="meaning" x="230" y="232">گرفتن تابع Model</text>
+      <text class="meaning" x="230" y="316">باز کردن پوشهٔ پروژه</text>
+      <text class="condition" x="230" y="460">فراخوانی runGraph</text>
+      <text class="meaning" x="230" y="483">ارسال model، LocalTools، maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">بازگرداندن State، trace، error</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="meaning" x="230" y="64">-model és -max-repairs olvasása</text>
+      <text class="meaning" x="230" y="148">Feladat indítása</text>
+      <text class="meaning" x="230" y="232">Model függvény lekérése</text>
+      <text class="meaning" x="230" y="316">Projektkönyvtár megnyitása</text>
+      <text class="condition" x="230" y="460">runGraph hívása</text>
+      <text class="meaning" x="230" y="483">model, LocalTools, maxRepairs átadása</text>
+      <text class="terminal-label" x="230" y="544">State, trace, error visszaadása</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="meaning" x="230" y="64">Læs -model og -max-repairs</text>
+      <text class="meaning" x="230" y="148">Start opgaven</text>
+      <text class="meaning" x="230" y="232">Hent en Model-funktion</text>
+      <text class="meaning" x="230" y="316">Åbn projektmappen</text>
+      <text class="condition" x="230" y="460">Kald runGraph</text>
+      <text class="meaning" x="230" y="483">Overfør model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Returnér State, trace, error</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="meaning" x="230" y="64">Ανάγνωση -model και -max-repairs</text>
+      <text class="meaning" x="230" y="148">Έναρξη εργασίας</text>
+      <text class="meaning" x="230" y="232">Λήψη συνάρτησης Model</text>
+      <text class="meaning" x="230" y="316">Άνοιγμα καταλόγου έργου</text>
+      <text class="condition" x="230" y="460">Κλήση runGraph</text>
+      <text class="meaning" x="230" y="483">Μεταβίβαση model, LocalTools, maxRepairs</text>
+      <text class="terminal-label" x="230" y="544">Επιστροφή State, trace, error</text>
+    </g>
+  </defs>
+  <rect width="460" height="572" fill="#F7F8FA" />
+  <g>
+    <path id="main-run" class="edge" d="M230 74 V100" />
+    <path id="run-model" class="edge" d="M230 158 V184" />
+    <path id="model-project" class="edge" d="M230 242 V268" />
+    <path id="project-files" class="edge" d="M230 326 V352" />
+    <path id="files-graph" class="edge" d="M230 410 V436" />
+    <path id="graph-return" class="edge" d="M230 494 V520" />
+  </g>
+  <g>
+    <rect class="operation" x="24" y="16" width="412" height="58" rx="10" />
+    <text class="code" x="230" y="41">main</text>
+    <rect class="operation" x="24" y="100" width="412" height="58" rx="10" />
+    <text class="code" x="230" y="125">run(mode, maxRepairs)</text>
+    <rect class="operation" x="24" y="184" width="412" height="58" rx="10" />
+    <text class="code" x="230" y="209">selectModel(mode)</text>
+    <rect class="operation" x="24" y="268" width="412" height="58" rx="10" />
+    <text class="code" x="230" y="293">os.MkdirTemp → os.OpenRoot</text>
+    <rect class="operation" x="24" y="352" width="412" height="58" rx="10" />
+    <text class="code" x="230" y="374" style="font-size:17px">writeFile(project, menuRequest())</text>
+    <text class="code" x="230" y="398" style="font-size:17px">project.WriteFile("order_test.go", …)</text>
+    <rect class="operation" x="24" y="436" width="412" height="58" rx="10" />
+    <rect class="terminal" x="64" y="520" width="332" height="36" rx="18" />
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

@@ -1,0 +1,478 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="508" viewBox="0 0 576 508" role="img">
+  <title lang="zh-CN">一个 Super-step 的状态可见时机</title>
+  <title lang="en">When an update becomes visible in a super-step</title>
+  <title lang="ru">Время, когда виден статус Super-step</title>
+  <title lang="de">Die Zeit, in der der Zustand eines Super-Step sichtbar ist</title>
+  <title lang="ja">Super-stepの状態が見えるタイミング</title>
+  <title lang="fr">Le moment où l’état d’un Super-step est visible</title>
+  <title lang="es">El momento en que se puede ver el estado de un Super-step</title>
+  <title lang="it">Il momento in cui è visibile lo stato di un Super-step</title>
+  <title lang="pt">O momento em que o estado de um Super-step pode ser visto</title>
+  <title lang="pl">Czas, w którym stan Super-step jest widoczny</title>
+  <title lang="nl">Wanneer een Super-step-toestand zichtbaar is</title>
+  <title lang="cs">Kdy je stav Super-step viditelný</title>
+  <title lang="tr">Bir Super-step durumunun görünür olma zamanı</title>
+  <title lang="id">Waktu yang tepat untuk melihat keadaan Super-step.</title>
+  <title lang="vi">Thời điểm có thể thấy trạng thái Super-step</title>
+  <title lang="ko">Super-step 상태가 보이기 시작하는 시점</title>
+  <title lang="sv">En situation där ett "Super-step" tillstånd är synligt.</title>
+  <title lang="ar">وقت يمكن فيه رؤية حالة Super-step</title>
+  <title lang="uk">Час, коли стан Super-step може бути видимим</title>
+  <title lang="ro">Momentul în care se poate observa starea „Super-step”.</title>
+  <title lang="fa">زمانی که حالت Super-step قابل مشاهده است</title>
+  <title lang="hu">Egy Super-step állapotának megfigyelhető pillanatai</title>
+  <title lang="da">Et øjeblik, hvor en "Super-step" tilstand er synlig.</title>
+  <title lang="el">Πότε γίνονται ορατές οι αλλαγές κατάστασης σε ένα super-step</title>
+  <desc lang="zh-CN">轮初 Reports 为空。字段检查和响应状态检查各交回一条报告。轮末合并后，下一轮的 preview 在点单表单下方列出两条报告。</desc>
+  <desc lang="en">Both checks read an empty report list at the start of the round. Each returns one report. After the merge, the next round’s preview lists both reports beneath the order form.</desc>
+  <desc lang="ru">Репорты за первый раунд отсутствуют. Проверка полей и состояние ответов создают соответствующие отчеты. После объединения всех отчетов после окончания раунда, в форме заказа предварительные данные для следующего раунда будут отображаться в двух отчетах под формой заказа.</desc>
+  <desc lang="de">Der Bericht für den Beginn der Runde ist leer. Die Überprüfung der Felder sowie die Überprüfung des Status der Antworten liefern jeweils einen Bericht. Nach der Kombination der Berichte am Ende der Runde werden zwei Berichte für den Vorverkauf der nächsten Runde unter dem Bestellformular angezeigt.</desc>
+  <desc lang="ja">ラウンド開始時のレポートは空です。フィールドのチェックと応答状態のチェックについて、それぞれ1件ずつのレポートが返されます。ラウンド終了後に統合されると、次のラウンドのプレビューが注文フォームの下に2件のレポートとして表示されます。</desc>
+  <desc lang="fr">Le rapport de début de tour est vide. L’examen des champs et l’examen de l’état de réponse renvoient chacun un rapport. Après la fusion à la fin de la tour, les deux rapports du préview de la prochaine tour sont affichés sous le formulaire de commande.</desc>
+  <desc lang="es">El informe de la ronda inicial es vacío. La verificación de los campos y la verificación del estado de la respuesta devuelven cada uno un informe. Después de la combinación de las rondas, el preview de la siguiente ronda se muestra en dos informes debajo del formulario de pedidos.</desc>
+  <desc lang="it">Il Report di inizio turno è vuoto. La verifica dei campi e la verifica dello stato della risposta restituiscono ciascuno un report. Dopo la combinazione dei report alla fine del turno, due report vengono elencati sotto il formulario di prenotazione per la prossima fase.</desc>
+  <desc lang="pt">O relatório de início da rodada está vazio. A verificação dos campos e a verificação do status da resposta geram um relatório cada. Após a combinação das informações no final da rodada, duas relatórios são exibidos abaixo do formulário de pedidos na próxima rodada.</desc>
+  <desc lang="pl">Runda początkowa: raporty są puste. Sprawdzanie pola i sprawdzanie stanu odpowiedzi zwracają po jednym raporcie. Po połączeniu rundy końcowej, preview następnej rundy jest przedstawiony w dwóch raportach pod formularzem zamówień.</desc>
+  <desc lang="nl">Rondebegin rapporten zijn leeg. De controle van de velden en de controle van de reactiestatus leveren elk een rapport op. Na het combineren van de rondes, worden twee rapporten weergegeven onder het formulier voor bestellingen voor de volgende ronde.</desc>
+  <desc lang="cs">V rámci kola začátku je Report prázdný. Kontrola polí a kontrola stavu odpovědí předávají každá jeden report. Po sloučení na konci kola jsou dva reporty uvedeny pod formulářem objednání jídla pro další kolo preview.</desc>
+  <desc lang="tr">Sıra başında raporlar boş. Alan kontrolü ve yanıt durumunun kontrolü için her biri bir rapor döndürdü. Sıra sonunda birleştirildikten sonra, bir sonraki sıranın önizlemesi sipariş formunun altında iki rapor listelenir.</desc>
+  <desc lang="id">Laporan untuk tahap awal tidak ada. Pemeriksaan field dan pemeriksaan status respons masing-masing menghasilkan satu laporan. Setelah tahap berikutnya digabungkan, preview untuk tahap berikutnya akan ditampilkan dalam dua laporan di bawah form pesanan.</desc>
+  <desc lang="vi">Báo cáo của vòng đầu tiên là trống. Việc kiểm tra các trường dữ liệu và trạng thái phản hồi đều tạo ra một báo cáo cho mỗi trường. Sau khi kết hợp các báo cáo này, bản xem trước của vòng tiếp theo sẽ được liệt kê dưới biểu mẫu đặt đơn, với hai báo cáo.</desc>
+  <desc lang="ko">룬초 Reports는 비어 있습니다. 필드 검사와 응답 상태 검사는 각각 하나의 보고서를 반환합니다. 룬말이 합치된 후, 다음 룬의 preview은 주문 양식 아래에 두 개의 보고서로 표시됩니다.</desc>
+  <desc lang="sv">Rapporterna från "Round 1" är tomma. Rapporter om kontroll av fält och status för svar levereras separat. Efter att "Round 1" har slutförts, listas två rapporter under "Orderform", vilket visar sammanfattningen av resultaten från den första rundan.</desc>
+  <desc lang="ar">تكون تقارير دورة البداية خالية. يتم إرجاع تقرير واحد لكل من فحص الحقول وفحص حالة الاستجابة. بعد دمج الدورات، يتم عرض تقريرين تحت نموذج الطلبات في الدورة التالية.</desc>
+  <desc lang="uk">Репорти на початок циклу — порожні. Перевірка полів та перевірка статусу відповіді повертають по одному репорту. Після об’єднання наприкінці циклу, preview наступного циклу вказано у два репорти під формою замовлення.</desc>
+  <desc lang="ro">Rapoartele de la etapa inițială sunt incomplete. Fiecare dintre rapoartele de verificare a câmpurilor și de verificare a stării de răspuns generează un raport separat. După faza finală, următoarea etapă prezintă două rapoarte sub formularul de comandă.</desc>
+  <desc lang="fa">گزارش‌های مربوط به پیستون اول خالی هستند. بررسی فیلدها و وضعیت پاسخ‌ها نیز به صورت جداگانه گزارش شده‌اند. پس از ترکیب گزارش‌ها در پایان پیستون، دو گزارش مربوط به پیش‌نمایش پیستون بعدی در زیر فرم سفارش‌گذاری نمایش داده می‌شوند.</desc>
+  <desc lang="hu">A "Round 초" jelentések üresek. A mezők ellenőrzése és a válaszok állapotának ellenőrzése külön-külön jelentéseket hoznak létre. A "Round 초" végén, a következő kör előzetese két jelentést tartalmaz a megrendelő formában.</desc>
+  <desc lang="da">Rapporterne for "Round 1" er tomme. Rapporter om kontrol af felter og status for svar leveres hver. Efter samlingen i slutningen af "Round 1" er der to rapporter, der er angivet under "Preview" i bestillingsformularen.</desc>
+  <desc lang="el">Στην αρχή του γύρου η λίστα Reports είναι κενή. Ο έλεγχος πεδίου και ο έλεγχος κατάστασης απόκρισης επιστρέφουν από μία αναφορά. Μετά τη συγχώνευση στο τέλος του γύρου, ο κόμβος preview του επόμενου γύρου εμφανίζει και τις δύο αναφορές κάτω από τη φόρμα παραγγελίας.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .terminal { fill: #17191D; }
+      .terminal-label { fill: #FFFFFF; font-size: 16px; font-weight: 600; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="terminal-label" x="288" y="39">本轮开始</text>
+      <text class="meaning" x="288" y="124">轮初 State</text>
+      <text class="condition" x="144" y="210">字段检查</text>
+      <text class="meaning" x="144" y="233">读到 0 条报告</text>
+      <text class="condition" x="432" y="210">响应状态检查</text>
+      <text class="meaning" x="432" y="233">读到 0 条报告</text>
+      <text class="condition" x="172" y="282">Update：字段报告</text>
+      <text class="condition" x="404" y="282">Update：状态报告</text>
+      <text class="condition" x="288" y="358">轮末合并</text>
+      <text class="meaning" x="288" y="381">两条报告</text>
+      <text class="condition" x="375" y="418">下一轮</text>
+      <text class="meaning" x="288" y="482">在表单下列出两条报告</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="terminal-label" x="288" y="39">Round starts</text>
+      <text class="meaning" x="288" y="124">Input state</text>
+      <text class="condition" x="144" y="210">Field check</text>
+      <text class="meaning" x="144" y="233">Reads 0 reports</text>
+      <text class="condition" x="432" y="210">Status check</text>
+      <text class="meaning" x="432" y="233">Reads 0 reports</text>
+      <text class="condition" x="172" y="282">Update: field report</text>
+      <text class="condition" x="404" y="282">Update: status report</text>
+      <text class="condition" x="288" y="358">Merge updates</text>
+      <text class="meaning" x="288" y="381">Two reports</text>
+      <text class="condition" x="375" y="418">Next round</text>
+      <text class="meaning" x="288" y="482">List both reports</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Начало раунда</text>
+      <text class="meaning" x="288" y="124">Входное состояние</text>
+      <text class="condition" x="144" y="210">Проверка поля</text>
+      <text class="meaning" x="144" y="233">Прочитано 0 отчётов</text>
+      <text class="condition" x="432" y="210">Проверка статуса</text>
+      <text class="meaning" x="432" y="233">Прочитано 0 отчётов</text>
+      <text class="condition" x="172" y="282">Update: отчёт о поле</text>
+      <text class="condition" x="404" y="282">Update: отчёт о статусе</text>
+      <text class="condition" x="288" y="358" style="font-size:16px">Объединить изменения</text>
+      <text class="meaning" x="288" y="381">Два отчёта</text>
+      <text class="condition" x="375" y="418">Далее</text>
+      <text class="meaning" x="288" y="482">Показать оба отчёта</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Rundenbeginn</text>
+      <text class="meaning" x="288" y="124">Eingangszustand</text>
+      <text class="condition" x="144" y="210">Feld prüfen</text>
+      <text class="meaning" x="144" y="233">Liest 0 Berichte</text>
+      <text class="condition" x="432" y="210">Status prüfen</text>
+      <text class="meaning" x="432" y="233">Liest 0 Berichte</text>
+      <text class="condition" x="172" y="282">Update: Feldbericht</text>
+      <text class="condition" x="404" y="282">Update: Statusbericht</text>
+      <text class="condition" x="288" y="358">Änderungen vereinen</text>
+      <text class="meaning" x="288" y="381">Zwei Berichte</text>
+      <text class="condition" x="375" y="418">Nächste Runde</text>
+      <text class="meaning" x="288" y="482">Beide Berichte anzeigen</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">ラウンド開始</text>
+      <text class="meaning" x="288" y="124">開始時の状態</text>
+      <text class="condition" x="144" y="210">フィールド検査</text>
+      <text class="meaning" x="144" y="233">報告は 0 件</text>
+      <text class="condition" x="432" y="210">ステータス検査</text>
+      <text class="meaning" x="432" y="233">報告は 0 件</text>
+      <text class="condition" x="172" y="282">Update：フィールド報告</text>
+      <text class="condition" x="404" y="282">Update：ステータス報告</text>
+      <text class="condition" x="288" y="358">更新をマージ</text>
+      <text class="meaning" x="288" y="381">報告 2 件</text>
+      <text class="condition" x="375" y="418">次のラウンド</text>
+      <text class="meaning" x="288" y="482">両方の報告を表示</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Début du tour</text>
+      <text class="meaning" x="288" y="124">État initial</text>
+      <text class="condition" x="144" y="210">Vérifier le champ</text>
+      <text class="meaning" x="144" y="233">Lit 0 rapport</text>
+      <text class="condition" x="432" y="210">Vérifier le statut</text>
+      <text class="meaning" x="432" y="233">Lit 0 rapport</text>
+      <text class="condition" x="172" y="281" style="font-size:15px">Update : rapport de champ</text>
+      <text class="condition" x="404" y="282" style="font-size:16px">Update : rapport de statut</text>
+      <text class="condition" x="288" y="357" style="font-size:15px">Fusionner les mises à jour</text>
+      <text class="meaning" x="288" y="381">Deux rapports</text>
+      <text class="condition" x="375" y="418">Tour suivant</text>
+      <text class="meaning" x="288" y="482">Afficher les deux rapports</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Inicio de ronda</text>
+      <text class="meaning" x="288" y="124">Estado inicial</text>
+      <text class="condition" x="144" y="210">Comprobar campo</text>
+      <text class="meaning" x="144" y="233">Lee 0 informes</text>
+      <text class="condition" x="432" y="210">Comprobar estado</text>
+      <text class="meaning" x="432" y="233">Lee 0 informes</text>
+      <text class="condition" x="172" y="281" style="font-size:15px">Update: informe del campo</text>
+      <text class="condition" x="404" y="281" style="font-size:15px">Update: informe del estado</text>
+      <text class="condition" x="288" y="358">Combinar cambios</text>
+      <text class="meaning" x="288" y="381">Dos informes</text>
+      <text class="condition" x="375" y="418">Siguiente ronda</text>
+      <text class="meaning" x="288" y="482">Mostrar ambos informes</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Inizio turno</text>
+      <text class="meaning" x="288" y="124">Stato iniziale</text>
+      <text class="condition" x="144" y="210">Controllo del campo</text>
+      <text class="meaning" x="144" y="233">Legge 0 rapporti</text>
+      <text class="condition" x="432" y="210">Controllo dello stato</text>
+      <text class="meaning" x="432" y="233">Legge 0 rapporti</text>
+      <text class="condition" x="172" y="282"><tspan x="172" y="272">Update: rapporto</tspan> <tspan x="172" y="292">sul campo</tspan></text>
+      <text class="condition" x="404" y="282"><tspan x="404" y="272">Update: rapporto</tspan> <tspan x="404" y="292">sullo stato</tspan></text>
+      <text class="condition" x="288" y="358" style="font-size:16px">Unisci gli aggiornamenti</text>
+      <text class="meaning" x="288" y="381">Due rapporti</text>
+      <text class="condition" x="375" y="418">Turno seguente</text>
+      <text class="meaning" x="288" y="482">Elenca i due rapporti</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Início da rodada</text>
+      <text class="meaning" x="288" y="124">Estado inicial</text>
+      <text class="condition" x="144" y="210">Verificar campo</text>
+      <text class="meaning" x="144" y="233">Lê 0 relatórios</text>
+      <text class="condition" x="432" y="210">Verificar status</text>
+      <text class="meaning" x="432" y="233">Lê 0 relatórios</text>
+      <text class="condition" x="172" y="281" style="font-size:15px">Update: relatório do campo</text>
+      <text class="condition" x="404" y="281" style="font-size:15px">Update: relatório do status</text>
+      <text class="condition" x="288" y="358">Mesclar alterações</text>
+      <text class="meaning" x="288" y="381">Dois relatórios</text>
+      <text class="condition" x="375" y="418">Próxima rodada</text>
+      <text class="meaning" x="288" y="482">Exibir os dois relatórios</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Początek rundy</text>
+      <text class="meaning" x="288" y="124">Stan wejściowy</text>
+      <text class="condition" x="144" y="210">Kontrola pola</text>
+      <text class="meaning" x="144" y="233">Odczyt: 0 raportów</text>
+      <text class="condition" x="432" y="210">Kontrola statusu</text>
+      <text class="meaning" x="432" y="233">Odczyt: 0 raportów</text>
+      <text class="condition" x="172" y="282">Update: raport pola</text>
+      <text class="condition" x="404" y="282">Update: raport statusu</text>
+      <text class="condition" x="288" y="358">Scal zmiany</text>
+      <text class="meaning" x="288" y="381">Dwa raporty</text>
+      <text class="condition" x="375" y="418">Kolejna runda</text>
+      <text class="meaning" x="288" y="482">Pokaż oba raporty</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Begin van ronde</text>
+      <text class="meaning" x="288" y="124">Invoertoestand</text>
+      <text class="condition" x="144" y="210">Veldcontrole</text>
+      <text class="meaning" x="144" y="233">Leest 0 rapporten</text>
+      <text class="condition" x="432" y="210">Statuscontrole</text>
+      <text class="meaning" x="432" y="233">Leest 0 rapporten</text>
+      <text class="condition" x="172" y="282">Update: veldrapport</text>
+      <text class="condition" x="404" y="282">Update: statusrapport</text>
+      <text class="condition" x="288" y="358" style="font-size:16px">Voeg wijzigingen samen</text>
+      <text class="meaning" x="288" y="381">Twee rapporten</text>
+      <text class="condition" x="375" y="418">Volgende ronde</text>
+      <text class="meaning" x="288" y="482">Toon beide rapporten</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Začátek kola</text>
+      <text class="meaning" x="288" y="124">Vstupní stav</text>
+      <text class="condition" x="144" y="210">Kontrola pole</text>
+      <text class="meaning" x="144" y="233">Čte 0 hlášení</text>
+      <text class="condition" x="432" y="210">Kontrola stavu</text>
+      <text class="meaning" x="432" y="233">Čte 0 hlášení</text>
+      <text class="condition" x="172" y="282">Update: hlášení o poli</text>
+      <text class="condition" x="404" y="282">Update: hlášení o stavu</text>
+      <text class="condition" x="288" y="358">Sloučit změny</text>
+      <text class="meaning" x="288" y="381">Dvě hlášení</text>
+      <text class="condition" x="375" y="418">Další kolo</text>
+      <text class="meaning" x="288" y="482">Vypsat obě hlášení</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Tur başlıyor</text>
+      <text class="meaning" x="288" y="124">Giriş durumu</text>
+      <text class="condition" x="144" y="210">Alan denetimi</text>
+      <text class="meaning" x="144" y="233">0 rapor okur</text>
+      <text class="condition" x="432" y="210">Durum denetimi</text>
+      <text class="meaning" x="432" y="233">0 rapor okur</text>
+      <text class="condition" x="172" y="282">Update: alan raporu</text>
+      <text class="condition" x="404" y="282">Update: durum raporu</text>
+      <text class="condition" x="288" y="358">Değişiklikleri birleştir</text>
+      <text class="meaning" x="288" y="381">İki rapor</text>
+      <text class="condition" x="375" y="418">Sonraki tur</text>
+      <text class="meaning" x="288" y="482">İki raporu listele</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Putaran dimulai</text>
+      <text class="meaning" x="288" y="124">Keadaan awal</text>
+      <text class="condition" x="144" y="210">Periksa kolom</text>
+      <text class="meaning" x="144" y="233">Membaca 0 laporan</text>
+      <text class="condition" x="432" y="210">Periksa status</text>
+      <text class="meaning" x="432" y="233">Membaca 0 laporan</text>
+      <text class="condition" x="172" y="282">Update: laporan kolom</text>
+      <text class="condition" x="404" y="282">Update: laporan status</text>
+      <text class="condition" x="288" y="358">Gabungkan perubahan</text>
+      <text class="meaning" x="288" y="381">Dua laporan</text>
+      <text class="condition" x="375" y="418">Putaran berikut</text>
+      <text class="meaning" x="288" y="482">Tampilkan kedua laporan</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Bắt đầu vòng</text>
+      <text class="meaning" x="288" y="124">Trạng thái đầu vòng</text>
+      <text class="condition" x="144" y="210">Kiểm tra trường</text>
+      <text class="meaning" x="144" y="233">Đọc 0 báo cáo</text>
+      <text class="condition" x="432" y="210">Kiểm tra trạng thái</text>
+      <text class="meaning" x="432" y="233">Đọc 0 báo cáo</text>
+      <text class="condition" x="172" y="282">Update: báo cáo trường</text>
+      <text class="condition" x="404" y="282" style="font-size:16px">Update: báo cáo trạng thái</text>
+      <text class="condition" x="288" y="358">Hợp nhất cập nhật</text>
+      <text class="meaning" x="288" y="381">Hai báo cáo</text>
+      <text class="condition" x="375" y="418">Vòng sau</text>
+      <text class="meaning" x="288" y="482">Liệt kê hai báo cáo</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">라운드 시작</text>
+      <text class="meaning" x="288" y="124">초기 상태</text>
+      <text class="condition" x="144" y="210">필드 검사</text>
+      <text class="meaning" x="144" y="233">보고서 0개 읽음</text>
+      <text class="condition" x="432" y="210">상태 검사</text>
+      <text class="meaning" x="432" y="233">보고서 0개 읽음</text>
+      <text class="condition" x="172" y="282">Update: 필드 보고서</text>
+      <text class="condition" x="404" y="282">Update: 상태 보고서</text>
+      <text class="condition" x="288" y="358">업데이트 병합</text>
+      <text class="meaning" x="288" y="381">보고서 2개</text>
+      <text class="condition" x="375" y="418">다음 라운드</text>
+      <text class="meaning" x="288" y="482">두 보고서 표시</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Omgången börjar</text>
+      <text class="meaning" x="288" y="124">Starttillstånd</text>
+      <text class="condition" x="144" y="210">Fältkontroll</text>
+      <text class="meaning" x="144" y="233">Läser 0 rapporter</text>
+      <text class="condition" x="432" y="210">Statuskontroll</text>
+      <text class="meaning" x="432" y="233">Läser 0 rapporter</text>
+      <text class="condition" x="172" y="282">Update: fältrapport</text>
+      <text class="condition" x="404" y="282">Update: statusrapport</text>
+      <text class="condition" x="288" y="358">Slå ihop ändringarna</text>
+      <text class="meaning" x="288" y="381">Två rapporter</text>
+      <text class="condition" x="375" y="418">Nästa omgång</text>
+      <text class="meaning" x="288" y="482">Visa båda rapporterna</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="terminal-label" x="288" y="39">بدء الجولة</text>
+      <text class="meaning" x="288" y="124">حالة الإدخال</text>
+      <text class="condition" x="144" y="210">فحص الحقل</text>
+      <text class="meaning" x="144" y="233">يقرأ 0 تقارير</text>
+      <text class="condition" x="432" y="210">فحص الحالة</text>
+      <text class="meaning" x="432" y="233">يقرأ 0 تقارير</text>
+      <text class="condition" x="172" y="282">Update: تقرير الحقل</text>
+      <text class="condition" x="404" y="282">Update: تقرير الحالة</text>
+      <text class="condition" x="288" y="358">دمج التحديثات</text>
+      <text class="meaning" x="288" y="381">تقريران</text>
+      <text class="condition" x="375" y="418">الجولة التالية</text>
+      <text class="meaning" x="288" y="482">عرض التقريرين</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Початок раунду</text>
+      <text class="meaning" x="288" y="124">Вхідний стан</text>
+      <text class="condition" x="144" y="210">Перевірка поля</text>
+      <text class="meaning" x="144" y="233">Прочитано 0 звітів</text>
+      <text class="condition" x="432" y="210">Перевірка статусу</text>
+      <text class="meaning" x="432" y="233">Прочитано 0 звітів</text>
+      <text class="condition" x="172" y="282">Update: звіт про поле</text>
+      <text class="condition" x="404" y="282">Update: звіт про статус</text>
+      <text class="condition" x="288" y="358">Об’єднати зміни</text>
+      <text class="meaning" x="288" y="381">Два звіти</text>
+      <text class="condition" x="375" y="418">Наступний раунд</text>
+      <text class="meaning" x="288" y="482">Показати обидва звіти</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Începe runda</text>
+      <text class="meaning" x="288" y="124">Stare inițială</text>
+      <text class="condition" x="144" y="210">Verificare câmp</text>
+      <text class="meaning" x="144" y="233">Citește 0 rapoarte</text>
+      <text class="condition" x="432" y="210">Verificare stare</text>
+      <text class="meaning" x="432" y="233">Citește 0 rapoarte</text>
+      <text class="condition" x="172" y="282">Update: raport de câmp</text>
+      <text class="condition" x="404" y="282">Update: raport de stare</text>
+      <text class="condition" x="288" y="358">Îmbină actualizările</text>
+      <text class="meaning" x="288" y="381">Două rapoarte</text>
+      <text class="condition" x="375" y="418">Runda următoare</text>
+      <text class="meaning" x="288" y="482">Afișează ambele rapoarte</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="terminal-label" x="288" y="39">شروع دور</text>
+      <text class="meaning" x="288" y="124">وضعیت ورودی</text>
+      <text class="condition" x="144" y="210">بررسی فیلد</text>
+      <text class="meaning" x="144" y="233">خواندن ۰ گزارش</text>
+      <text class="condition" x="432" y="210">بررسی وضعیت</text>
+      <text class="meaning" x="432" y="233">خواندن ۰ گزارش</text>
+      <text class="condition" x="172" y="282">Update: گزارش فیلد</text>
+      <text class="condition" x="404" y="282">Update: گزارش وضعیت</text>
+      <text class="condition" x="288" y="358">ادغام تغییرات</text>
+      <text class="meaning" x="288" y="381">دو گزارش</text>
+      <text class="condition" x="375" y="418">دور بعد</text>
+      <text class="meaning" x="288" y="482">نمایش هر دو گزارش</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Kör kezdete</text>
+      <text class="meaning" x="288" y="124">Bemeneti állapot</text>
+      <text class="condition" x="144" y="210">Mezőellenőrzés</text>
+      <text class="meaning" x="144" y="233">0 jelentést olvas</text>
+      <text class="condition" x="432" y="210">Állapotellenőrzés</text>
+      <text class="meaning" x="432" y="233">0 jelentést olvas</text>
+      <text class="condition" x="172" y="282">Update: mezőjelentés</text>
+      <text class="condition" x="404" y="282">Update: állapotjelentés</text>
+      <text class="condition" x="288" y="358">Frissítések egyesítése</text>
+      <text class="meaning" x="288" y="381">Két jelentés</text>
+      <text class="condition" x="375" y="418">Következő kör</text>
+      <text class="meaning" x="288" y="482">Mindkét jelentés listázása</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Runden starter</text>
+      <text class="meaning" x="288" y="124">Starttilstand</text>
+      <text class="condition" x="144" y="210">Feltkontrol</text>
+      <text class="meaning" x="144" y="233">Læser 0 rapporter</text>
+      <text class="condition" x="432" y="210">Statuskontrol</text>
+      <text class="meaning" x="432" y="233">Læser 0 rapporter</text>
+      <text class="condition" x="172" y="282">Update: feltrapport</text>
+      <text class="condition" x="404" y="282">Update: statusrapport</text>
+      <text class="condition" x="288" y="358">Flet ændringer</text>
+      <text class="meaning" x="288" y="381">To rapporter</text>
+      <text class="condition" x="375" y="418">Næste runde</text>
+      <text class="meaning" x="288" y="482">Vis begge rapporter</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="terminal-label" x="288" y="39">Αρχή γύρου</text>
+      <text class="meaning" x="288" y="124">Αρχική κατάσταση</text>
+      <text class="condition" x="144" y="210">Έλεγχος πεδίου</text>
+      <text class="meaning" x="144" y="233">Διαβάζει 0 αναφορές</text>
+      <text class="condition" x="432" y="210">Έλεγχος κατάστασης</text>
+      <text class="meaning" x="432" y="233">Διαβάζει 0 αναφορές</text>
+      <text class="condition" x="172" y="282" style="font-size:16px">Update: αναφορά πεδίου</text>
+      <text class="condition" x="404" y="282"><tspan x="404" y="272">Update: αναφορά</tspan> <tspan x="404" y="292">κατάστασης</tspan></text>
+      <text class="condition" x="288" y="358">Συγχώνευση αλλαγών</text>
+      <text class="meaning" x="288" y="381">Δύο αναφορές</text>
+      <text class="condition" x="375" y="418">Επόμενος γύρος</text>
+      <text class="meaning" x="288" y="482">Εμφάνιση και των δύο</text>
+    </g>
+  </defs>
+  <rect width="576" height="508" fill="#F7F8FA" />
+  <g>
+    <path id="start-state" class="edge" d="M288 50 V76" />
+    <path id="state-field" class="edge" d="M240 134 V148 Q240 160 228 160 H156 Q144 160 144 172 V186" />
+    <path id="state-status" class="edge" d="M336 134 V148 Q336 160 348 160 H420 Q432 160 432 172 V186" />
+    <path id="field-merge" class="edge" d="M60 244 V294 Q60 306 72 306 H228 Q240 306 240 318 V334" />
+    <path id="status-merge" class="edge" d="M516 244 V294 Q516 306 504 306 H348 Q336 306 336 318 V334" />
+    <path id="merge-preview" class="edge passed" d="M288 392 V434" />
+  </g>
+  <g>
+    <rect class="terminal" x="199" y="16" width="178" height="34" rx="17" />
+    <rect class="operation" x="182" y="76" width="212" height="58" rx="10" />
+    <text class="code" x="288" y="101">Reports=[]</text>
+    <rect class="operation" x="28" y="186" width="232" height="58" rx="10" />
+    <rect class="operation" x="316" y="186" width="232" height="58" rx="10" />
+    <rect class="operation" x="182" y="334" width="212" height="58" rx="10" />
+    <rect class="operation" x="165" y="434" width="246" height="58" rx="10" />
+    <text class="code" x="288" y="459">preview</text>
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

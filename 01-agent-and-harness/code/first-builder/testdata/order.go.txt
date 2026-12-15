@@ -1,0 +1,17 @@
+package coffee
+
+import (
+	"fmt"
+	"net/http"
+)
+
+const productField = "id"
+
+func submitOrder(w http.ResponseWriter, r *http.Request) {
+	productID := r.FormValue(productField)
+	if productID == "" {
+		http.Error(w, "缺少 "+productField, http.StatusBadRequest)
+		return
+	}
+	fmt.Fprint(w, productID)
+}

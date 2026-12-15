@@ -1,0 +1,473 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="616" viewBox="0 0 576 616" role="img">
+  <title lang="zh-CN">订单接口的执行图</title>
+  <title lang="en">The order-endpoint graph</title>
+  <title lang="ru">Диаграмма выполнения интерфейса заказа</title>
+  <title lang="de">Diagramm zur Ausführung der Bestellinterfaces</title>
+  <title lang="ja">注文インターフェースの実行図</title>
+  <title lang="fr">Diagram d'exécution de l'interface de commande</title>
+  <title lang="es">Diagrama de ejecución de la interfaz de pedidos</title>
+  <title lang="it">Diagramma di esecuzione dell’interfaccia ordine</title>
+  <title lang="pt">Diagrama de execução da interface de pedidos</title>
+  <title lang="pl">Diagram wykonywania interfejsu zamówień</title>
+  <title lang="nl">Diagram van de uitvoering van de orderinterface</title>
+  <title lang="cs">Diagram provádění rozhraní objednávky</title>
+  <title lang="tr">Sipariş arayüzünün uygulama diyagramı</title>
+  <title lang="id">Gambar eksekusi antarmuka pesanan</title>
+  <title lang="vi">Chương trình thực thi giao diện đơn hàng</title>
+  <title lang="ko">주문 인터페이스의 실행 다이어그램</title>
+  <title lang="sv">Flödesschemat för exekveringen av ordergränssnittet</title>
+  <title lang="ar">رسم تنفيذ واجهة الطلبات</title>
+  <title lang="uk">График виконання інтерфейсу замовлення</title>
+  <title lang="ro">Diagrama execuției interfeței de comandă</title>
+  <title lang="fa">نمودار اجرای رابط پیام‌رسانی سفارشات</title>
+  <title lang="hu">Az rendelési felület végrehajtásának ábrája</title>
+  <title lang="da">Diagram over udførelsen af ordre-interface</title>
+  <title lang="el">Ο γράφος εκτέλεσης του endpoint παραγγελιών</title>
+  <desc lang="zh-CN">从 START 开始，依次调用模型、写入文件、运行测试。测试通过后生成点单表单预览，再到 END。测试失败时，如果还有修复机会，沿右侧虚线回到模型；修复次数用完则沿左侧路径直接到 END。</desc>
+  <desc lang="en">START leads through model, write, and test. A passing test selects preview and then END. A failure with an available repair returns to model on the right. Exhaustion leads straight to END on the left.</desc>
+  <desc lang="ru">На этапе START сначала вызывается модель, затем записываются данные в файл, после чего проводятся тесты. После успешных тестов генерируется предварительный вид формы заказа, а затем переходится к этапу END. Если тесты не проходят, если есть возможность исправления ошибок, можно вернуться к модели по линии на правой стороне; если количество попыток исправления исчерпано, можно прямо перейти к этапу END.</desc>
+  <desc lang="de">Von START aus werden nacheinander die Modelle aufgerufen, die Dateien gespeichert und Tests durchgeführt. Nachdem der Test erfolgreich ist, wird ein Vorschau des Bestellformulars angezeigt – anschließend kommt man zum END-Punkt. Wenn der Test fehlschlägt, kann man, falls noch eine Korrektur möglich ist, über die dunkle Linie auf der rechten Seite zurück zum Modell gelangen. Wenn die Anzahl der Korrekturen aufgebraucht ist, geht man direkt über den linken Pfad zum END-Punkt.</desc>
+  <desc lang="ja">STARTから始め、順番にモデルを呼び出し、ファイルに書き込み、テストを実行します。テストが成功すると注文フォームのプレビューが表示され、ENDに到達します。テストに失敗した場合、修正の機会があるなら右側の点線に沿ってモデルに戻ります。修正回数が尽きると、左側のパスに沿って直接ENDに到達します。</desc>
+  <desc lang="fr">Depuis START, le graphe appelle le modèle, écrit le fichier et lance le test. Si le test réussit, il génère un aperçu du formulaire de commande puis atteint END. En cas d’échec, le chemin en pointillés à droite ramène au modèle tant qu’une correction reste possible. Une fois les essais épuisés, le chemin de gauche mène directement à END.</desc>
+  <desc lang="es">Desde START, se llama al modelo, se escribe el archivo y se ejecutan pruebas. Después de que las pruebas pasen, se genera una vista previa del formulario de pedido, y luego se llega a END. Si las pruebas fallan, si todavía hay oportunidades para corregirlo, se vuelve al modelo por la línea en blanco en el lado derecho; si se agota el número de correcciones posibles, se llega directamente a END por el camino en el lado izquierdo.</desc>
+  <desc lang="it">A partire da START, viene chiamato il modello in sequenza, viene scritto il file e vengono eseguiti i test. Dopo che i test sono riusciti, viene visualizzata una preview del form di ordine; successivamente si arriva a END. Se i test falliscono, se c’è ancora la possibilità di correggere gli errori, si torna al modello lungo la linea orizzontale sul lato destro; se le opzioni di correzione sono esaurite, si prosegue direttamente lungo il percorso sul lato sinistro fino a END.</desc>
+  <desc lang="pt">A partir de START, são chamados os modelos em ordem, os arquivos são escritos e os testes são executados. Após o sucesso do teste, é exibido um preview da formulário de pedidos, e então chega-se ao END. Se o teste falhar, se ainda houver chance de correção, volta-se ao modelo pelo traço à direita; se as chances de correção se esgotarem, segue-se pelo caminho à esquerda diretamente para o END.</desc>
+  <desc lang="pl">Od START: kolejno wywołaj model, zapytaj plik, uruchom testy. Po przejściu testów generuje się wstęp do formularza zamówienia, a następnie END. Gdy test zawodny, jeśli jest jeszcze możliwość naprawy, wraca się do modelu po liniach poniżej. Jeśli wyczerpać się liczba napraw, idzie się bezpośrednio do END po ścieżce po lewej stronie.</desc>
+  <desc lang="nl">Vanaf START worden eerst de modellen opgeroepen, vervolgens worden bestanden opgeslagen en tests uitgevoerd. Na succesvolle tests wordt een voorlopig beeld van het bestellingformulier getoond, waarna we bij END komen. Als de test mislukt, kan, indien er nog een kans is om het probleem te verhelpen, terug worden gegaan naar het model via de lijn aan de rechterkant. Als de mogelijkheid om het probleem te verhelpen op is, gaat men direct via de lijn aan de linkerkant naar END.</desc>
+  <desc lang="cs">Od STARTu se postupně spustí model, zkopírují soubor, spustí se testy. Po úspěšném prošlém testu se vytvoří náhled formuláře objednání a poté přejde k END. Pokud test selže, a ještě existuje možnost opravy, se zpět vrátí na model podél pruhu vpravo; pokud dojde opravových kroků, se přeskočí cestu vlevo přímo k END.</desc>
+  <desc lang="tr">START’dan başlayarak, sırasıyla modeli çağırma, dosyaya yazma, testi çalıştırma. Test geçtiğinde sipariş formunun önizlemesini oluştur ve END’e geç. Test başarısız olduğunda, eğer düzeltme şansı varsa sağ taraftaki çizgi boyunca modela geri dön; düzeltme sayısı tükenirse sol taraftaki yol boyunca doğrudan END’e geçilir.</desc>
+  <desc lang="id">Mulai dari START, memanggil model secara berurutan, menulis file, dan menjalankan uji coba. Setelah uji coba berhasil, tampilan awal formulir pesanan akan ditampilkan, lalu menuju END. Jika uji coba gagal, jika masih ada kesempatan untuk memperbaiki, kembali ke model melalui garis tipis di sisi kanan; jika jumlah perbaikan habis, langsung menuju END melalui jalur di sisi kiri.</desc>
+  <desc lang="vi">Từ START, lần lượt gọi mô hình, ghi dữ liệu vào tệp, chạy thử nghiệm. Sau khi thử nghiệm thành công, sẽ xuất hiện bản xem trước biểu mẫu đặt hàng, rồi đến END. Nếu thử nghiệm thất bại, nếu còn cơ hội sửa chữa, sẽ quay lại mô hình theo đường kẻ mờ bên phải; nếu số lần sửa chữa đã hết, sẽ đi thẳng đến END theo đường bên trái.</desc>
+  <desc lang="ko">START부터 모델을 호출하고, 파일에 저장한 후 테스트를 실행합니다. 테스트가 통과되면 주문 양식의 미리보기를 생성하고, END로 이동합니다. 테스트가 실패할 경우, 수정 기회가 있다면 오른쪽 점선을 따라 모델로 돌아가고, 수정 횟수가 소진되면 왼쪽 경로를 따라 직접 END로 이동합니다.</desc>
+  <desc lang="sv">Från START, kör modellen, skriv ut filen och kör testet. När testet har godkänts, genereras en förhandsvisning av orderformuläret, och sedan till END. Om testet misslyckas, och det finns möjlighet att åtgärda, återgår man till modellen via den högra streckade linjen. Om möjligheten att åtgärda har missats, går man direkt från END via den vänstra vägen.</desc>
+  <desc lang="ar">ابتداءً من START، يتم استدعاء النموذج تباعًا، ثم كتابة الملفات، وتشغيل الاختبارات. بعد نجاح الاختبار، يتم إنشاء عرض لمخطط الطلب، ثم يصل إلى END. إذا فشل الاختبار، وإذا كانت هناك فرصة لإصلاح الأخطاء، يتم العودة إلى النموذج عبر الخط الرأسي على الجانب الأيمن؛ أما إذا انتهت فرص الإصلاح، فيتم الوصول مباشرة إلى END عبر المسار على الجانب الأيسر.</desc>
+  <desc lang="uk">Починаючи з START, послідовно викликають модель, записують файл, запускають тест. Після успішного проходження тесту створюється перегляд форми замовлення, а потім – END. Якщо тест не пройдено, якщо ще є можливість виправлення, повертаються до моделі по горизонтальній лінії праворуч; якщо кількість виправлень закінчується, прямуємо прямо до END по лінії ліворуч.</desc>
+  <desc lang="ro">Începeți de la START și, în continuare, apelați modelul, scrieți fișierul și rulați testul. După ce testul a trecut, se va genera o previzualizare a formularului de comandă, apoi mergeți la END. În cazul în care testul eșuează, dar există încă posibilitatea de a fi corectat, reveniți la model prin linia dreaptă din dreapta; dacă numărul de corecții este epuizat, mergeți direct la END prin linia din stânga.</desc>
+  <desc lang="fa">از START شروع می‌شود؛ ابتدا مدل فراخوانی می‌شود، سپس فایل ذخیره می‌شود و تست انجام می‌گردد. پس از پایان تست، پیش‌نمای فرم سفارش ایجاد می‌شود؛ سپس به END می‌رویم. اگر تست شکست بخورد، اگر هنوز فرصت تعمیر وجود داشته باشد، از خط راست برگشت می‌شویم؛ اما اگر تعداد تعمیرات تمام شده باشد، مستقیماً به END می‌رویم.</desc>
+  <desc lang="hu">A START ponttól kezdve, a következő lépésekkel haladjunk: először a modellt indítsuk el, majd írjuk ki az eredményt egy fájlba, végül futtassuk a tesztet. Ha a teszt sikeres, akkor megjelenítjük a rendelési formának a vázlatát, majd a END pontig. Ha a teszt kudarcot vall, és van még esély a javításra, akkor visszatérhetünk a modellhez a jobb oldali vonalláncon. Ha a javítások száma elfogy, akkor közvetlenül a LEFT oldali úton juthatunk el a END pontig.</desc>
+  <desc lang="da">Start med at kalde modellen, gem resultatet i en fil og kør testen. Når testen er gennemført, genereres en forhåndsvisning af bestillingsformularen, og derefter går man til slutningen (END). Hvis testen fejler, men der stadig er mulighed for at rette fejl, returneres man via den højre side til modellen. Når antallet af rettelser er udtømt, går man direkte fra den venstre side til slutningen (END).</desc>
+  <desc lang="el">Από το START ο γράφος καλεί το μοντέλο, γράφει το αρχείο και εκτελεί τη δοκιμή. Αν η δοκιμή πετύχει, δημιουργεί προεπισκόπηση της φόρμας παραγγελίας και φτάνει στο END. Αν αποτύχει και απομένει προσπάθεια διόρθωσης, η διακεκομμένη διαδρομή δεξιά οδηγεί πίσω στο μοντέλο. Αν εξαντλήθηκαν οι προσπάθειες, η αριστερή διαδρομή οδηγεί απευθείας στο END.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .terminal { fill: #17191D; }
+      .terminal-label { fill: #FFFFFF; font-size: 16px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .retry { stroke-dasharray: 7 5; }
+      .exhausted { stroke: #B42318; }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+    
+.localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="meaning" x="288" y="124">调用模型</text>
+      <text class="meaning" x="288" y="208">写入文件</text>
+      <text class="meaning" x="288" y="292">运行测试</text>
+      <text x="288" y="401" font-size="16">选择下一步</text>
+      <text class="condition" x="103" y="345">测试失败</text>
+      <text class="meaning" x="103" y="369">修复次数用完</text>
+      <text class="condition" x="468" y="345">测试失败</text>
+      <text class="meaning" x="468" y="369">还能修复</text>
+      <text class="condition" x="344" y="458">测试通过</text>
+      <text class="meaning" x="288" y="522">生成点单表单预览</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="meaning" x="288" y="124">Call model</text>
+      <text class="meaning" x="288" y="208">Write file</text>
+      <text class="meaning" x="288" y="292">Run test</text>
+      <text x="288" y="401" font-size="16">Choose successor</text>
+      <text class="condition" x="103" y="345">Test failed</text>
+      <text class="meaning" x="103" y="369">No repairs left</text>
+      <text class="condition" x="468" y="345">Test failed</text>
+      <text class="meaning" x="468" y="369">Can repair</text>
+      <text class="condition" x="344" y="458">Test passed</text>
+      <text class="meaning" x="288" y="522">Render order form</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Вызвать модель</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Записать файл</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Запустить тест</text>
+      <text x="288" y="401" font-size="16" style="font-size:12px">Выбрать следующий узел</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Тест не пройден</text>
+      <text class="meaning" x="103" y="369" style="font-size:12px">Попыток больше нет</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Тест не пройден</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Можно исправить</text>
+      <text class="condition" x="344" y="458" style="font-size:16px">Тест пройден</text>
+      <text class="meaning" x="288" y="522" style="font-size:14px">Показать форму заказа</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Modell aufrufen</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Datei schreiben</text>
+      <text class="meaning" x="288" y="292" style="font-size:15px">Test starten</text>
+      <text x="288" y="401" font-size="16">Nachfolger wählen</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Test fehlgeschlagen</text>
+      <text class="meaning" x="103" y="369" style="font-size:12px">Keine Versuche übrig</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Test fehlgeschlagen</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Korrektur möglich</text>
+      <text class="condition" x="344" y="458" style="font-size:14px">Test bestanden</text>
+      <text class="meaning" x="288" y="522" style="font-size:14px">Bestellformular anzeigen</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:15px">モデルを呼ぶ</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">ファイル書き込み</text>
+      <text class="meaning" x="288" y="292">テスト実行</text>
+      <text x="288" y="401" font-size="16">次のノードを選択</text>
+      <text class="condition" x="103" y="345">テスト失敗</text>
+      <text class="meaning" x="103" y="369">修正回数の上限</text>
+      <text class="condition" x="468" y="345">テスト失敗</text>
+      <text class="meaning" x="468" y="369">修正可能</text>
+      <text class="condition" x="344" y="458">テスト成功</text>
+      <text class="meaning" x="288" y="522">注文フォームを表示</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Appeler le modèle</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Écrire le fichier</text>
+      <text class="meaning" x="288" y="292" style="font-size:13px">Lancer le test</text>
+      <text x="288" y="401" font-size="16" style="font-size:15px">Choisir le successeur</text>
+      <text class="condition" x="103" y="345" style="font-size:14px">Échec du test</text>
+      <text class="meaning" x="103" y="369" style="font-size:13px">Aucun essai restant</text>
+      <text class="condition" x="468" y="345" style="font-size:14px">Échec du test</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Correction possible</text>
+      <text class="condition" x="344" y="458">Test réussi</text>
+      <text class="meaning" x="288" y="522" style="font-size:16px">Afficher le formulaire</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Llamar al modelo</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Escribir archivo</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Ejecutar prueba</text>
+      <text x="288" y="401" font-size="16">Elegir sucesor</text>
+      <text class="condition" x="103" y="345" style="font-size:14px">Prueba fallida</text>
+      <text class="meaning" x="103" y="369" style="font-size:12px">Sin intentos restantes</text>
+      <text class="condition" x="468" y="345" style="font-size:14px">Prueba fallida</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Se puede corregir</text>
+      <text class="condition" x="344" y="458" style="font-size:13px">Prueba superada</text>
+      <text class="meaning" x="288" y="522" style="font-size:16px">Mostrar el formulario</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Chiama il modello</text>
+      <text class="meaning" x="288" y="208" style="font-size:15px">Scrivi il file</text>
+      <text class="meaning" x="288" y="292" style="font-size:15px">Avvia il test</text>
+      <text x="288" y="401" font-size="16">Scegli il successore</text>
+      <text class="condition" x="103" y="345">Test fallito</text>
+      <text class="meaning" x="103" y="369" style="font-size:16px">Tentativi esauriti</text>
+      <text class="condition" x="468" y="345">Test fallito</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Si può correggere</text>
+      <text class="condition" x="344" y="458" style="font-size:16px">Test superato</text>
+      <text class="meaning" x="288" y="522" style="font-size:13px">Mostra il modulo d’ordine</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Chamar o modelo</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Gravar arquivo</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Executar teste</text>
+      <text x="288" y="401" font-size="16">Escolher sucessor</text>
+      <text class="condition" x="103" y="345" style="font-size:16px">Teste falhou</text>
+      <text class="meaning" x="103" y="369" style="font-size:12px">Tentativas esgotadas</text>
+      <text class="condition" x="468" y="345" style="font-size:16px">Teste falhou</text>
+      <text class="meaning" x="468" y="369" style="font-size:15px">Pode corrigir</text>
+      <text class="condition" x="344" y="458">Teste passou</text>
+      <text class="meaning" x="288" y="522" style="font-size:12px">Exibir formulário de pedido</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:13px">Wywołaj model</text>
+      <text class="meaning" x="288" y="208" style="font-size:16px">Zapisz plik</text>
+      <text class="meaning" x="288" y="292" style="font-size:13px">Uruchom test</text>
+      <text x="288" y="401" font-size="16">Wybierz następcę</text>
+      <text class="condition" x="103" y="345" style="font-size:14px">Test nieudany</text>
+      <text class="meaning" x="103" y="369" style="font-size:14px">Brak dalszych prób</text>
+      <text class="condition" x="468" y="345" style="font-size:14px">Test nieudany</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Możliwa poprawka</text>
+      <text class="condition" x="344" y="458">Test udany</text>
+      <text class="meaning" x="288" y="522">Wyświetl formularz</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Roep model aan</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Schrijf bestand</text>
+      <text class="meaning" x="288" y="292" style="font-size:14px">Voer test uit</text>
+      <text x="288" y="401" font-size="16">Kies opvolger</text>
+      <text class="condition" x="103" y="345" style="font-size:16px">Test mislukt</text>
+      <text class="meaning" x="103" y="369" style="font-size:13px">Geen pogingen over</text>
+      <text class="condition" x="468" y="345" style="font-size:16px">Test mislukt</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Herstel mogelijk</text>
+      <text class="condition" x="344" y="458" style="font-size:16px">Test geslaagd</text>
+      <text class="meaning" x="288" y="522" style="font-size:16px">Toon bestelformulier</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:14px">Zavolat model</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Zapsat soubor</text>
+      <text class="meaning" x="288" y="292" style="font-size:15px">Spustit test</text>
+      <text x="288" y="401" font-size="16">Vybrat následníka</text>
+      <text class="condition" x="103" y="345">Test selhal</text>
+      <text class="meaning" x="103" y="369" style="font-size:15px">Pokusy vyčerpány</text>
+      <text class="condition" x="468" y="345">Test selhal</text>
+      <text class="meaning" x="468" y="369">Lze opravit</text>
+      <text class="condition" x="344" y="458">Test prošel</text>
+      <text class="meaning" x="288" y="522">Zobrazit formulář</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:16px">Modeli çağır</text>
+      <text class="meaning" x="288" y="208" style="font-size:15px">Dosyayı yaz</text>
+      <text class="meaning" x="288" y="292" style="font-size:14px">Testi çalıştır</text>
+      <text x="288" y="401" font-size="16">Sonraki düğümü seç</text>
+      <text class="condition" x="103" y="345" style="font-size:14px">Test başarısız</text>
+      <text class="meaning" x="103" y="369" style="font-size:15px">Deneme hakkı yok</text>
+      <text class="condition" x="468" y="345" style="font-size:14px">Test başarısız</text>
+      <text class="meaning" x="468" y="369" style="font-size:15px">Düzeltilebilir</text>
+      <text class="condition" x="344" y="458">Test başarılı</text>
+      <text class="meaning" x="288" y="522" style="font-size:15px">Sipariş formunu göster</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:14px">Panggil model</text>
+      <text class="meaning" x="288" y="208" style="font-size:14px">Tulis berkas</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Jalankan pengujian</text>
+      <text x="288" y="401" font-size="16" style="font-size:14px">Pilih simpul berikutnya</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Pengujian gagal</text>
+      <text class="meaning" x="103" y="369" style="font-size:14px">Kesempatan habis</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Pengujian gagal</text>
+      <text class="meaning" x="468" y="369" style="font-size:13px">Bisa diperbaiki</text>
+      <text class="condition" x="344" y="458" style="font-size:14px">Pengujian lulus</text>
+      <text class="meaning" x="288" y="522" style="font-size:12px">Tampilkan formulir pesanan</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:16px">Gọi mô hình</text>
+      <text class="meaning" x="288" y="208">Ghi tệp</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Chạy kiểm thử</text>
+      <text x="288" y="401" font-size="16">Chọn nút kế tiếp</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Kiểm thử không đạt</text>
+      <text class="meaning" x="103" y="369">Đã hết lượt sửa</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Kiểm thử không đạt</text>
+      <text class="meaning" x="468" y="369" style="font-size:14px">Còn lượt sửa</text>
+      <text class="condition" x="344" y="458">Kiểm thử đạt</text>
+      <text class="meaning" x="288" y="522" style="font-size:15px">Hiện biểu mẫu đặt món</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="meaning" x="288" y="124">모델 호출</text>
+      <text class="meaning" x="288" y="208">파일 쓰기</text>
+      <text class="meaning" x="288" y="292">테스트 실행</text>
+      <text x="288" y="401" font-size="16">다음 노드 선택</text>
+      <text class="condition" x="103" y="345">테스트 실패</text>
+      <text class="meaning" x="103" y="369">수정 횟수 소진</text>
+      <text class="condition" x="468" y="345">테스트 실패</text>
+      <text class="meaning" x="468" y="369">수정 가능</text>
+      <text class="condition" x="344" y="458">테스트 통과</text>
+      <text class="meaning" x="288" y="522">주문 양식 표시</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Anropa modellen</text>
+      <text class="meaning" x="288" y="208">Skriv fil</text>
+      <text class="meaning" x="288" y="292">Kör testet</text>
+      <text x="288" y="401" font-size="16">Välj nästa nod</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Testet misslyckades</text>
+      <text class="meaning" x="103" y="369" style="font-size:16px">Inga försök kvar</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Testet misslyckades</text>
+      <text class="meaning" x="468" y="369">Kan rättas</text>
+      <text class="condition" x="344" y="458" style="font-size:15px">Testet godkänt</text>
+      <text class="meaning" x="288" y="522" style="font-size:13px">Visa beställningsformulär</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="meaning" x="288" y="124" style="font-size:14px">استدعاء النموذج</text>
+      <text class="meaning" x="288" y="208">كتابة ملف</text>
+      <text class="meaning" x="288" y="292" style="font-size:13px">تشغيل اختبار</text>
+      <text x="288" y="401" font-size="16">اختيار العقدة التالية</text>
+      <text class="condition" x="103" y="345" style="font-size:15px">فشل الاختبار</text>
+      <text class="meaning" x="103" y="369">نفدت المحاولات</text>
+      <text class="condition" x="468" y="345" style="font-size:15px">فشل الاختبار</text>
+      <text class="meaning" x="468" y="369" style="font-size:16px">يمكن الإصلاح</text>
+      <text class="condition" x="344" y="458">نجح الاختبار</text>
+      <text class="meaning" x="288" y="522">عرض نموذج الطلب</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Викликати модель</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Записати файл</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Запустити тест</text>
+      <text x="288" y="401" font-size="16" style="font-size:12px">Обрати наступний вузол</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Тест не пройдено</text>
+      <text class="meaning" x="103" y="369" style="font-size:13px">Спроби вичерпано</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Тест не пройдено</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Можна виправити</text>
+      <text class="condition" x="344" y="458" style="font-size:14px">Тест пройдено</text>
+      <text class="meaning" x="288" y="522" style="font-size:12px">Показати форму замовлення</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Apelează modelul</text>
+      <text class="meaning" x="288" y="208" style="font-size:14px">Scrie fișierul</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Rulează testul</text>
+      <text x="288" y="401" font-size="16">Alege succesorul</text>
+      <text class="condition" x="103" y="345">Test eșuat</text>
+      <text class="meaning" x="103" y="369" style="font-size:15px">Încercări epuizate</text>
+      <text class="condition" x="468" y="345">Test eșuat</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Se poate corecta</text>
+      <text class="condition" x="344" y="458">Test reușit</text>
+      <text class="meaning" x="288" y="522">Afișează formularul</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="meaning" x="288" y="124">فراخوانی مدل</text>
+      <text class="meaning" x="288" y="208" style="font-size:15px">نوشتن فایل</text>
+      <text class="meaning" x="288" y="292">اجرای آزمون</text>
+      <text x="288" y="401" font-size="16">انتخاب گره بعدی</text>
+      <text class="condition" x="103" y="345">آزمون ناموفق</text>
+      <text class="meaning" x="103" y="369" style="font-size:14px">فرصتی باقی نمانده</text>
+      <text class="condition" x="468" y="345">آزمون ناموفق</text>
+      <text class="meaning" x="468" y="369" style="font-size:13px">اصلاح ممکن است</text>
+      <text class="condition" x="344" y="458">آزمون موفق</text>
+      <text class="meaning" x="288" y="522">نمایش فرم سفارش</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:14px">Modell hívása</text>
+      <text class="meaning" x="288" y="208">Fájl írása</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Teszt futtatása</text>
+      <text x="288" y="401" font-size="16">Utód kiválasztása</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Sikertelen teszt</text>
+      <text class="meaning" x="103" y="369" style="font-size:14px">Nincs több kísérlet</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Sikertelen teszt</text>
+      <text class="meaning" x="468" y="369">Javítható</text>
+      <text class="condition" x="344" y="458">Sikeres teszt</text>
+      <text class="meaning" x="288" y="522" style="font-size:12px">Rendelési űrlap megjelenítése</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:14px">Kald modellen</text>
+      <text class="meaning" x="288" y="208">Skriv fil</text>
+      <text class="meaning" x="288" y="292">Kør test</text>
+      <text x="288" y="401" font-size="16">Vælg næste knude</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Test mislykkedes</text>
+      <text class="meaning" x="103" y="369" style="font-size:13px">Ingen forsøg tilbage</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Test mislykkedes</text>
+      <text class="meaning" x="468" y="369">Kan rettes</text>
+      <text class="condition" x="344" y="458">Test bestået</text>
+      <text class="meaning" x="288" y="522" style="font-size:15px">Vis bestillingsformular</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="meaning" x="288" y="124" style="font-size:12px">Κλήση μοντέλου</text>
+      <text class="meaning" x="288" y="208" style="font-size:12px">Εγγραφή αρχείου</text>
+      <text class="meaning" x="288" y="292" style="font-size:12px">Εκτέλεση δοκιμής</text>
+      <text x="288" y="401" font-size="16" style="font-size:12px">Επιλογή επόμενου κόμβου</text>
+      <text class="condition" x="103" y="345" style="font-size:12px">Η δοκιμή απέτυχε</text>
+      <text class="meaning" x="103" y="369" style="font-size:12px">Εξαντλήθηκαν οι προσπάθειες</text>
+      <text class="condition" x="468" y="345" style="font-size:12px">Η δοκιμή απέτυχε</text>
+      <text class="meaning" x="468" y="369" style="font-size:12px">Δυνατή διόρθωση</text>
+      <text class="condition" x="344" y="458" style="font-size:13px">Η δοκιμή πέτυχε</text>
+      <text class="meaning" x="288" y="522" style="font-size:12px">Εμφάνιση φόρμας παραγγελίας</text>
+    </g>
+  </defs>
+  <rect width="576" height="616" fill="#F7F8FA" />
+  <g>
+    <title lang="zh-CN">流程连线</title>
+    <title lang="en">Edges</title>
+    <path id="start-model" class="edge" d="M288 50 V76" />
+    <path id="model-write" class="edge" d="M288 134 V160" />
+    <path id="write-test" class="edge" d="M288 218 V244" />
+    <path id="test-route" class="edge" d="M288 302 V328" />
+    <path id="route-preview" class="edge passed" d="M288 432 V474" />
+    <path id="preview-end" class="edge" d="M288 532 V565" />
+    <path id="route-model" class="edge retry" d="M405 380 H521 Q533 380 533 368 V117 Q533 105 521 105 H386" />
+    <path id="route-end" class="edge exhausted" d="M171 380 H55 Q43 380 43 392 V571 Q43 583 55 583 H243" />
+  </g>
+  <g>
+    <title lang="zh-CN">入口</title>
+    <title lang="en">Entry</title>
+    <rect class="terminal" x="243" y="16" width="90" height="34" rx="17" />
+    <text class="code terminal-label" x="288" y="39">START</text>
+  </g>
+  <g>
+    <title lang="zh-CN">模型调用</title>
+    <title lang="en">Model call</title>
+    <rect class="operation" x="190" y="76" width="196" height="58" rx="10" />
+    <text class="code" x="288" y="101">model</text>
+  </g>
+  <g>
+    <title lang="zh-CN">文件写入</title>
+    <title lang="en">File write</title>
+    <rect class="operation" x="190" y="160" width="196" height="58" rx="10" />
+    <text class="code" x="288" y="185">write</text>
+  </g>
+  <g>
+    <title lang="zh-CN">测试</title>
+    <title lang="en">Test</title>
+    <rect class="operation" x="190" y="244" width="196" height="58" rx="10" />
+    <text class="code" x="288" y="269">test</text>
+  </g>
+  <g>
+    <title lang="zh-CN">测试后选择下一步</title>
+    <title lang="en">Route after the test</title>
+    <path d="M288 328 L405 380 L288 432 L171 380 Z" fill="#FFD93D" />
+    <text class="code" x="288" y="380">routeAfterTest</text>
+  </g>
+  <g>
+    <title lang="zh-CN">分支条件</title>
+    <title lang="en">Branch conditions</title>
+  </g>
+  <g>
+    <title lang="zh-CN">点单表单预览</title>
+    <title lang="en">Order form preview</title>
+    <rect class="operation" x="190" y="474" width="196" height="58" rx="10" />
+    <text class="code" x="288" y="499">preview</text>
+  </g>
+  <g>
+    <title lang="zh-CN">终点</title>
+    <title lang="en">End</title>
+    <rect class="terminal" x="243" y="565" width="90" height="36" rx="18" />
+    <text class="code terminal-label" x="288" y="589">END</text>
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="346" viewBox="0 0 732 346" role="img">
+  <title lang="zh-CN">工具调用与实际操作</title>
+  <title lang="en">From tool methods to project operations</title>
+  <title lang="ru">Вызов инструментов и фактические действия</title>
+  <title lang="de">Toolaufruf und tatsächliche Operation</title>
+  <title lang="ja">ツールの呼び出しと実際の操作</title>
+  <title lang="fr">Appel d'outil et opération réelle</title>
+  <title lang="es">Llamada de herramienta y operación real</title>
+  <title lang="it">Chiamata degli strumenti e operazioni effettive</title>
+  <title lang="pt">Chamada de ferramenta e operação real</title>
+  <title lang="pl">Korzystanie z narzędzi i rzeczywiste działanie</title>
+  <title lang="nl">Toolopdracht en daadwerkelijke operatie</title>
+  <title lang="cs">Výpůsobení nástrojů a skutečné operace</title>
+  <title lang="tr">Araç çağrısı ve gerçek işlem</title>
+  <title lang="id">Panggilan alat dan operasi sebenarnya</title>
+  <title lang="vi">Việc gọi công cụ và hoạt động thực tế</title>
+  <title lang="ko">도구 호출과 실제 작업</title>
+  <title lang="sv">Användning av verktyg och praktisk tillämpning</title>
+  <title lang="ar">استدعاء الأدوات والعمل الفعلي</title>
+  <title lang="uk">Виклик інструменту та фактична дія</title>
+  <title lang="ro">Utilizarea instrumentelor și aplicarea practică</title>
+  <title lang="fa">فراخوانی ابزارها و عمل فیزیکی</title>
+  <title lang="hu">A programok használata és a gyakorlati alkalmazás</title>
+  <title lang="da">Brug af værktøjer og praktisk anvendelse</title>
+  <title lang="el">Χρήση εργαλείων και πρακτική εφαρμογή</title>
+  <desc lang="zh-CN">runGraph 按当前步骤选择工具方法。Write、Read、Test 分别由 LocalTools 实现，交给写入函数、项目读取和测试命令。三列表示方法对应关系，不表示同时执行。</desc>
+  <desc lang="en">runGraph calls the tool method for its current step. LocalTools implements Write, Read, and Test. The columns show their corresponding operations. Only the selected operation runs.</desc>
+  <desc lang="ru">runGraph выбирает методы инструментов в соответствии с текущим шагом. Write, Read и Test реализованы через LocalTools; они отвечают за запись данных, чтение проектов и команды тестирования. Три столбца показывают соответствие методов, но не означают одновременное выполнение.</desc>
+  <desc lang="de">runGraph wählt die Toolsmethode für den aktuellen Schritt aus. Write, Read und Test werden jeweils von LocalTools implementiert – es handelt sich dabei um Aufgaben zur Schreiboperationen, zum Lesen von Projekten sowie um Testbefehle. Die drei Spalten zeigen die Beziehung zwischen den Methoden an, aber sie bedeuten nicht, dass sie gleichzeitig ausgeführt werden.</desc>
+  <desc lang="ja">runGraphは現在のステップに応じてツールメソッドを選択します。Write、Read、TestはそれぞれLocalToolsによって実装され、書き込み関数、プロジェクトの読み込み、テストコマンドに任されます。3列は方法間の対応関係を示し、同時に実行されることを意味しません。</desc>
+  <desc lang="fr">runGraph sélectionne les méthodes d’outils selon l’étape actuelle. Write, Read et Test sont respectivement implémentés par LocalTools, et sont confiés aux fonctions d’écriture, à la lecture des projets et aux commandes de test. Les trois colonnes indiquent la correspondance entre les méthodes, mais ne signifient pas qu’elles sont exécutées simultanément.</desc>
+  <desc lang="es">runGraph selecciona los métodos de herramientas según la etapa actual. Write, Read y Test son implementados por LocalTools, y corresponden a funciones de escritura, lectura de proyectos y comandos de prueba. Las tres columnas representan la correspondencia entre métodos, pero no indican que se ejecutan simultáneamente.</desc>
+  <desc lang="it">runGraph seleziona i metodi degli strumenti per ogni passo corrente. Write, Read e Test sono implementati da LocalTools, e sono responsabili della funzione di scrittura, della lettura dei progetti e dei comandi di test. Le tre colonne rappresentano la relazione tra i metodi, ma non indicano che vengono eseguiti contemporaneamente.</desc>
+  <desc lang="pt">runGraph seleciona os métodos de ferramentas no passo atual. Write, Read e Test são implementados por LocalTools, sendo responsáveis pela função de escrita, leitura do projeto e comandos de teste. As três colunas representam a correspondência entre os métodos, mas não indicam que eles são executados simultaneamente.</desc>
+  <desc lang="pl">runGraph wybiera metody narzędzi w danej kolejce kroków. Write, Read i Test są realizowane przez LocalTools, przekazywane funkcji zapisu, czytaniu projektów i poleceniom testowania. Trzy kolumny reprezentują odpowiednie relacje między metodami, ale nie oznaczają jednoczesnego wykonywania ich.</desc>
+  <desc lang="nl">runGraph selecteert de toolmethode voor de huidige stap. Write, Read en Test worden respectievelijk uitgevoerd door LocalTools. De schrijffunctie, het lezen van projecten en testopdrachten worden verzorgd door LocalTools. De drie kolommen geven de corresponderende methoden weer, maar betekenen niet dat ze tegelijk worden uitgevoerd.</desc>
+  <desc lang="cs">runGraph vybírá metody nástrojů podle aktuálního kroku. Write, Read a Test jsou realizovány lokálními nástroji a předávají funkce zápisu, čtení projektu a testovací příkazy. Tři sloupce reprezentují vztahy mezi metodami, neznamenají současné provedení.</desc>
+  <desc lang="tr">runGraph, mevcut adımda aracı yöntemini seçer. Write, Read, Test sırasıyla LocalTools tarafından gerçekleştirilir; yazma fonksiyonlarına, proje okumasına ve test komutlarına verilir. Üç sütun, yöntem karşılık ilişkisini gösterir, aynı anda çalıştırılmasını değil.</desc>
+  <desc lang="id">runGraph memilih metode alat sesuai dengan langkah saat ini. Write, Read, dan Test masing-masing diimplementasikan oleh LocalTools, yang bertanggung jawab atas fungsi penulisan, pembacaan proyek, dan perintah uji. Tiga kolom menunjukkan hubungan antara metode, bukan berarti semuanya dilakukan secara bersamaan.</desc>
+  <desc lang="vi">runGraph chọn phương pháp công cụ theo bước hiện tại. Write, Read, Test được thực hiện bởi LocalTools, và thuộc về các hàm ghi, đọc dự án và lệnh kiểm tra. Ba cột biểu diễn mối quan hệ giữa các phương pháp, không biểu thị việc thực hiện đồng thời.</desc>
+  <desc lang="ko">runGraph은 현재 단계에서 도구 방법을 선택합니다. Write, Read, Test는 각각 LocalTools에 의해 구현되며, 쓰기 함수, 프로젝트 읽기 및 테스트 명령에 맡겨집니다. 세 열은 표현 방식의 대응 관계를 나타내며, 동시 실행을 의미하지 않습니다.</desc>
+  <desc lang="sv">Använd verktyget "runGraph" genom att välja den aktuella metoden. Funktionerna "Write", "Read" och "Test" implementeras av LocalTools och används för att skriva, läsa och köra testkommandon. De tre metoderna är relaterade till varandra, men innebär inte att de utförs samtidigt.</desc>
+  <desc lang="ar">runGraph يختار طريقة الأداة حسب الخطوة الحالية. يتم تنفيذ Write وRead وTest بواسطة LocalTools، حيث تُعهد وظائف الكتابة، قراءة المشاريع، وأوامر الاختبار إلى هذه الأدوات. تشير الصفوف الثلاثة إلى علاقة الطرق، ولا تعني تنفيذها جميعًا في نفس الوقت.</desc>
+  <desc lang="uk">runGraph вибирає методи інструментів за поточний крок. Write, Read та Test реалізовані LocalTools, і передаються функціям запису, читання проектів та командам тестування. Три стовпці відображають взаємозв’язок методів, а не їх одночасне виконання.</desc>
+  <desc lang="ro">Utilizați funcția "runGraph" pentru a selecta instrumentul în funcție de etapa curentă. Funcțiile "Write", "Read" și "Test" sunt implementate prin intermediul "LocalTools" și sunt transmise funcțiilor de scriere, de citire a proiectului și de execuție a comenzilor de testare. Cele trei coloane indică relația dintre metode, nu și execuția simultană.</desc>
+  <desc lang="fa">runGraph، روش انتخاب ابزارها را بر اساس مرحله فعلی انجام می‌دهد. عملیات Write، Read و Test به ترتیب توسط LocalTools انجام می‌شوند؛ این کار توسط توابع نوشتن، خواندن پروژه‌ها و دستورات آزمایشی انجام می‌گردد. سه ستون، رابطه بین روش‌های انجام کار را نشان می‌دهند، اما به معنای اجرای همزمان آن‌ها نیست.</desc>
+  <desc lang="hu">A runGraph segítségével a jelenlegi lépéshez tartozó eszközt választhatjuk. A Write, Read és Test funkciók a LocalTools-ban vannak implementálva, és ezek felelősek az adatok írásáért, a projekt fájlok olvasásáért és a tesztelésért. A három oszlop a különböző módszerek közötti kapcsolatot mutatja, de nem jelzi, hogy ezeket egyszerre kell használni.</desc>
+  <desc lang="da">Brug funktionen "Vælg værktøj efter nuværende trin" i runGraph. Funktionerne "Write", "Read" og "Test" er implementeret af LocalTools og leveres som funktioner til at skrive, læse projekter og udføre testkommandoer. De tre metoder er ikke relaterede, og de angiver ikke, at de udføres samtidigt.</desc>
+  <desc lang="el">Χρησιμοποιήστε τη μέθοδο επιλογής εργαλείου που καθορίζεται από το τρέχον βήμα στο runGraph. Οι λειτουργίες Write, Read και Test υλοποιούνται από το LocalTools και ανατίθενται στις συναρτήσεις εγγραφής, την ανάγνωση του έργου και την εκτέλεση των εντολών δοκιμής. Οι τρεις στήλες δείχνουν τη σχέση μεταξύ των μεθόδων, αλλά όχι την ταυτόχρονη εκτέλεσή τους.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="meaning" x="366" y="64">按当前步骤调用工具</text>
+      <text class="meaning" x="126" y="292">检查路径后调用</text>
+      <text class="meaning" x="366" y="305">返回文件内容</text>
+      <text class="meaning" x="606" y="305">启动测试并收集结果</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="meaning" x="366" y="64">Call the tool for this step</text>
+      <text class="meaning" x="126" y="292">Check path, then call</text>
+      <text class="meaning" x="366" y="305">Return file contents</text>
+      <text class="meaning" x="606" y="305">Run test, collect result</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="meaning" x="366" y="64">Вызвать инструмент шага</text>
+      <text class="meaning" x="126" y="292" style="font-size:16px">Проверить путь и вызвать</text>
+      <text class="meaning" x="366" y="304" style="font-size:14px">Вернуть содержимое файла</text>
+      <text class="meaning" x="606" y="303" style="font-size:12px">Запустить тест, получить результат</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="meaning" x="366" y="64">Werkzeug des Schritts aufrufen</text>
+      <text class="meaning" x="126" y="292" style="font-size:16px">Pfad prüfen, dann aufrufen</text>
+      <text class="meaning" x="366" y="305">Dateiinhalt zurückgeben</text>
+      <text class="meaning" x="606" y="304" style="font-size:14px">Test starten, Ergebnis erfassen</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="meaning" x="366" y="64">ステップのツールを呼ぶ</text>
+      <text class="meaning" x="126" y="292">パスを検査して呼び出す</text>
+      <text class="meaning" x="366" y="305">ファイルの内容を返す</text>
+      <text class="meaning" x="606" y="305" style="font-size:16px">テストを実行し結果を取得</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="meaning" x="366" y="64">Appeler l’outil de l’étape</text>
+      <text class="meaning" x="126" y="291" style="font-size:14px">Vérifier le chemin puis appeler</text>
+      <text class="meaning" x="366" y="304" style="font-size:14px">Renvoyer le contenu du fichier</text>
+      <text class="meaning" x="606" y="304" style="font-size:15px">Tester et recueillir le résultat</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="meaning" x="366" y="64">Llamar a la herramienta del paso</text>
+      <text class="meaning" x="126" y="291" style="font-size:15px">Comprobar la ruta y llamar a</text>
+      <text class="meaning" x="366" y="304" style="font-size:14px">Devolver contenido del archivo</text>
+      <text class="meaning" x="606" y="304" style="font-size:15px">Probar y recoger el resultado</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="meaning" x="366" y="64">Chiama lo strumento del passo</text>
+      <text class="meaning" x="126" y="291" style="font-size:14px">Verifica il percorso, poi chiama</text>
+      <text class="meaning" x="366" y="304" style="font-size:15px">Restituisci il contenuto del file</text>
+      <text class="meaning" x="606" y="304" style="font-size:15px">Avvia il test e raccogli l’esito</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="meaning" x="366" y="64">Chamar a ferramenta da etapa</text>
+      <text class="meaning" x="126" y="292" style="font-size:16px">Verificar caminho e chamar</text>
+      <text class="meaning" x="366" y="304" style="font-size:14px">Devolver o conteúdo do arquivo</text>
+      <text class="meaning" x="606" y="304" style="font-size:15px">Testar e recolher o resultado</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="meaning" x="366" y="64">Wywołaj narzędzie dla kroku</text>
+      <text class="meaning" x="126" y="292" style="font-size:16px">Sprawdź ścieżkę i wywołaj</text>
+      <text class="meaning" x="366" y="305">Zwróć zawartość pliku</text>
+      <text class="meaning" x="606" y="304" style="font-size:15px">Uruchom test i pobierz wynik</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="meaning" x="366" y="64">Roep de tool voor de stap aan</text>
+      <text class="meaning" x="126" y="291" style="font-size:14px">Controleer het pad en roep aan</text>
+      <text class="meaning" x="366" y="305" style="font-size:16px">Geef bestandsinhoud terug</text>
+      <text class="meaning" x="606" y="305" style="font-size:16px">Test en verzamel resultaat</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="meaning" x="366" y="64">Zavolat nástroj pro tento krok</text>
+      <text class="meaning" x="126" y="292">Ověřit cestu a zavolat</text>
+      <text class="meaning" x="366" y="305">Vrátit obsah souboru</text>
+      <text class="meaning" x="606" y="304" style="font-size:15px">Spustit test a získat výsledek</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="meaning" x="366" y="64">Adımın aracını çağır</text>
+      <text class="meaning" x="126" y="292" style="font-size:16px">Yolu denetle, ardından çağır</text>
+      <text class="meaning" x="366" y="305">Dosya içeriğini döndür</text>
+      <text class="meaning" x="606" y="305">Testi çalıştır, sonucu al</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="meaning" x="366" y="64">Panggil alat untuk langkah ini</text>
+      <text class="meaning" x="126" y="292">Periksa jalur, lalu panggil</text>
+      <text class="meaning" x="366" y="305">Kembalikan isi berkas</text>
+      <text class="meaning" x="606" y="305">Uji dan kumpulkan hasil</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="meaning" x="366" y="64">Gọi công cụ của bước này</text>
+      <text class="meaning" x="126" y="292" style="font-size:16px">Kiểm tra đường dẫn rồi gọi</text>
+      <text class="meaning" x="366" y="305">Trả nội dung tệp</text>
+      <text class="meaning" x="606" y="305" style="font-size:16px">Chạy kiểm thử, lấy kết quả</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="meaning" x="366" y="64">해당 단계의 도구 호출</text>
+      <text class="meaning" x="126" y="292">경로 검사 후 호출</text>
+      <text class="meaning" x="366" y="305">파일 내용 반환</text>
+      <text class="meaning" x="606" y="305">테스트 실행 후 결과 수집</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="meaning" x="366" y="64">Anropa stegets verktyg</text>
+      <text class="meaning" x="126" y="291" style="font-size:15px">Kontrollera sökvägen, anropa</text>
+      <text class="meaning" x="366" y="305">Returnera filinnehållet</text>
+      <text class="meaning" x="606" y="305" style="font-size:16px">Kör testet, hämta resultatet</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="meaning" x="366" y="64">استدعاء أداة الخطوة</text>
+      <text class="meaning" x="126" y="292">التحقق من المسار ثم استدعاء</text>
+      <text class="meaning" x="366" y="305">إرجاع محتوى الملف</text>
+      <text class="meaning" x="606" y="305">تشغيل الاختبار وجمع النتيجة</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="meaning" x="366" y="64">Викликати інструмент кроку</text>
+      <text class="meaning" x="126" y="291" style="font-size:14px">Перевірити шлях і викликати</text>
+      <text class="meaning" x="366" y="305">Повернути вміст файлу</text>
+      <text class="meaning" x="606" y="303" style="font-size:12px">Запустити тест і зібрати результат</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="meaning" x="366" y="64">Apelează instrumentul pasului</text>
+      <text class="meaning" x="126" y="291" style="font-size:13px">Verifică întâi calea, apoi apelează</text>
+      <text class="meaning" x="366" y="304" style="font-size:14px">Returnează conținutul fișierului</text>
+      <text class="meaning" x="606" y="304" style="font-size:13px">Rulează testul și preia rezultatul</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="meaning" x="366" y="64">فراخوانی ابزار این گام</text>
+      <text class="meaning" x="126" y="292">بررسی مسیر، سپس فراخوانی</text>
+      <text class="meaning" x="366" y="305">بازگرداندن محتوای فایل</text>
+      <text class="meaning" x="606" y="305">اجرای آزمون و گرفتن نتیجه</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="meaning" x="366" y="64">A lépés eszközének hívása</text>
+      <text class="meaning" x="126" y="291" style="font-size:14px">Útvonal-ellenőrzés, majd hívás</text>
+      <text class="meaning" x="366" y="305">Fájltartalom visszaadása</text>
+      <text class="meaning" x="606" y="303" style="font-size:12px">Teszt futtatása, eredmény gyűjtése</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="meaning" x="366" y="64">Kald trinnets værktøj</text>
+      <text class="meaning" x="126" y="292">Kontrollér stien, og kald</text>
+      <text class="meaning" x="366" y="305">Returnér filens indhold</text>
+      <text class="meaning" x="606" y="305" style="font-size:16px">Kør test, og hent resultatet</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="meaning" x="366" y="64">Κλήση εργαλείου του βήματος</text>
+      <text class="meaning" x="126" y="291" style="font-size:15px">Έλεγχος διαδρομής και κλήση</text>
+      <text class="meaning" x="366" y="304" style="font-size:13px">Επιστροφή περιεχομένου αρχείου</text>
+      <text class="meaning" x="606" y="303" style="font-size:12px">Δοκιμή και συλλογή αποτελέσματος</text>
+    </g>
+  </defs>
+  <rect width="732" height="346" fill="#F7F8FA" />
+  <g>
+    <path id="graph-write" class="edge" d="M212 45 H138 Q126 45 126 57 V100" />
+    <path id="graph-read" class="edge" d="M366 74 V100" />
+    <path id="graph-test" class="edge" d="M520 45 H594 Q606 45 606 57 V100" />
+    <path id="tools-write" class="edge" d="M126 146 V172" />
+    <path id="local-write" class="edge" d="M126 218 V244" />
+    <path id="tools-read" class="edge" d="M366 146 V172" />
+    <path id="local-read" class="edge" d="M366 218 V244" />
+    <path id="tools-test" class="edge" d="M606 146 V172" />
+    <path id="local-test" class="edge" d="M606 218 V244" />
+  </g>
+  <g>
+    <rect class="operation" x="212" y="16" width="308" height="58" rx="10" />
+    <text class="code" x="366" y="41">runGraph</text>
+    <rect class="operation" x="16" y="100" width="220" height="46" rx="10" />
+    <text class="code" x="126" y="130">Tools.Write</text>
+    <rect class="operation" x="16" y="172" width="220" height="46" rx="10" />
+    <text class="code" x="126" y="202">LocalTools.Write</text>
+    <rect class="operation" x="16" y="244" width="220" height="86" rx="10" />
+    <rect class="operation" x="256" y="100" width="220" height="46" rx="10" />
+    <text class="code" x="366" y="130">Tools.Read</text>
+    <rect class="operation" x="256" y="172" width="220" height="46" rx="10" />
+    <text class="code" x="366" y="202">LocalTools.Read</text>
+    <rect class="operation" x="256" y="244" width="220" height="86" rx="10" />
+    <rect class="operation" x="496" y="100" width="220" height="46" rx="10" />
+    <text class="code" x="606" y="130">Tools.Test</text>
+    <rect class="operation" x="496" y="172" width="220" height="46" rx="10" />
+    <text class="code" x="606" y="202">LocalTools.Test</text>
+    <rect class="operation" x="496" y="244" width="220" height="86" rx="10" />
+    <text class="code" x="126" y="269">writeFile</text>
+    <text class="code" x="126" y="314" style="font-size:17px">Project.WriteFile</text>
+    <text class="code" x="366" y="279" style="font-size:15px">Project.ReadFile(path)</text>
+    <text class="code" x="606" y="281">runTests</text>
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

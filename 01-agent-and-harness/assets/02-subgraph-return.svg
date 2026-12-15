@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="304" viewBox="0 0 732 304" role="img">
+  <title lang="zh-CN">父流程接收子图结果</title>
+  <title lang="en">The parent receives the subgraph result</title>
+  <title lang="ru">Отправляющий процесс получает результаты подпроцесса</title>
+  <title lang="de">Das Hauptprozess erhält die Ergebnisse des Unterprozesses</title>
+  <title lang="ja">親プロセスが子図の結果を受け取る</title>
+  <title lang="fr">Le processus parent reçoit les résultats du diagramme sous-jacent.</title>
+  <title lang="es">El proceso padre recibe los resultados del subdiagrama.</title>
+  <title lang="it">Il processo padre riceve i risultati del subgraph.</title>
+  <title lang="pt">O fluxo pai recebe os resultados do fluxo subordinado</title>
+  <title lang="pl">Proces nadrzędny otrzymuje wyniki procesu podrzędnego</title>
+  <title lang="nl">Het hoofdproces ontvangt de resultaten van het subdiagram.</title>
+  <title lang="cs">Výchozí proces přijímá výsledky dílčího diagramu</title>
+  <title lang="tr">Ebeveyn süreci alt grafik sonuçlarını alır</title>
+  <title lang="id">Proses induk menerima hasil gambar anak.</title>
+  <title lang="vi">Process cha nhận kết quả của process con</title>
+  <title lang="ko">부 프로세스는 자식 도표의 결과를 받습니다.</title>
+  <title lang="sv">Huvudflödet tar emot resultaten från underflödet.</title>
+  <title lang="ar">يستقبل الإجراء الأب نتائج الرسم البياني الفرعي</title>
+  <title lang="uk">Підпроцес отримує результати підграфа.</title>
+  <title lang="ro">Procesul principal primește rezultatele din procesul secundar.</title>
+  <title lang="fa">فرآیند پدر، نتایج گراف فرزند را دریافت می‌کند.</title>
+  <title lang="hu">A főfolyam kapja meg a részfolyamok eredményeit.</title>
+  <title lang="da">Overordnet proces modtager resultater fra underprocessen.</title>
+  <title lang="el">Η γονική ροή λαμβάνει το αποτέλεσμα του υπογράφου</title>
+  <desc lang="zh-CN">父流程准备需求并调用子图。子图返回后，判断节点左侧输出未完成，右侧输出完成，父流程分别停止或继续。</desc>
+  <desc lang="en">The parent prepares a requirement and calls the coding and testing subgraph. Once the subgraph returns, failure leads left to a stop. Success leads right to further work.</desc>
+  <desc lang="ru">Основной процесс готовит требования и вызывает подпроцесс. После возврата подпроцесса проверяется, что вывод с левой стороны узла ещё не завершен, а вывод с правой стороны уже завершен. В таком случае основной процесс останавливается или продолжается дальше.</desc>
+  <desc lang="de">Der Parent-Prozess bereitet die Anforderungen vor und ruft das Subgraph auf. Nachdem das Subgraph zurückgegeben wird, wird geprüft, ob die Ausgabe auf der linken Seite noch nicht abgeschlossen ist oder ob sie bereits abgeschlossen ist. Anschließend stoppt der Parent-Prozess oder läuft weiter.</desc>
+  <desc lang="ja">親フローは要求を準備し、子図を呼び出す。子図が返信した後、ノードの左側の出力が未完了であるか、右側の出力が完了しているかを判断し、親フローはそれぞれ停止または継続する。</desc>
+  <desc lang="fr">Le processus parent prépare les besoins et appelle le sous-graphe. Une fois le sous-graphe revenu, on détermine si la sortie sur le côté gauche du nœud n’est pas terminée ou si elle l’est. Le processus parent s’arrête ou continue respectivement.</desc>
+  <desc lang="es">El proceso padre prepara las necesidades y llama al subgrupo. Después de que el subgrupo devuelve resultados, se determina si la salida en el lado izquierdo del nodo aún no está completa, o si la salida en el lado derecho ya está completa. En ese caso, el proceso padre se detiene o continúa.</desc>
+  <desc lang="it">Il processo padre prepara le richieste e chiama il subgraph. Dopo il ritorno del subgraph, viene verificato se l’output sul lato sinistro del nodo non è completato, mentre l’output sul lato destro è completato. In tal caso, il processo padre si ferma o continua.</desc>
+  <desc lang="pt">O fluxo pai prepara as necessidades e chama o sub-gráfico. Após o retorno do sub-gráfico, se for constatado que a saída à esquerda do nó ainda não está concluída, e a saída à direita já está concluída, o fluxo pai pode parar ou continuar.</desc>
+  <desc lang="pl">Proces nadrzędny przygotowuje wymagania i wywołuje podproces. Po powrocie podprocesu sprawdza, czy wyjścia po lewej stronie węzła są niezakończone, a wyjścia po prawej – zakończone. Proces nadrzędny może się zatrzymywać lub kontynuować.</desc>
+  <desc lang="nl">Het hoofdproces bereidt de vereisten voor en roept het onderproces op. Nadat het onderproces terugkomt, wordt bepaald of de uitvoering van de output aan de linkerkant nog niet voltooid is, of dat deze wel voltooid is. Hierdoor stopt of gaat het hoofdproces door.</desc>
+  <desc lang="cs">Hlavní proces připraví požadavky a zavolá dítě. Po návratu dítěho se posoudí, zda výstup na levé straně uzel je nedokončený, zda na pravé straně je dokončený. Hlavní proces se poté buď zastaví, nebo bude pokračovat.</desc>
+  <desc lang="tr">Ebeveyn süreci gereksinimleri hazırlar ve alt grafik çağrılır. Alt grafik döndükten sonra, düğümün sol tarafındaki çıktının henüz tamamlanmadığı, sağ tarafındaki çıktının tamamlandığı belirlenir ve ebeveyn süreci ya durur ya da devam eder.</desc>
+  <desc lang="id">Proses induk mempersiapkan kebutuhan dan memanggil sub-gambar. Setelah sub-gambar dikembalikan, diputuskan apakah output di sisi kiri node belum selesai, atau output di sisi kanan sudah selesai. Proses induk akan berhenti atau melanjutkan sesuai dengan kondisi tersebut.</desc>
+  <desc lang="vi">Bước cha chuẩn bị các yêu cầu và gọi bước con. Sau khi bước con trả về, xác định xem đầu ra bên trái của nút chưa hoàn thành hay đã hoàn thành, sau đó bước cha sẽ dừng hoặc tiếp tục.</desc>
+  <desc lang="ko">부 프로세스는 요구사항을 준비하고 서브 그래프를 호출합니다. 서브 그래프가 반환된 후, 노드 왼쪽의 출력이 완료되지 않았는지, 오른쪽의 출력이 완료되었는지를 판단하여, 부 프로세스는 중단하거나 계속됩니다.</desc>
+  <desc lang="sv">I huvudflödet definieras behoven och anropas underflödet. När underflödet har returnerat, kontrolleras om utdata från vänster sida är ofullständig och om utdata från höger sida är komplett. Därefter avslutas eller fortsätter huvudflödet beroende på resultatet.</desc>
+  <desc lang="ar">يُعد الإجراء الأبيض الاحتياجات ويستدعي الرسم البياني الفرعي. بعد عودة الرسم البياني الفرعي، يتم تحديد ما إذا كانت الإخراج على الجانب الأيسر غير مكتمل، أو الإخراج على الجانب الأيمن مكتمل، ويتم إيقاف الإجراء الأبوي أو استمراره على حسب ذلك.</desc>
+  <desc lang="uk">Основний процес готує потреби та викликає дочірній графік. Після повернення дочірнього графіка перевіряється, чи виведення з лівої сторони вузла ще не завершено, а виведення з правої — завершено. У цьому разі основний процес зупиняється або продовжує роботу.</desc>
+  <desc lang="ro">Procesul principal pregătește cerințele și apelează la subprocese. După ce subprocesul se finalizează, procesul principal verifică dacă ieșirea din stânga nodului este nefinalizată, iar ieșirea din dreapta este finalizată. În funcție de acest lucru, procesul principal poate opri sau continua.</desc>
+  <desc lang="fa">فرآیند پدر، نیازها را آماده کرده و شکل فرعی را فراخوانی می‌کند. پس از بازگشت شکل فرعی، بررسی می‌شود که خروجی سمت چپ گره هنوز تکمیل نشده است یا خروجی سمت راست تکمیل شده است؛ در این صورت، فرآیند پدر یا متوقف می‌شود یا ادامه پیدا می‌کند.</desc>
+  <desc lang="hu">Az szülőfolyam létrehozza a szükséges erőforrásokat, majd hívja meg a gyermekfolyamot. A gyermekfolyam befejeztével a szülőfolyam ellenőrzi, hogy a bal oldali kimenet még nem lett feldolgozva, míg a jobb oldali kimenet már elkészült. Ezen alapján a szülőfolyam dönthet, hogy a gyermekfolyamot továbbra is futtatja, vagy leállítja.</desc>
+  <desc lang="da">I forløbet forberedes behovene, og de underordnede diagrammer kaldes. Når de underordnede diagrammer er færdige, kontrolleres det, om der er uafsluttede output på venstre side og afsluttede output på højre side. Herefter fortsætter eller afsluttes hovedløbet i henhold til dette.</desc>
+  <desc lang="el">Η γονική ροή προετοιμάζει την απαίτηση και καλεί τον υπογράφο. Όταν ο υπογράφος επιστρέψει, ο αριστερός κλάδος του κόμβου απόφασης δηλώνει ότι η εργασία δεν ολοκληρώθηκε και η γονική ροή σταματά. Ο δεξιός δηλώνει ολοκλήρωση και η γονική ροή συνεχίζει.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .exhausted { stroke: #B42318; }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="condition" x="366" y="40">父流程：准备需求</text>
+      <text class="meaning" x="366" y="63">文件范围与测试</text>
+      <text class="condition" x="366" y="124">调用编码与测试子图</text>
+      <text class="meaning" x="366" y="147">内部含修复循环</text>
+      <text class="condition" x="366" y="242">子图是否完成？</text>
+      <text class="condition" x="114" y="231">父流程：停止任务</text>
+      <text class="meaning" x="114" y="254">报告失败原因</text>
+      <text class="condition" x="618" y="242">父流程：继续后续开发</text>
+      <text class="condition" x="120" y="181">未完成</text>
+      <text class="condition" x="612" y="181">完成</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="condition" x="366" y="40">Prepare requirement,</text>
+      <text class="meaning" x="366" y="63">file scope, and tests</text>
+      <text class="condition" x="366" y="124">Call coding subgraph</text>
+      <text class="meaning" x="366" y="147">with its repair loop</text>
+      <text class="condition" x="366" y="242">Task complete?</text>
+      <text class="condition" x="114" y="231">Stop parent task</text>
+      <text class="meaning" x="114" y="254" style="font-size:16px">Report cause of failure</text>
+      <text class="condition" x="618" y="242">Continue parent task</text>
+      <text class="condition" x="120" y="181">Incomplete</text>
+      <text class="condition" x="612" y="181">Complete</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="condition" x="366" y="40">Подготовить требования,</text>
+      <text class="meaning" x="366" y="63">набор файлов и тесты</text>
+      <text class="condition" x="366" y="124">Вызвать подграф разработки</text>
+      <text class="meaning" x="366" y="147">с циклом исправлений</text>
+      <text class="condition" x="366" y="242">Задача завершена?</text>
+      <text class="condition" x="114" y="229"><tspan x="114" y="219">Остановить</tspan> <tspan x="114" y="239">основную задачу</tspan></text>
+      <text class="meaning" x="114" y="260" style="font-size:15px">Сообщить причину сбоя</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Продолжить</tspan> <tspan x="618" y="252">основную задачу</tspan></text>
+      <text class="condition" x="120" y="181">Не завершена</text>
+      <text class="condition" x="612" y="181">Завершена</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="condition" x="366" y="40">Anforderung, Dateien</text>
+      <text class="meaning" x="366" y="63">und Tests vorbereiten</text>
+      <text class="condition" x="366" y="124">Code-Teilgraph aufrufen</text>
+      <text class="meaning" x="366" y="147">mit Korrekturschleife</text>
+      <text class="condition" x="366" y="242">Aufgabe erledigt?</text>
+      <text class="condition" x="114" y="230" style="font-size:15px">Hauptaufgabe beenden</text>
+      <text class="meaning" x="114" y="254">Fehlerursache melden</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Hauptaufgabe</tspan> <tspan x="618" y="252">fortsetzen</tspan></text>
+      <text class="condition" x="120" y="181">Offen</text>
+      <text class="condition" x="612" y="181">Erledigt</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="condition" x="366" y="40">要件、対象ファイル、</text>
+      <text class="meaning" x="366" y="63">テストを準備</text>
+      <text class="condition" x="366" y="124">修正ループを持つ</text>
+      <text class="meaning" x="366" y="147">実装サブグラフを呼ぶ</text>
+      <text class="condition" x="366" y="242">タスクは完了？</text>
+      <text class="condition" x="114" y="231">親タスクを停止</text>
+      <text class="meaning" x="114" y="254">失敗理由を報告</text>
+      <text class="condition" x="618" y="242">親タスクを続行</text>
+      <text class="condition" x="120" y="181">未完了</text>
+      <text class="condition" x="612" y="181">完了</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="condition" x="366" y="40">Préparer le besoin,</text>
+      <text class="meaning" x="366" y="63">les fichiers et les tests</text>
+      <text class="condition" x="366" y="124">Appeler le sous-graphe de code</text>
+      <text class="meaning" x="366" y="147">avec sa boucle de correction</text>
+      <text class="condition" x="366" y="242">Tâche terminée ?</text>
+      <text class="condition" x="114" y="230" style="font-size:15px">Arrêter la tâche parente</text>
+      <text class="meaning" x="114" y="253" style="font-size:14px">Signaler la cause de l’échec</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Poursuivre la</tspan> <tspan x="618" y="252">tâche parente</tspan></text>
+      <text class="condition" x="120" y="181">Inachevée</text>
+      <text class="condition" x="612" y="181">Terminée</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="condition" x="366" y="40">Preparar requisitos,</text>
+      <text class="meaning" x="366" y="63">archivos y pruebas</text>
+      <text class="condition" x="366" y="124">Llamar al subgrafo de código</text>
+      <text class="meaning" x="366" y="147">con su bucle de corrección</text>
+      <text class="condition" x="366" y="242">¿Tarea terminada?</text>
+      <text class="condition" x="114" y="230" style="font-size:14px">Detener la tarea principal</text>
+      <text class="meaning" x="114" y="253" style="font-size:13px">Informar de la causa del fallo</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Continuar la</tspan> <tspan x="618" y="252">tarea principal</tspan></text>
+      <text class="condition" x="120" y="181">Pendiente</text>
+      <text class="condition" x="612" y="181">Terminada</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="condition" x="366" y="40">Prepara requisiti,</text>
+      <text class="meaning" x="366" y="63">file e test</text>
+      <text class="condition" x="366" y="124">Chiama il sottografo di sviluppo</text>
+      <text class="meaning" x="366" y="147">con il ciclo di correzione</text>
+      <text class="condition" x="366" y="242" style="font-size:16px">Compito completato?</text>
+      <text class="condition" x="114" y="230" style="font-size:13px">Ferma il compito principale</text>
+      <text class="meaning" x="114" y="253" style="font-size:14px">Segnala la causa dell’errore</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Prosegui il</tspan> <tspan x="618" y="252">compito principale</tspan></text>
+      <text class="condition" x="120" y="181">Incompleto</text>
+      <text class="condition" x="612" y="181">Completato</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="condition" x="366" y="40">Preparar requisito,</text>
+      <text class="meaning" x="366" y="63">arquivos e testes</text>
+      <text class="condition" x="366" y="124">Chamar o subgrafo de código</text>
+      <text class="meaning" x="366" y="147">com seu ciclo de correção</text>
+      <text class="condition" x="366" y="242">Tarefa concluída?</text>
+      <text class="condition" x="114" y="231" style="font-size:16px">Parar a tarefa principal</text>
+      <text class="meaning" x="114" y="253" style="font-size:15px">Informar a causa da falha</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Continuar a</tspan> <tspan x="618" y="252">tarefa principal</tspan></text>
+      <text class="condition" x="120" y="181">Incompleta</text>
+      <text class="condition" x="612" y="181">Concluída</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="condition" x="366" y="40">Przygotuj wymagania,</text>
+      <text class="meaning" x="366" y="63">zakres plików i testy</text>
+      <text class="condition" x="366" y="124">Wywołaj podgraf kodowania</text>
+      <text class="meaning" x="366" y="147">z pętlą poprawek</text>
+      <text class="condition" x="366" y="242">Zadanie gotowe?</text>
+      <text class="condition" x="114" y="229"><tspan x="114" y="219">Zatrzymaj zadanie</tspan> <tspan x="114" y="239">nadrzędne</tspan></text>
+      <text class="meaning" x="114" y="261">Zgłoś przyczynę błędu</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Kontynuuj zadanie</tspan> <tspan x="618" y="252">nadrzędne</tspan></text>
+      <text class="condition" x="120" y="181">Niezakończone</text>
+      <text class="condition" x="612" y="181">Zakończone</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="condition" x="366" y="40">Bepaal eisen,</text>
+      <text class="meaning" x="366" y="63">bestanden en tests</text>
+      <text class="condition" x="366" y="124">Roep de code-deelgraaf aan</text>
+      <text class="meaning" x="366" y="147">met zijn herstellus</text>
+      <text class="condition" x="366" y="242">Taak voltooid?</text>
+      <text class="condition" x="114" y="229"><tspan x="114" y="219">Stop de</tspan> <tspan x="114" y="239">bovenliggende taak</tspan></text>
+      <text class="meaning" x="114" y="260" style="font-size:13px">Meld de oorzaak van de fout</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Vervolg de</tspan> <tspan x="618" y="252">bovenliggende taak</tspan></text>
+      <text class="condition" x="120" y="181">Onvoltooid</text>
+      <text class="condition" x="612" y="181">Voltooid</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="condition" x="366" y="40">Připravit požadavek,</text>
+      <text class="meaning" x="366" y="63">soubory a testy</text>
+      <text class="condition" x="366" y="124">Zavolat podgraf pro kód</text>
+      <text class="meaning" x="366" y="147">s opravnou smyčkou</text>
+      <text class="condition" x="366" y="242">Úloha hotova?</text>
+      <text class="condition" x="114" y="230" style="font-size:13px">Zastavit nadřazenou úlohu</text>
+      <text class="meaning" x="114" y="254">Ohlásit příčinu chyby</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Pokračovat v</tspan> <tspan x="618" y="252">nadřazené úloze</tspan></text>
+      <text class="condition" x="120" y="181">Nedokončeno</text>
+      <text class="condition" x="612" y="181">Dokončeno</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="condition" x="366" y="40">Gereksinimi, dosyaları</text>
+      <text class="meaning" x="366" y="63">ve testleri hazırla</text>
+      <text class="condition" x="366" y="124">Kodlama alt çizgesini çağır</text>
+      <text class="meaning" x="366" y="147">düzeltme döngüsüyle birlikte</text>
+      <text class="condition" x="366" y="242">Görev tamam mı?</text>
+      <text class="condition" x="114" y="231">Ana görevi durdur</text>
+      <text class="meaning" x="114" y="254">Hata nedenini bildir</text>
+      <text class="condition" x="618" y="242">Ana göreve devam et</text>
+      <text class="condition" x="120" y="181">Tamamlanmadı</text>
+      <text class="condition" x="612" y="181">Tamamlandı</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="condition" x="366" y="40">Siapkan kebutuhan,</text>
+      <text class="meaning" x="366" y="63">cakupan berkas, dan pengujian</text>
+      <text class="condition" x="366" y="124">Panggil subgraf pemrograman</text>
+      <text class="meaning" x="366" y="147">beserta siklus perbaikannya</text>
+      <text class="condition" x="366" y="242">Tugas selesai?</text>
+      <text class="condition" x="114" y="231">Hentikan tugas induk</text>
+      <text class="meaning" x="114" y="252" style="font-size:12px">Laporkan penyebab kegagalan</text>
+      <text class="condition" x="618" y="242" style="font-size:16px">Lanjutkan tugas induk</text>
+      <text class="condition" x="120" y="181">Belum selesai</text>
+      <text class="condition" x="612" y="181">Selesai</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="condition" x="366" y="40">Chuẩn bị yêu cầu,</text>
+      <text class="meaning" x="366" y="63">phạm vi tệp và kiểm thử</text>
+      <text class="condition" x="366" y="124">Gọi đồ thị con viết mã</text>
+      <text class="meaning" x="366" y="147">cùng vòng lặp sửa lỗi</text>
+      <text class="condition" x="366" y="242">Đã hoàn thành?</text>
+      <text class="condition" x="114" y="231">Dừng tác vụ cha</text>
+      <text class="meaning" x="114" y="254">Báo nguyên nhân lỗi</text>
+      <text class="condition" x="618" y="242">Tiếp tục tác vụ cha</text>
+      <text class="condition" x="120" y="181">Chưa xong</text>
+      <text class="condition" x="612" y="181">Hoàn thành</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="condition" x="366" y="40">요구 사항, 파일 범위,</text>
+      <text class="meaning" x="366" y="63">테스트 준비</text>
+      <text class="condition" x="366" y="124">수정 루프가 포함된</text>
+      <text class="meaning" x="366" y="147">코딩 하위 그래프 호출</text>
+      <text class="condition" x="366" y="242">작업 완료?</text>
+      <text class="condition" x="114" y="231">상위 작업 중단</text>
+      <text class="meaning" x="114" y="254">실패 원인 보고</text>
+      <text class="condition" x="618" y="242">상위 작업 계속</text>
+      <text class="condition" x="120" y="181">미완료</text>
+      <text class="condition" x="612" y="181">완료</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="condition" x="366" y="40">Förbered krav,</text>
+      <text class="meaning" x="366" y="63">filer och tester</text>
+      <text class="condition" x="366" y="124">Anropa delgrafen för kod</text>
+      <text class="meaning" x="366" y="147">med dess rättningsslinga</text>
+      <text class="condition" x="366" y="242">Uppgiften klar?</text>
+      <text class="condition" x="114" y="230" style="font-size:15px">Stoppa huvuduppgiften</text>
+      <text class="meaning" x="114" y="254">Rapportera felorsaken</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Fortsätt</tspan> <tspan x="618" y="252">huvuduppgiften</tspan></text>
+      <text class="condition" x="120" y="181">Ofärdig</text>
+      <text class="condition" x="612" y="181">Klar</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="condition" x="366" y="40">إعداد المتطلبات</text>
+      <text class="meaning" x="366" y="63">والملفات والاختبارات</text>
+      <text class="condition" x="366" y="124">استدعاء رسم البرمجة الفرعي</text>
+      <text class="meaning" x="366" y="147">مع حلقة الإصلاح</text>
+      <text class="condition" x="366" y="242">هل اكتملت المهمة؟</text>
+      <text class="condition" x="114" y="231">إيقاف المهمة الأم</text>
+      <text class="meaning" x="114" y="254">الإبلاغ عن سبب الفشل</text>
+      <text class="condition" x="618" y="242">متابعة المهمة الأم</text>
+      <text class="condition" x="120" y="181">غير مكتملة</text>
+      <text class="condition" x="612" y="181">مكتملة</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="condition" x="366" y="40">Підготувати вимоги,</text>
+      <text class="meaning" x="366" y="63">перелік файлів і тести</text>
+      <text class="condition" x="366" y="124">Викликати підграф розробки</text>
+      <text class="meaning" x="366" y="147">з циклом виправлень</text>
+      <text class="condition" x="366" y="242" style="font-size:16px">Завдання виконано?</text>
+      <text class="condition" x="114" y="229" style="font-size:16px"><tspan x="114" y="219">Зупинити</tspan> <tspan x="114" y="239">батьківське завдання</tspan></text>
+      <text class="meaning" x="114" y="260" style="font-size:14px">Повідомити причину збою</text>
+      <text class="condition" x="618" y="242" style="font-size:16px"><tspan x="618" y="232">Продовжити</tspan> <tspan x="618" y="252">батьківське завдання</tspan></text>
+      <text class="condition" x="120" y="181">Не виконано</text>
+      <text class="condition" x="612" y="181">Виконано</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="condition" x="366" y="40">Pregătește cerința,</text>
+      <text class="meaning" x="366" y="63">fișierele și testele</text>
+      <text class="condition" x="366" y="124">Apelează subgraful de cod</text>
+      <text class="meaning" x="366" y="147">cu bucla sa de corecție</text>
+      <text class="condition" x="366" y="242">Sarcina e gata?</text>
+      <text class="condition" x="114" y="230" style="font-size:15px">Oprește sarcina părinte</text>
+      <text class="meaning" x="114" y="253" style="font-size:14px">Raportează cauza eșecului</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Continuă</tspan> <tspan x="618" y="252">sarcina părinte</tspan></text>
+      <text class="condition" x="120" y="181">Incompletă</text>
+      <text class="condition" x="612" y="181">Completă</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="condition" x="366" y="40">آماده‌سازی نیازمندی،</text>
+      <text class="meaning" x="366" y="63">فایل‌ها و آزمون‌ها</text>
+      <text class="condition" x="366" y="124">فراخوانی زیرگراف کدنویسی</text>
+      <text class="meaning" x="366" y="147">همراه حلقهٔ اصلاح</text>
+      <text class="condition" x="366" y="242">کار کامل شد؟</text>
+      <text class="condition" x="114" y="231">توقف کار والد</text>
+      <text class="meaning" x="114" y="254">گزارش علت شکست</text>
+      <text class="condition" x="618" y="242">ادامهٔ کار والد</text>
+      <text class="condition" x="120" y="181">ناقص</text>
+      <text class="condition" x="612" y="181">کامل</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="condition" x="366" y="40">A követelmény, a fájlok</text>
+      <text class="meaning" x="366" y="63">és a tesztek előkészítése</text>
+      <text class="condition" x="366" y="124">A kódoló részgráf hívása</text>
+      <text class="meaning" x="366" y="147">a javítási ciklussal</text>
+      <text class="condition" x="366" y="242">Kész a feladat?</text>
+      <text class="condition" x="114" y="231" style="font-size:16px">Szülőfeladat leállítása</text>
+      <text class="meaning" x="114" y="254">A hiba okának jelzése</text>
+      <text class="condition" x="618" y="242" style="font-size:16px">Szülőfeladat folytatása</text>
+      <text class="condition" x="120" y="181">Nincs kész</text>
+      <text class="condition" x="612" y="181">Kész</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="condition" x="366" y="40">Forbered krav,</text>
+      <text class="meaning" x="366" y="63">filer og test</text>
+      <text class="condition" x="366" y="124">Kald delgrafen til kode</text>
+      <text class="meaning" x="366" y="147">med dens rettelsesløkke</text>
+      <text class="condition" x="366" y="242">Opgaven færdig?</text>
+      <text class="condition" x="114" y="231">Stop hovedopgaven</text>
+      <text class="meaning" x="114" y="254">Rapportér fejlårsagen</text>
+      <text class="condition" x="618" y="241" style="font-size:15px">Fortsæt hovedopgaven</text>
+      <text class="condition" x="120" y="181">Ufærdig</text>
+      <text class="condition" x="612" y="181">Færdig</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="condition" x="366" y="40">Προετοιμασία απαίτησης,</text>
+      <text class="meaning" x="366" y="63">αρχείων και δοκιμών</text>
+      <text class="condition" x="366" y="124">Κλήση υπογράφου κώδικα</text>
+      <text class="meaning" x="366" y="147">με βρόχο διόρθωσης</text>
+      <text class="condition" x="366" y="241" style="font-size:13px">Ολοκληρώθηκε η εργασία;</text>
+      <text class="condition" x="114" y="230" style="font-size:13px">Διακοπή γονικής εργασίας</text>
+      <text class="meaning" x="114" y="253" style="font-size:15px">Αναφορά αιτίας αποτυχίας</text>
+      <text class="condition" x="618" y="242"><tspan x="618" y="232">Συνέχιση γονικής</tspan> <tspan x="618" y="252">εργασίας</tspan></text>
+      <text class="condition" x="120" y="181">Ημιτελής</text>
+      <text class="condition" x="612" y="181">Ολοκληρωμένη</text>
+    </g>
+  </defs>
+  <rect width="732" height="304" fill="#F7F8FA" />
+  <g>
+    <path id="parent-subgraph" class="edge" d="M366 74 V100" />
+    <path id="subgraph-route" class="edge" d="M366 158 V184" />
+    <path id="route-stop" class="edge exhausted" d="M249 236 H212" />
+    <path id="route-continue" class="edge passed" d="M483 236 H520" />
+  </g>
+  <g>
+    <rect class="operation" x="224" y="16" width="284" height="58" rx="10" />
+    <rect class="operation" x="224" y="100" width="284" height="58" rx="10" />
+    <path d="M366 184 L483 236 L366 288 L249 236 Z" fill="#FFD93D" />
+    <rect class="operation" x="16" y="198" width="196" height="76" rx="10" />
+    <rect class="operation" x="520" y="198" width="196" height="76" rx="10" />
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

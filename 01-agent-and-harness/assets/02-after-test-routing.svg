@@ -1,0 +1,407 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="342" viewBox="0 0 732 342" role="img">
+  <title lang="zh-CN">测试结束后的条件分支</title>
+  <title lang="en">Choosing the next step after a test</title>
+  <title lang="ru">Условия разделения после завершения тестирования</title>
+  <title lang="de">Bedingungskette nach dem Testende</title>
+  <title lang="ja">テスト終了後の条件分岐</title>
+  <title lang="fr">branchement conditionnel après la fin du test</title>
+  <title lang="es">Sustantivo de la rama de condición después del test completado</title>
+  <title lang="it">Sotto-condizioni dopo la fine del test</title>
+  <title lang="pt">Branch de condições após o término do teste</title>
+  <title lang="pl">Działanie podziału warunków po zakończeniu testu</title>
+  <title lang="nl">De uitgangspunten na het einde van de test</title>
+  <title lang="cs">Podmínkový přechod po dokončení testu</title>
+  <title lang="tr">Testin sonundaki koşul dalları</title>
+  <title lang="id">Kondisi yang terjadi setelah selesai uji coba</title>
+  <title lang="vi">Điều kiện phân nhánh sau khi thử nghiệm kết thúc</title>
+  <title lang="ko">테스트가 끝난 후의 조건 분기</title>
+  <title lang="sv">Villkorlig gren efter testets avslutande</title>
+  <title lang="ar">شروط الانقسام بعد انتهاء الاختبار</title>
+  <title lang="uk">Умовний розгалужок після завершення тесту</title>
+  <title lang="ro">Condiții după finalizarea testului</title>
+  <title lang="fa">شرایط زیر پس از پایان آزمون</title>
+  <title lang="hu">A teszt befejezését követő feltételes ágok</title>
+  <title lang="da">Betingede grene efter testafslutning</title>
+  <title lang="el">Διακλάδωση μετά το τέλος της δοκιμής</title>
+  <desc lang="zh-CN">afterTest 读取测试结果和修复次数。通过时向下返回 StepDone；未通过且次数用完时向左返回 StepFailed；还能修复时向右返回 StepModel。</desc>
+  <desc lang="en">afterTest reads the result, repair count, and limit. A pass returns StepDone below. On failure, it returns StepFailed to the left if the allowance is exhausted or StepModel to the right if another repair is available.</desc>
+  <desc lang="ru">AfterTest — это значение, указывающее результат тестирования и количество попыток исправления ошибок. Если тест проходит, возвращается значение StepDone; если тест не проходит и все попытки использованы, возвращается значение StepFailed; если можно еще что-то исправить, возвращается значение StepModel.</desc>
+  <desc lang="de">afterTest liest die Testergebnisse und die Anzahl der Korrekturen. Wenn das Testen erfolgreich ist, wird nach unten auf „StepDone“ zurückgegeben; wenn das Testen fehlschlägt und alle Korrekturen bereits verwendet wurden, wird nach links auf „StepFailed“ zurückgegeben. Wenn noch Korrekturen möglich sind, wird nach rechts auf „StepModel“ zurückgegeben.</desc>
+  <desc lang="ja">afterTestは、テスト結果と修正回数を読み取る。通過した場合は下向きにStepDoneを返し、不通過で修正回数が使い果たされた場合は左向きにStepFailedを返す。まだ修正可能な場合は右向きにStepModelを返す。</desc>
+  <desc lang="fr">afterTest lit le résultat du test et le nombre de corrections effectuées. Si le test réussit, on retourne vers la gauche à StepDone ; si le test échoue et que le nombre de corrections est épuisé, on retourne vers la gauche à StepFailed ; si des corrections sont encore possibles, on retourne vers la droite à StepModel.</desc>
+  <desc lang="es">afterTest: Lee los resultados del test y el número de reparaciones realizadas. Si el test es exitoso, se regresa a StepDone hacia abajo; si no es exitoso y se agota el número de reparaciones, se regresa a StepFailed hacia izquierda; si aún hay posibilidades de reparación, se regresa a StepModel hacia derecha.</desc>
+  <desc lang="it">afterTest legge i risultati del test e il numero di correzioni effettuate. Quando il test è riuscito, si torna a destra su StepDone; quando il test fallisce e tutti i tentativi sono stati esauriti, si torna a sinistra su StepFailed; quando è ancora possibile fare delle correzioni, si torna a destra su StepModel.</desc>
+  <desc lang="pt">afterTest lê os resultados do teste e o número de correções realizadas. Quando o teste é bem-sucedido, retorna “StepDone” para baixo; quando o teste falha e todos os recursos foram usados, retorna “StepFailed” para a esquerda; quando ainda é possível fazer correções, retorna “StepModel” para a direita.</desc>
+  <desc lang="pl">afterTest odczytuje wyniki testów i liczbę napraw. Gdy test udany jest, powraca w dół do StepDone; gdy test nieudany i wyczerpała się liczba napraw, powraca w lewo do StepFailed; gdy można jeszcze naprawić błąd, powraca w prawo do StepModel.</desc>
+  <desc lang="nl">afterTest leest de testresultaten en het aantal correcties. Als het succesvol is, wordt naar beneden gericht naar StepDone; als het niet succesvol is en het aantal correcties op is, wordt naar links gericht naar StepFailed; als er nog meer correcties mogelijk zijn, wordt naar rechts gericht naar StepModel.</desc>
+  <desc lang="cs">afterTest čte výsledek testu a počet oprav. Pokud je úspěšný, vrátí se dolů do StepDone; pokud ne a počet oprav je vyčerpaný, vrátí se vlevo do StepFailed; pokud je ještě možné opravit, vrátí se vpravo do StepModel.</desc>
+  <desc lang="tr">afterTest, test sonuçlarını ve düzeltme sayısını okur. Geçerse aşağıya doğru StepDone’a dönür; geçmez ve sayı tükenirse sola doğru StepFailed’a dönür; hala düzeltilebilir durumdaysa sağa doğru StepModel’e dönür.</desc>
+  <desc lang="id">afterTest membaca hasil uji dan jumlah perbaikan yang dilakukan. Jika berhasil, kembali ke StepDone ke bawah; jika gagal dan jumlah perbaikan habis, kembali ke StepFailed ke kiri; jika masih bisa diperbaiki, kembali ke StepModel ke kanan.</desc>
+  <desc lang="vi">afterTest đọc kết quả kiểm tra và số lần sửa lỗi. Khi thành công, trả về StepDone; khi không thành công và số lần sửa lỗi đã hết, trả về StepFailed; khi vẫn còn thể sửa lỗi, trả về StepModel.</desc>
+  <desc lang="ko">afterTest는 테스트 결과와 수정 횟수를 읽습니다. 통과할 경우 아래로 StepDone로 돌아가고, 실패하며 수정 횟수가 소진될 경우 왼쪽으로 StepFailed로 돌아가며, 여전히 수정 가능한 경우 오른쪽으로 StepModel으로 돌아갑니다.</desc>
+  <desc lang="sv">afterTest läser testresultatet och antalet rättningar. Vid godkänt test går vägen nedåt till StepDone. Vid fel och förbrukade försök går den åt vänster till StepFailed. Finns ett försök kvar går den åt höger till StepModel.</desc>
+  <desc lang="ar">afterTest: يقرأ نتائج الاختبار وعدد مرات الإصلاح. عند النجاح، يتم العودة إلى StepDone؛ وعند الفشل واستنفاد المرات، يتم العودة إلى StepFailed؛ وعند إمكانية الإصلاح، يتم العودة إلى StepModel.</desc>
+  <desc lang="uk">afterTest — читає результати тестування та кількість виправлень. При успішному проходженні повертається до StepDone; при невдалому проходженні та використанні всіх виправлень — до StepFailed; при можливості виправлення — до StepModel.</desc>
+  <desc lang="ro">afterTest citește rezultatul testului și numărul de corecții. Dacă testul trece, ramura de jos returnează StepDone. Dacă testul eșuează și nu mai sunt încercări, ramura din stânga returnează StepFailed. Dacă mai este posibilă o corecție, ramura din dreapta returnează StepModel.</desc>
+  <desc lang="fa">afterTest، نتایج آزمون و تعداد بارهای تعمیر را خوانده می‌شود. در صورت موفقیت، به سمت پایین به StepDone برمی‌گردد؛ در صورت عدم موفقیت و استفاده تمام بارهای تعمیر، به سمت چپ به StepFailed برمی‌گردد؛ و در صورت امکان تعمیر، به سمت راست به StepModel برمی‌گردد.</desc>
+  <desc lang="hu">Az afterTest beolvassa a teszt eredményét és a javítások számát. Siker esetén az alsó ágon StepDone az eredmény. Ha a teszt sikertelen és elfogytak a próbálkozások, a bal oldali ág StepFailed értéket ad vissza. Ha még lehet javítani, a jobb oldali ág eredménye StepModel.</desc>
+  <desc lang="da">afterTest læser testresultater og antallet af rettelser. Gå tilbage til trin 1, når du er færdig med at udføre det. Hvis der ikke er flere forsøg tilbage, og de er blevet brugt op, vendes tilbage til venstre: StepFailed; Hvis reparationen er nødvendig, skal du gå tilbage til "StepModel".</desc>
+  <desc lang="el">Η λειτουργία afterTest εμφανίζει τα αποτελέσματα των δοκιμών και τον αριθμό των διορθώσεων. Όταν η δοκιμή περάσει, επιστρέφει προς τα κάτω στο βήμα "StepDone". Όταν η δοκιμή αποτύχει και έχουν εξαντληθεί οι δυνατότητες διόρθωσης, επιστρέφει προς τα αριστερά στο βήμα "StepFailed". Επίσης, όταν υπάρχει ακόμα η δυνατότητα διόρθωσης, επιστρέφει προς τα δεξιά στο βήμα "StepModel".</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .retry { stroke-dasharray: 7 5; }
+      .exhausted { stroke: #B42318; }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .decision-label { font-size: 16px; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="meaning" x="366" y="64">测试结果</text>
+      <text class="meaning" x="366" y="86">已修复次数与上限</text>
+      <text class="decision-label" x="366" y="195">选择下一步</text>
+      <text class="meaning" x="114" y="193">报告未完成</text>
+      <text class="meaning" x="618" y="193">再调用模型</text>
+      <text class="meaning" x="366" y="316">本轮完成</text>
+      <text class="condition" x="120" y="129">未通过，次数用完</text>
+      <text class="condition" x="612" y="129">未通过，还能修复</text>
+      <text class="condition" x="420" y="252">通过</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="meaning" x="366" y="64">test result,</text>
+      <text class="meaning" x="366" y="86">repairs used and limit</text>
+      <text class="decision-label" x="366" y="195">Select step</text>
+      <text class="meaning" x="114" y="193">Report failure</text>
+      <text class="meaning" x="618" y="193">Call model again</text>
+      <text class="meaning" x="366" y="316">Task complete</text>
+      <text class="condition" x="120" y="129">Fail, limit reached</text>
+      <text class="condition" x="612" y="129">Fail, repair available</text>
+      <text class="condition" x="420" y="252">Pass</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="meaning" x="366" y="64">результат теста,</text>
+      <text class="meaning" x="366" y="86">число попыток и лимит</text>
+      <text class="decision-label" x="366" y="195">Выбрать шаг</text>
+      <text class="meaning" x="114" y="193">Сообщить о сбое</text>
+      <text class="meaning" x="618" y="193" style="font-size:16px">Снова вызвать модель</text>
+      <text class="meaning" x="366" y="316">Задача завершена</text>
+      <text class="condition" x="120" y="129">Сбой, лимит исчерпан</text>
+      <text class="condition" x="612" y="129">Сбой, попытка осталась</text>
+      <text class="condition" x="420" y="252">Успех</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="meaning" x="366" y="64">Testergebnis,</text>
+      <text class="meaning" x="366" y="86">Korrekturen und Limit</text>
+      <text class="decision-label" x="366" y="195">Schritt wählen</text>
+      <text class="meaning" x="114" y="193">Fehler melden</text>
+      <text class="meaning" x="618" y="193">Modell erneut aufrufen</text>
+      <text class="meaning" x="366" y="316">Aufgabe erledigt</text>
+      <text class="condition" x="120" y="129">Fehler, Limit erreicht</text>
+      <text class="condition" x="612" y="129">Fehler, Versuch frei</text>
+      <text class="condition" x="420" y="252">Bestanden</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="meaning" x="366" y="64">テスト結果、</text>
+      <text class="meaning" x="366" y="86">修正回数と上限</text>
+      <text class="decision-label" x="366" y="194" style="font-size:14px">次のステップを選択</text>
+      <text class="meaning" x="114" y="193">未完了を報告</text>
+      <text class="meaning" x="618" y="193">モデルを再度呼ぶ</text>
+      <text class="meaning" x="366" y="316">タスク完了</text>
+      <text class="condition" x="120" y="129">失敗・上限到達</text>
+      <text class="condition" x="612" y="129">失敗・修正可能</text>
+      <text class="condition" x="420" y="252">成功</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="meaning" x="366" y="64">résultat du test,</text>
+      <text class="meaning" x="366" y="86">essais utilisés et limite</text>
+      <text class="decision-label" x="366" y="195">Choisir l’étape</text>
+      <text class="meaning" x="114" y="193">Signaler l’échec</text>
+      <text class="meaning" x="618" y="193">Rappeler le modèle</text>
+      <text class="meaning" x="366" y="316">Tâche terminée</text>
+      <text class="condition" x="120" y="129">Échec, limite atteinte</text>
+      <text class="condition" x="612" y="129">Échec, essai restant</text>
+      <text class="condition" x="420" y="252">Réussi</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="meaning" x="366" y="64">resultado,</text>
+      <text class="meaning" x="366" y="86">intentos usados y límite</text>
+      <text class="decision-label" x="366" y="195">Elegir paso</text>
+      <text class="meaning" x="114" y="193">Informar del fallo</text>
+      <text class="meaning" x="618" y="192" style="font-size:15px">Volver a llamar al modelo</text>
+      <text class="meaning" x="366" y="316">Tarea terminada</text>
+      <text class="condition" x="120" y="129">Fallo, límite alcanzado</text>
+      <text class="condition" x="612" y="129">Fallo, queda un intento</text>
+      <text class="condition" x="420" y="252">Éxito</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="meaning" x="366" y="64">esito del test,</text>
+      <text class="meaning" x="366" y="86">tentativi usati e limite</text>
+      <text class="decision-label" x="366" y="195">Scegli il passo</text>
+      <text class="meaning" x="114" y="193">Segnala il fallimento</text>
+      <text class="meaning" x="618" y="193">Richiama il modello</text>
+      <text class="meaning" x="366" y="316">Compito completato</text>
+      <text class="condition" x="120" y="129">Errore, limite raggiunto</text>
+      <text class="condition" x="612" y="128" style="font-size:15px">Errore, tentativo disponibile</text>
+      <text class="condition" x="420" y="252">Superato</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="meaning" x="366" y="64">resultado do teste,</text>
+      <text class="meaning" x="366" y="86">tentativas usadas e limite</text>
+      <text class="decision-label" x="366" y="195">Escolher etapa</text>
+      <text class="meaning" x="114" y="193">Informar a falha</text>
+      <text class="meaning" x="618" y="192" style="font-size:14px">Chamar o modelo de novo</text>
+      <text class="meaning" x="366" y="316">Tarefa concluída</text>
+      <text class="condition" x="120" y="129">Falha, limite atingido</text>
+      <text class="condition" x="612" y="129">Falha, resta tentativa</text>
+      <text class="condition" x="420" y="252">Passou</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="meaning" x="366" y="64">wynik testu,</text>
+      <text class="meaning" x="366" y="86">liczba prób i limit</text>
+      <text class="decision-label" x="366" y="195">Wybierz krok</text>
+      <text class="meaning" x="114" y="193">Zgłoś niepowodzenie</text>
+      <text class="meaning" x="618" y="192" style="font-size:15px">Wywołaj model ponownie</text>
+      <text class="meaning" x="366" y="316">Zadanie zakończone</text>
+      <text class="condition" x="120" y="129">Błąd, limit osiągnięty</text>
+      <text class="condition" x="612" y="129">Błąd, jest próba</text>
+      <text class="condition" x="420" y="252">Sukces</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="meaning" x="366" y="64">testresultaat,</text>
+      <text class="meaning" x="366" y="86">pogingen en limiet</text>
+      <text class="decision-label" x="366" y="195">Kies stap</text>
+      <text class="meaning" x="114" y="193">Meld de fout</text>
+      <text class="meaning" x="618" y="192" style="font-size:15px">Roep model opnieuw aan</text>
+      <text class="meaning" x="366" y="316">Taak voltooid</text>
+      <text class="condition" x="120" y="129">Fout, limiet bereikt</text>
+      <text class="condition" x="612" y="129">Fout, poging over</text>
+      <text class="condition" x="420" y="252">Geslaagd</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="meaning" x="366" y="64">výsledek testu,</text>
+      <text class="meaning" x="366" y="86">počet oprav a limit</text>
+      <text class="decision-label" x="366" y="195">Vybrat krok</text>
+      <text class="meaning" x="114" y="193">Ohlásit neúspěch</text>
+      <text class="meaning" x="618" y="193">Znovu zavolat model</text>
+      <text class="meaning" x="366" y="316">Úloha dokončena</text>
+      <text class="condition" x="120" y="129">Chyba, dosažen limit</text>
+      <text class="condition" x="612" y="129">Chyba, zbývá pokus</text>
+      <text class="condition" x="420" y="252">Úspěch</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="meaning" x="366" y="64">test sonucu,</text>
+      <text class="meaning" x="366" y="86">deneme sayısı ve sınır</text>
+      <text class="decision-label" x="366" y="195">Adımı seç</text>
+      <text class="meaning" x="114" y="193">Başarısızlığı bildir</text>
+      <text class="meaning" x="618" y="193">Modeli yeniden çağır</text>
+      <text class="meaning" x="366" y="316">Görev tamamlandı</text>
+      <text class="condition" x="120" y="129">Hata, sınırda</text>
+      <text class="condition" x="612" y="129">Hata, hak var</text>
+      <text class="condition" x="420" y="252">Geçti</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="meaning" x="366" y="64">hasil pengujian,</text>
+      <text class="meaning" x="366" y="86">jumlah dan batas perbaikan</text>
+      <text class="decision-label" x="366" y="195">Pilih langkah</text>
+      <text class="meaning" x="114" y="193">Laporkan kegagalan</text>
+      <text class="meaning" x="618" y="193">Panggil model lagi</text>
+      <text class="meaning" x="366" y="316">Tugas selesai</text>
+      <text class="condition" x="120" y="129">Gagal, batas tercapai</text>
+      <text class="condition" x="612" y="128" style="font-size:14px">Gagal, masih ada kesempatan</text>
+      <text class="condition" x="420" y="252">Lulus</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="meaning" x="366" y="64">kết quả kiểm thử,</text>
+      <text class="meaning" x="366" y="86">số lần sửa và giới hạn</text>
+      <text class="decision-label" x="366" y="195">Chọn bước</text>
+      <text class="meaning" x="114" y="193">Báo chưa hoàn thành</text>
+      <text class="meaning" x="618" y="193">Gọi lại mô hình</text>
+      <text class="meaning" x="366" y="316">Hoàn thành tác vụ</text>
+      <text class="condition" x="120" y="129">Lỗi, hết lượt</text>
+      <text class="condition" x="612" y="129">Lỗi, còn lượt sửa</text>
+      <text class="condition" x="420" y="252">Đạt</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="meaning" x="366" y="64">테스트 결과,</text>
+      <text class="meaning" x="366" y="86">수정 횟수와 한도</text>
+      <text class="decision-label" x="366" y="195">다음 단계 선택</text>
+      <text class="meaning" x="114" y="193">미완료 보고</text>
+      <text class="meaning" x="618" y="193">모델 다시 호출</text>
+      <text class="meaning" x="366" y="316">작업 완료</text>
+      <text class="condition" x="120" y="129">실패, 한도 도달</text>
+      <text class="condition" x="612" y="129">실패, 수정 가능</text>
+      <text class="condition" x="420" y="252">통과</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="meaning" x="366" y="64">testresultat,</text>
+      <text class="meaning" x="366" y="86">använda försök och gräns</text>
+      <text class="decision-label" x="366" y="195">Välj steg</text>
+      <text class="meaning" x="114" y="193">Rapportera felet</text>
+      <text class="meaning" x="618" y="193">Anropa modellen igen</text>
+      <text class="meaning" x="366" y="316">Uppgiften klar</text>
+      <text class="condition" x="120" y="129">Fel, gränsen nådd</text>
+      <text class="condition" x="612" y="129">Fel, försök kvar</text>
+      <text class="condition" x="420" y="252">Godkänt</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="meaning" x="366" y="64">نتيجة الاختبار</text>
+      <text class="meaning" x="366" y="86">وعدد المحاولات والحدّ</text>
+      <text class="decision-label" x="366" y="195">اختيار الخطوة</text>
+      <text class="meaning" x="114" y="193">الإبلاغ عن الفشل</text>
+      <text class="meaning" x="618" y="193">استدعاء النموذج مجددًا</text>
+      <text class="meaning" x="366" y="316">اكتملت المهمة</text>
+      <text class="condition" x="120" y="129">فشل ونفدت المحاولات</text>
+      <text class="condition" x="612" y="129">فشل مع بقاء محاولة</text>
+      <text class="condition" x="420" y="252">نجاح</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="meaning" x="366" y="64">результат тесту,</text>
+      <text class="meaning" x="366" y="86">кількість спроб і ліміт</text>
+      <text class="decision-label" x="366" y="195">Обрати крок</text>
+      <text class="meaning" x="114" y="193">Повідомити про збій</text>
+      <text class="meaning" x="618" y="192" style="font-size:15px">Знову викликати модель</text>
+      <text class="meaning" x="366" y="316">Завдання виконано</text>
+      <text class="condition" x="120" y="129">Збій, ліміт вичерпано</text>
+      <text class="condition" x="612" y="129">Збій, ще є спроба</text>
+      <text class="condition" x="420" y="252">Успіх</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="meaning" x="366" y="64">rezultat test,</text>
+      <text class="meaning" x="366" y="86">încercări folosite și limită</text>
+      <text class="decision-label" x="366" y="195">Alege pasul</text>
+      <text class="meaning" x="114" y="193">Raportează eșecul</text>
+      <text class="meaning" x="618" y="192" style="font-size:15px">Apelează din nou modelul</text>
+      <text class="meaning" x="366" y="316">Sarcină încheiată</text>
+      <text class="condition" x="120" y="129">Eșec, limită atinsă</text>
+      <text class="condition" x="612" y="129" style="font-size:16px">Eșec, mai este o încercare</text>
+      <text class="condition" x="420" y="252">Reușită</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="meaning" x="366" y="64">نتیجهٔ آزمون،</text>
+      <text class="meaning" x="366" y="86">شمار تلاش‌ها و سقف آن</text>
+      <text class="decision-label" x="366" y="195">انتخاب گام</text>
+      <text class="meaning" x="114" y="193">گزارش شکست</text>
+      <text class="meaning" x="618" y="193">فراخوانی دوبارهٔ مدل</text>
+      <text class="meaning" x="366" y="316">کار کامل شد</text>
+      <text class="condition" x="120" y="129">شکست، سقف تلاش</text>
+      <text class="condition" x="612" y="129">شکست، فرصت باقی است</text>
+      <text class="condition" x="420" y="252">موفق</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="meaning" x="366" y="64">teszteredmény,</text>
+      <text class="meaning" x="366" y="86">próbálkozások és korlát</text>
+      <text class="decision-label" x="366" y="195" style="font-size:15px">Lépés kiválasztása</text>
+      <text class="meaning" x="114" y="193">A hiba jelzése</text>
+      <text class="meaning" x="618" y="193">A modell újrahívása</text>
+      <text class="meaning" x="366" y="316">A feladat kész</text>
+      <text class="condition" x="120" y="129">Hiba, nincs több kísérlet</text>
+      <text class="condition" x="612" y="129">Hiba, még javítható</text>
+      <text class="condition" x="420" y="252">Siker</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="meaning" x="366" y="64">testresultat,</text>
+      <text class="meaning" x="366" y="86">brugte forsøg og grænse</text>
+      <text class="decision-label" x="366" y="195">Vælg trin</text>
+      <text class="meaning" x="114" y="193">Rapportér fejlen</text>
+      <text class="meaning" x="618" y="193">Kald modellen igen</text>
+      <text class="meaning" x="366" y="316">Opgaven er færdig</text>
+      <text class="condition" x="120" y="129">Fejl, grænsen nået</text>
+      <text class="condition" x="612" y="129">Fejl, forsøg tilbage</text>
+      <text class="condition" x="420" y="252">Bestået</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="meaning" x="366" y="64">αποτέλεσμα δοκιμής,</text>
+      <text class="meaning" x="366" y="86">προσπάθειες και όριο</text>
+      <text class="decision-label" x="366" y="195">Επιλογή βήματος</text>
+      <text class="meaning" x="114" y="193">Αναφορά αποτυχίας</text>
+      <text class="meaning" x="618" y="193">Νέα κλήση μοντέλου</text>
+      <text class="meaning" x="366" y="315" style="font-size:15px">Η εργασία ολοκληρώθηκε</text>
+      <text class="condition" x="120" y="128" style="font-size:14px">Αποτυχία, τέλος προσπαθειών</text>
+      <text class="condition" x="612" y="128" style="font-size:13px">Αποτυχία, απομένει προσπάθεια</text>
+      <text class="condition" x="420" y="252">Επιτυχία</text>
+    </g>
+  </defs>
+  <rect width="732" height="342" fill="#F7F8FA" />
+  <g>
+    <path id="state-route" class="edge" d="M366 96 V122" />
+    <path id="route-failed" class="edge exhausted" d="M249 174 H212" />
+    <path id="route-model" class="edge retry" d="M483 174 H520" />
+    <path id="route-done" class="edge passed" d="M366 226 V268" />
+  </g>
+  <g>
+    <rect class="operation" x="233" y="16" width="266" height="80" rx="10" />
+    <text class="code" x="366" y="41">State</text>
+    <path d="M366 122 L483 174 L366 226 L249 174 Z" fill="#FFD93D" />
+    <text class="code" x="366" y="174">afterTest</text>
+    <rect class="operation" x="16" y="145" width="196" height="58" rx="10" />
+    <text class="code" x="114" y="170">StepFailed</text>
+    <rect class="operation" x="520" y="145" width="196" height="58" rx="10" />
+    <text class="code" x="618" y="170">StepModel</text>
+    <rect class="operation" x="268" y="268" width="196" height="58" rx="10" />
+    <text class="code" x="366" y="293">StepDone</text>
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

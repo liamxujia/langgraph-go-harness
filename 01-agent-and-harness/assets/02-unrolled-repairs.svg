@@ -1,0 +1,584 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="598" viewBox="0 0 708 598" role="img">
+  <title lang="zh-CN">最多两次修复的树形展开</title>
+  <title lang="en">The tree for at most two repairs</title>
+  <title lang="ru">Максимум два ремонта для развертывания в дерево</title>
+  <title lang="de">Maximal zweimalige Baumausdehnung der Reparatur</title>
+  <title lang="ja">最大で2回の修復によるツリー構造の展開</title>
+  <title lang="fr">Maximum deux expansions en arbre de réparation</title>
+  <title lang="es">Máximo dos expansiones en forma de árbol después de la reparación.</title>
+  <title lang="it">Massimo due riparazioni per l’espansione a forma di albero</title>
+  <title lang="pt">Máximo de duas expansões em forma de árvore após a correção</title>
+  <title lang="pl">Maksymalnie dwukrotnie rozwinięcie drzewa naprawy</title>
+  <title lang="nl">Maximaal twee herstelverwerkingen voor de boomstructuur</title>
+  <title lang="cs">Maximálně dvě opravy stromové expanze</title>
+  <title lang="tr">En fazla iki kez onarım yapılan ağ şeklindeki genişleme</title>
+  <title lang="id">Pembagian bentuk pohon yang diperbaiki maksimal dua kali</title>
+  <title lang="vi">Số lần sửa chữa tối đa cho cấu trúc cây là hai lần</title>
+  <title lang="ko">최대 두 번의 수리된 트리 형태의 확장</title>
+  <title lang="sv">Maximalt två gånger rekonstruerad trädstruktur</title>
+  <title lang="ar">أقصى تكوين شجري للإصلاح مرتين</title>
+  <title lang="uk">Максимум двічі відновлена розгалуженість дерева</title>
+  <title lang="ro">Arborele de expansiune care poate fi reparat cel mult de două ori.</title>
+  <title lang="fa">حداکثر دو بار بازتعریف شکل درختی</title>
+  <title lang="hu">A legfeljebb kétszer megjavított fa szerkezet</title>
+  <title lang="da">Maksimalt to gange rekonstrueret træstruktur</title>
+  <title lang="el">Μέγιστος αριθμός δύο φορών επαναλαμβανόμενων δέντρων</title>
+  <desc lang="zh-CN">初次生成后进行第一次测试。每次测试通过从判断节点左侧完成；失败从右侧进入下一次修复。第三次测试失败且次数用完，则从判断节点下方报告未完成。</desc>
+  <desc lang="en">Each attempt generates or revises the endpoint and writes the file. A passing test finishes to the left. After a failure, another attempt runs if allowed. Failure on the third test exits below.</desc>
+  <desc lang="ru">После первого создания проводится первый тест. При успешном прохождении теста процесс продолжается с левой стороны узла принятия решений; при неудаче процесс продолжается с правой стороны для следующего исправления. Если третий тест провален, и количество попыток исчерпано, то сообщается о неуспешности процесса под узлом принятия решений.</desc>
+  <desc lang="de">Nach der ersten Erzeugung erfolgt die erste Testung. Jede Testung wird von links vom Entscheidungspunkt durchgeführt; wenn der Test fehlt, wird die Korrektur von rechts ausgeführt. Wenn der dritte Test fehlt und die Anzahl der Tests aufgebraucht ist, wird gemeldet, dass die Arbeit noch nicht abgeschlossen ist.</desc>
+  <desc lang="ja">最初の生成後、最初のテストが行われます。各テストが成功すると、判断ノードの左側で完了します。失敗した場合は、右側から次の修正が行われます。3回目のテストに失敗し、回数が尽きると、判断ノードの下で未完了と報告されます。</desc>
+  <desc lang="fr">Après la première génération, une première vérification est effectuée. Chaque vérification réussie se fait sur le côté gauche du nœud de jugement ; en cas d’échec, cela entre sur le côté droit pour la prochaine correction. Si la troisième vérification échoue et que le nombre de tentatives est épuisé, il est signalé en dessous du nœud de jugement que l’opération n’a pas été terminée.</desc>
+  <desc lang="es">Se realiza la primera prueba después de la generación inicial. Cada prueba se completa desde el lado izquierdo del nodo de juicio; si falla, se procede con la siguiente corrección desde el lado derecho. Si la tercera prueba también falla y se agota el número de intentos, se informa que el proceso no se ha completado debajo del nodo de juicio.</desc>
+  <desc lang="it">Dopo la prima generazione, viene effettuata la prima prova. Ogni prova viene accettata quando si raggiunge il lato sinistro del nodo di valutazione; in caso di fallimento, il problema viene risolto dal lato destro. Se la terza prova fallisce e tutti i tentativi sono esauriti, il risultato viene segnalato come “non completato” sotto il nodo di valutazione.</desc>
+  <desc lang="pt">Após a primeira geração, realiza-se o primeiro teste. Cada teste é concluído do lado esquerdo do nó de julgamento; se falhar, o problema é resolvido pelo lado direito. Se o terceiro teste falhar e todos os testes estiverem realizados, então o resultado é relatado abaixo do nó de julgamento, indicando que a tarefa não foi concluída.</desc>
+  <desc lang="pl">Po pierwszym generowaniu przeprowadza się pierwszy test. Każdy test udaje się, gdy proces odbywa się po lewej stronie węzła oceny; nieudane testy przechodzą po prawej stronie do następnego naprawiania. Jeśli trzeci test zawodzi i liczba prób się wyczerpała, informacja o niedoskonałości jest zgłaszana poniżej węzła oceny.</desc>
+  <desc lang="nl">Na de eerste generatie wordt er een eerste test uitgevoerd. Elke succesvolle test wordt afgerond aan de linkerkant van het beoordelingspunt; fouten worden op de rechterkant behandeld voor de volgende correctie. Als de derde test mislukt en alle mogelijke pogingen zijn uitgevoerd, wordt er gemeld dat het proces niet voltooid is, onder het beoordelingspunt.</desc>
+  <desc lang="cs">Po prvním generování se provede první test. Každý test se úspěšně dokončí zleva u rozhodovacího uzlu; neúspěch přejde zprava do další opravy. Pokud třetí test selže a počet pokusů je vyčerpaný, bude hlášeno, že proces není dokončen, pod rozhodovacím uzel.</desc>
+  <desc lang="tr">İlk oluşturma sonrasında ilk test yapılır. Her test geçerse, karar düğümünün sol tarafında tamamlanır; başarısız olursa sağ taraftan bir sonraki düzeltmeye geçilir. Üçüncü test başarısız olup sayı tükendiğinde, karar düğümünün altında tamamlanmamış rapor edilir.</desc>
+  <desc lang="id">Setelah proses pembuatan pertama dilakukan, dilakukan uji coba pertama. Setiap uji coba berhasil jika berhasil dilakukan di sisi kiri node penilaian; jika gagal, maka masalah tersebut akan diperbaiki di sisi kanan. Jika uji coba ketiga juga gagal dan jumlah uji coba habis, maka laporan akan diberikan bahwa prosesnya belum selesai.</desc>
+  <desc lang="vi">Sau khi tạo ra lần đầu tiên, sẽ tiến hành kiểm tra lần đầu. Mỗi lần kiểm tra thành công thì việc xử lý được thực hiện ở phía bên trái của nút phân tích; nếu thất bại, việc sửa chữa sẽ tiếp tục ở phía bên phải. Nếu kiểm tra lần thứ ba cũng thất bại và số lần kiểm tra đã hết, thì thông báo sẽ được gửi xuống dưới nút phân tích, cho biết rằng việc xử lý vẫn chưa hoàn thành.</desc>
+  <desc lang="ko">처음 생성된 후 첫 번째 테스트를 진행합니다. 각 테스트가 통과되면 판단 노드의 왼쪽에서 처리됩니다; 실패 시 오른쪽으로 넘어가 다음 수정 단계로 넘어갑니다. 세 번째 테스트가 실패하고 횟수가 소진되면, 판단 노드 아래에서 완료되지 않았다고 보고합니다.</desc>
+  <desc lang="sv">Efter den första genereringen utförs en första testning. Vid varje testning, om det lyckas, fortsätter man från vänster sida av bedömningspunkten. Om det misslyckas, går man till nästa fixning från höger sida. Om den tredje testningen misslyckas och alla försök är uttömda, rapporteras att testningen inte har slutförts från under bedömningspunkten.</desc>
+  <desc lang="ar">يتم إجراء الاختبار الأول بعد الإنتاج الأول. في كل اختبار، يتم النجاح من الجانب الأيسر من العقدة التحكيمية؛ أما الفشل، فيدخل إلى الجانب الأيمن لإجراء تصحيحات أخرى. إذا فشل الاختبار الثالث وتم استخدام جميع المرات، يتم الإبلاغ عن عدم الانتهاء من العقدة التحكيمية.</desc>
+  <desc lang="uk">Після першого створення проводиться перший тест. Кожен тест пройдений, якщо результат прийнятний з лівого боку вузла оцінки; невдача виникає з правого боку для наступної корекції. Якщо третій тест провалиться і кількість тестів закінчиться, повідомляється про незавершеність нижче вузла оцінки.</desc>
+  <desc lang="ro">După prima creare, se efectuează primul test. Dacă testul este reușit, se trece la următorul pas, începând de la partea stângă a nodului de decizie. Dacă testul eșuează, se începe de la partea dreaptă pentru a corecta erorile. Dacă al treilea test eșuează și nu mai sunt încercări, se raportează că testul nu a fost finalizat.</desc>
+  <desc lang="fa">پس از تولید اولیه، اولین آزمون انجام می‌شود. هر بار که آزمون موفقیت‌آمیز باشد، کار در سمت چپ گره قضاوت انجام می‌شود؛ در صورت شکست، کار به سمت راست ادامه پیدا می‌کند تا مرحله بعدی تعمیر انجام شود. اگر آزمون سوم نیز شکست بخورد و تعداد آزمون‌ها تمام شود، گزارشی درباره عدم تکمیل کار از زیر گره قضاوت ارائه خواهد شد.</desc>
+  <desc lang="hu">Első alkalommal létrehozás után végezzük el az első tesztet. Az egyes tesztek sikeresek, ha a döntési pont bal oldalán teljesül a feltétel; sikertelenség esetén a pont jobb oldalára kerül a következő javításra. Ha a harmadik teszt sikertelen, és a lehetőségek ki is merültek, akkor a döntési pont alatti részben jelzi, hogy a teszt nem fejeződött be.</desc>
+  <desc lang="da">Efter den første generering udføres den første test. Hvis testen lykkes, fortsætter den fra venstre side af afgørelsespunktet. Hvis testen fejler, fortsætter den fra højre side til næste reparation. Hvis testen fejler for tredje gang, rapporteres der fra det nederste af afgørelsespunktet om, at testen ikke er gennemført.</desc>
+  <desc lang="el">Μετά την πρώτη δημιουργία, πραγματοποιείται η πρώτη δοκιμή. Σε κάθε δοκιμή, εάν περάσει, τότε η επιτυχία καταγράφεται στην αριστερή πλευρά του σημείου κρίσης. Εάν αποτύχει, τότε μεταβαίνει στην δεξιά πλευρά για την επόμενη διόρθωση. Εάν η τρίτη δοκιμή αποτύχει και δεν υπάρχουν περισσότερες προσπάθειες, τότε αναφέρεται ότι η δοκιμή δεν ολοκληρώθηκε από το σημείο κρίσης.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .terminal { fill: #17191D; }
+      .terminal-label { fill: #FFFFFF; font-size: 16px; font-weight: 600; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .retry { stroke-dasharray: 7 5; }
+      .exhausted { stroke: #B42318; }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="meaning" x="354" y="64">初次生成并写入</text>
+      <text class="condition" x="354" y="158">第一次测试</text>
+      <text class="terminal-label" x="135" y="158">完成</text>
+      <text class="condition" x="196" y="108">通过</text>
+      <text class="meaning" x="594" y="171">第一次修复并写入</text>
+      <text class="condition" x="512" y="108">失败</text>
+      <text class="condition" x="354" y="308">第二次测试</text>
+      <text class="terminal-label" x="135" y="308">完成</text>
+      <text class="condition" x="196" y="258">通过</text>
+      <text class="meaning" x="594" y="321">第二次修复并写入</text>
+      <text class="condition" x="512" y="258">失败</text>
+      <text class="condition" x="354" y="458">第三次测试</text>
+      <text class="terminal-label" x="135" y="458">完成</text>
+      <text class="condition" x="196" y="408">通过</text>
+      <text class="terminal-label" x="354" y="570">报告未完成</text>
+      <text class="condition" x="476" y="530">失败，次数用完</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="meaning" x="354" y="64">Generate and write</text>
+      <text class="condition" x="354" y="158">First test</text>
+      <text class="terminal-label" x="135" y="158">Done</text>
+      <text class="condition" x="196" y="108">Pass</text>
+      <text class="meaning" x="594" y="171">Repair and write</text>
+      <text class="condition" x="512" y="108">Fail</text>
+      <text class="condition" x="354" y="308">Second test</text>
+      <text class="terminal-label" x="135" y="308">Done</text>
+      <text class="condition" x="196" y="258">Pass</text>
+      <text class="meaning" x="594" y="321">Repair and write</text>
+      <text class="condition" x="512" y="258">Fail</text>
+      <text class="condition" x="354" y="458">Third test</text>
+      <text class="terminal-label" x="135" y="458">Done</text>
+      <text class="condition" x="196" y="408">Pass</text>
+      <text class="terminal-label" x="354" y="570">Report failure</text>
+      <text class="condition" x="476" y="530">Fail, limit reached</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="meaning" x="354" y="64">Создать и записать</text>
+      <text class="condition" x="354" y="158">Первый тест</text>
+      <text class="terminal-label" x="135" y="158">Готово</text>
+      <text class="condition" x="196" y="108">Успех</text>
+      <text class="meaning" x="594" y="171">Исправить и записать</text>
+      <text class="condition" x="512" y="108">Сбой</text>
+      <text class="condition" x="354" y="308">Второй тест</text>
+      <text class="terminal-label" x="135" y="308">Готово</text>
+      <text class="condition" x="196" y="258">Успех</text>
+      <text class="meaning" x="594" y="321">Исправить и записать</text>
+      <text class="condition" x="512" y="258">Сбой</text>
+      <text class="condition" x="354" y="458">Третий тест</text>
+      <text class="terminal-label" x="135" y="458">Готово</text>
+      <text class="condition" x="196" y="408">Успех</text>
+      <text class="terminal-label" x="354" y="570">Сообщить о сбое</text>
+      <text class="condition" x="476" y="530">Сбой, лимит исчерпан</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="meaning" x="354" y="64" style="font-size:16px">Erzeugen und schreiben</text>
+      <text class="condition" x="354" y="158">Erster Test</text>
+      <text class="terminal-label" x="135" y="158">Fertig</text>
+      <text class="condition" x="196" y="108">Bestanden</text>
+      <text class="meaning" x="594" y="171">Ändern und schreiben</text>
+      <text class="condition" x="512" y="108">Fehler</text>
+      <text class="condition" x="354" y="308">Zweiter Test</text>
+      <text class="terminal-label" x="135" y="308">Fertig</text>
+      <text class="condition" x="196" y="258">Bestanden</text>
+      <text class="meaning" x="594" y="321">Ändern und schreiben</text>
+      <text class="condition" x="512" y="258">Fehler</text>
+      <text class="condition" x="354" y="458">Dritter Test</text>
+      <text class="terminal-label" x="135" y="458">Fertig</text>
+      <text class="condition" x="196" y="408">Bestanden</text>
+      <text class="terminal-label" x="354" y="570">Fehler melden</text>
+      <text class="condition" x="476" y="530">Fehler, Limit erreicht</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="meaning" x="354" y="64">生成して書き込み</text>
+      <text class="condition" x="354" y="158">初回テスト</text>
+      <text class="terminal-label" x="135" y="158">完了</text>
+      <text class="condition" x="196" y="108">成功</text>
+      <text class="meaning" x="594" y="171">修正して書き込み</text>
+      <text class="condition" x="512" y="108">失敗</text>
+      <text class="condition" x="354" y="308">2 回目のテスト</text>
+      <text class="terminal-label" x="135" y="308">完了</text>
+      <text class="condition" x="196" y="258">成功</text>
+      <text class="meaning" x="594" y="321">修正して書き込み</text>
+      <text class="condition" x="512" y="258">失敗</text>
+      <text class="condition" x="354" y="458">3 回目のテスト</text>
+      <text class="terminal-label" x="135" y="458">完了</text>
+      <text class="condition" x="196" y="408">成功</text>
+      <text class="terminal-label" x="354" y="570">未完了を報告</text>
+      <text class="condition" x="476" y="530">失敗・上限到達</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="meaning" x="354" y="64">Générer et écrire</text>
+      <text class="condition" x="354" y="158">Premier test</text>
+      <text class="terminal-label" x="135" y="158">Terminé</text>
+      <text class="condition" x="196" y="108">Réussi</text>
+      <text class="meaning" x="594" y="171">Corriger et écrire</text>
+      <text class="condition" x="512" y="108">Échec</text>
+      <text class="condition" x="354" y="308">Deuxième test</text>
+      <text class="terminal-label" x="135" y="308">Terminé</text>
+      <text class="condition" x="196" y="258">Réussi</text>
+      <text class="meaning" x="594" y="321">Corriger et écrire</text>
+      <text class="condition" x="512" y="258">Échec</text>
+      <text class="condition" x="354" y="458">Troisième test</text>
+      <text class="terminal-label" x="135" y="458">Terminé</text>
+      <text class="condition" x="196" y="408">Réussi</text>
+      <text class="terminal-label" x="354" y="570">Signaler l’échec</text>
+      <text class="condition" x="476" y="530">Échec, limite atteinte</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="meaning" x="354" y="64">Generar y escribir</text>
+      <text class="condition" x="354" y="158">Primera prueba</text>
+      <text class="terminal-label" x="135" y="158">Terminado</text>
+      <text class="condition" x="196" y="108">Éxito</text>
+      <text class="meaning" x="594" y="171">Corregir y escribir</text>
+      <text class="condition" x="512" y="108">Fallo</text>
+      <text class="condition" x="354" y="308">Segunda prueba</text>
+      <text class="terminal-label" x="135" y="308">Terminado</text>
+      <text class="condition" x="196" y="258">Éxito</text>
+      <text class="meaning" x="594" y="321">Corregir y escribir</text>
+      <text class="condition" x="512" y="258">Fallo</text>
+      <text class="condition" x="354" y="458">Tercera prueba</text>
+      <text class="terminal-label" x="135" y="458">Terminado</text>
+      <text class="condition" x="196" y="408">Éxito</text>
+      <text class="terminal-label" x="354" y="570">Informar del fallo</text>
+      <text class="condition" x="476" y="530">Fallo, límite alcanzado</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="meaning" x="354" y="64">Genera e scrivi</text>
+      <text class="condition" x="354" y="158">Primo test</text>
+      <text class="terminal-label" x="135" y="158">Fine</text>
+      <text class="condition" x="196" y="108">Superato</text>
+      <text class="meaning" x="594" y="171">Correggi e scrivi</text>
+      <text class="condition" x="512" y="108">Fallito</text>
+      <text class="condition" x="354" y="308">Secondo test</text>
+      <text class="terminal-label" x="135" y="308">Fine</text>
+      <text class="condition" x="196" y="258">Superato</text>
+      <text class="meaning" x="594" y="321">Correggi e scrivi</text>
+      <text class="condition" x="512" y="258">Fallito</text>
+      <text class="condition" x="354" y="458">Terzo test</text>
+      <text class="terminal-label" x="135" y="458">Fine</text>
+      <text class="condition" x="196" y="408">Superato</text>
+      <text class="terminal-label" x="354" y="570">Segnala il fallimento</text>
+      <text class="condition" x="476" y="530">Errore, limite raggiunto</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="meaning" x="354" y="64">Gerar e gravar</text>
+      <text class="condition" x="354" y="158">Primeiro teste</text>
+      <text class="terminal-label" x="135" y="158">Fim</text>
+      <text class="condition" x="196" y="108">Passou</text>
+      <text class="meaning" x="594" y="171">Corrigir e gravar</text>
+      <text class="condition" x="512" y="108">Falhou</text>
+      <text class="condition" x="354" y="308">Segundo teste</text>
+      <text class="terminal-label" x="135" y="308">Fim</text>
+      <text class="condition" x="196" y="258">Passou</text>
+      <text class="meaning" x="594" y="321">Corrigir e gravar</text>
+      <text class="condition" x="512" y="258">Falhou</text>
+      <text class="condition" x="354" y="458">Terceiro teste</text>
+      <text class="terminal-label" x="135" y="458">Fim</text>
+      <text class="condition" x="196" y="408">Passou</text>
+      <text class="terminal-label" x="354" y="570">Informar a falha</text>
+      <text class="condition" x="476" y="530">Falha, limite atingido</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="meaning" x="354" y="64">Wygeneruj i zapisz</text>
+      <text class="condition" x="354" y="158">Pierwszy test</text>
+      <text class="terminal-label" x="135" y="158">Gotowe</text>
+      <text class="condition" x="196" y="108">Sukces</text>
+      <text class="meaning" x="594" y="171">Popraw i zapisz</text>
+      <text class="condition" x="512" y="108">Błąd</text>
+      <text class="condition" x="354" y="308">Drugi test</text>
+      <text class="terminal-label" x="135" y="308">Gotowe</text>
+      <text class="condition" x="196" y="258">Sukces</text>
+      <text class="meaning" x="594" y="321">Popraw i zapisz</text>
+      <text class="condition" x="512" y="258">Błąd</text>
+      <text class="condition" x="354" y="458">Trzeci test</text>
+      <text class="terminal-label" x="135" y="458">Gotowe</text>
+      <text class="condition" x="196" y="408">Sukces</text>
+      <text class="terminal-label" x="354" y="570">Zgłoś niepowodzenie</text>
+      <text class="condition" x="476" y="530">Błąd, limit osiągnięty</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="meaning" x="354" y="64">Genereer en schrijf</text>
+      <text class="condition" x="354" y="158">Eerste test</text>
+      <text class="terminal-label" x="135" y="158">Klaar</text>
+      <text class="condition" x="196" y="108">Geslaagd</text>
+      <text class="meaning" x="594" y="171">Herstel en schrijf</text>
+      <text class="condition" x="512" y="108">Mislukt</text>
+      <text class="condition" x="354" y="308">Tweede test</text>
+      <text class="terminal-label" x="135" y="308">Klaar</text>
+      <text class="condition" x="196" y="258">Geslaagd</text>
+      <text class="meaning" x="594" y="321">Herstel en schrijf</text>
+      <text class="condition" x="512" y="258">Mislukt</text>
+      <text class="condition" x="354" y="458">Derde test</text>
+      <text class="terminal-label" x="135" y="458">Klaar</text>
+      <text class="condition" x="196" y="408">Geslaagd</text>
+      <text class="terminal-label" x="354" y="570">Meld de fout</text>
+      <text class="condition" x="476" y="530">Fout, limiet bereikt</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="meaning" x="354" y="64">Vytvořit a zapsat</text>
+      <text class="condition" x="354" y="158">První test</text>
+      <text class="terminal-label" x="135" y="158">Hotovo</text>
+      <text class="condition" x="196" y="108">Úspěch</text>
+      <text class="meaning" x="594" y="171">Opravit a zapsat</text>
+      <text class="condition" x="512" y="108">Chyba</text>
+      <text class="condition" x="354" y="308">Druhý test</text>
+      <text class="terminal-label" x="135" y="308">Hotovo</text>
+      <text class="condition" x="196" y="258">Úspěch</text>
+      <text class="meaning" x="594" y="321">Opravit a zapsat</text>
+      <text class="condition" x="512" y="258">Chyba</text>
+      <text class="condition" x="354" y="458">Třetí test</text>
+      <text class="terminal-label" x="135" y="458">Hotovo</text>
+      <text class="condition" x="196" y="408">Úspěch</text>
+      <text class="terminal-label" x="354" y="570">Ohlásit neúspěch</text>
+      <text class="condition" x="476" y="530">Chyba, dosažen limit</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="meaning" x="354" y="64">Üret ve yaz</text>
+      <text class="condition" x="354" y="158">İlk test</text>
+      <text class="terminal-label" x="135" y="158">Bitti</text>
+      <text class="condition" x="196" y="108">Geçti</text>
+      <text class="meaning" x="594" y="171">Düzelt ve yaz</text>
+      <text class="condition" x="512" y="108">Hata</text>
+      <text class="condition" x="354" y="308">İkinci test</text>
+      <text class="terminal-label" x="135" y="308">Bitti</text>
+      <text class="condition" x="196" y="258">Geçti</text>
+      <text class="meaning" x="594" y="321">Düzelt ve yaz</text>
+      <text class="condition" x="512" y="258">Hata</text>
+      <text class="condition" x="354" y="458">Üçüncü test</text>
+      <text class="terminal-label" x="135" y="458">Bitti</text>
+      <text class="condition" x="196" y="408">Geçti</text>
+      <text class="terminal-label" x="354" y="570">Başarısızlığı bildir</text>
+      <text class="condition" x="476" y="530">Hata, sınırda</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="meaning" x="354" y="64">Buat dan tulis</text>
+      <text class="condition" x="354" y="158">Pengujian pertama</text>
+      <text class="terminal-label" x="135" y="158">Selesai</text>
+      <text class="condition" x="196" y="108">Lulus</text>
+      <text class="meaning" x="594" y="171">Perbaiki dan tulis</text>
+      <text class="condition" x="512" y="108">Gagal</text>
+      <text class="condition" x="354" y="308">Pengujian kedua</text>
+      <text class="terminal-label" x="135" y="308">Selesai</text>
+      <text class="condition" x="196" y="258">Lulus</text>
+      <text class="meaning" x="594" y="321">Perbaiki dan tulis</text>
+      <text class="condition" x="512" y="258">Gagal</text>
+      <text class="condition" x="354" y="458">Pengujian ketiga</text>
+      <text class="terminal-label" x="135" y="458">Selesai</text>
+      <text class="condition" x="196" y="408">Lulus</text>
+      <text class="terminal-label" x="354" y="570">Laporkan kegagalan</text>
+      <text class="condition" x="476" y="530">Gagal, batas tercapai</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="meaning" x="354" y="64">Tạo và ghi</text>
+      <text class="condition" x="354" y="158">Kiểm thử lần một</text>
+      <text class="terminal-label" x="135" y="158">Xong</text>
+      <text class="condition" x="196" y="108">Đạt</text>
+      <text class="meaning" x="594" y="171">Sửa và ghi</text>
+      <text class="condition" x="512" y="108">Không đạt</text>
+      <text class="condition" x="354" y="308">Kiểm thử lần hai</text>
+      <text class="terminal-label" x="135" y="308">Xong</text>
+      <text class="condition" x="196" y="258">Đạt</text>
+      <text class="meaning" x="594" y="321">Sửa và ghi</text>
+      <text class="condition" x="512" y="258">Không đạt</text>
+      <text class="condition" x="354" y="458">Kiểm thử lần ba</text>
+      <text class="terminal-label" x="135" y="458">Xong</text>
+      <text class="condition" x="196" y="408">Đạt</text>
+      <text class="terminal-label" x="354" y="570">Báo chưa hoàn thành</text>
+      <text class="condition" x="476" y="530">Lỗi, hết lượt</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="meaning" x="354" y="64">생성 후 쓰기</text>
+      <text class="condition" x="354" y="158">첫 번째 테스트</text>
+      <text class="terminal-label" x="135" y="158">완료</text>
+      <text class="condition" x="196" y="108">통과</text>
+      <text class="meaning" x="594" y="171">수정 후 쓰기</text>
+      <text class="condition" x="512" y="108">실패</text>
+      <text class="condition" x="354" y="308">두 번째 테스트</text>
+      <text class="terminal-label" x="135" y="308">완료</text>
+      <text class="condition" x="196" y="258">통과</text>
+      <text class="meaning" x="594" y="321">수정 후 쓰기</text>
+      <text class="condition" x="512" y="258">실패</text>
+      <text class="condition" x="354" y="458">세 번째 테스트</text>
+      <text class="terminal-label" x="135" y="458">완료</text>
+      <text class="condition" x="196" y="408">통과</text>
+      <text class="terminal-label" x="354" y="570">미완료 보고</text>
+      <text class="condition" x="476" y="530">실패, 한도 도달</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="meaning" x="354" y="64">Skapa och skriv</text>
+      <text class="condition" x="354" y="158">Första testet</text>
+      <text class="terminal-label" x="135" y="158">Klart</text>
+      <text class="condition" x="196" y="108">Godkänt</text>
+      <text class="meaning" x="594" y="171">Rätta och skriv</text>
+      <text class="condition" x="512" y="108">Fel</text>
+      <text class="condition" x="354" y="308">Andra testet</text>
+      <text class="terminal-label" x="135" y="308">Klart</text>
+      <text class="condition" x="196" y="258">Godkänt</text>
+      <text class="meaning" x="594" y="321">Rätta och skriv</text>
+      <text class="condition" x="512" y="258">Fel</text>
+      <text class="condition" x="354" y="458">Tredje testet</text>
+      <text class="terminal-label" x="135" y="458">Klart</text>
+      <text class="condition" x="196" y="408">Godkänt</text>
+      <text class="terminal-label" x="354" y="570">Rapportera felet</text>
+      <text class="condition" x="476" y="530">Fel, gränsen nådd</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="meaning" x="354" y="64">توليد وكتابة</text>
+      <text class="condition" x="354" y="158">الاختبار الأول</text>
+      <text class="terminal-label" x="135" y="158">تم</text>
+      <text class="condition" x="196" y="108">نجاح</text>
+      <text class="meaning" x="594" y="171">إصلاح وكتابة</text>
+      <text class="condition" x="512" y="108">فشل</text>
+      <text class="condition" x="354" y="308">الاختبار الثاني</text>
+      <text class="terminal-label" x="135" y="308">تم</text>
+      <text class="condition" x="196" y="258">نجاح</text>
+      <text class="meaning" x="594" y="321">إصلاح وكتابة</text>
+      <text class="condition" x="512" y="258">فشل</text>
+      <text class="condition" x="354" y="458">الاختبار الثالث</text>
+      <text class="terminal-label" x="135" y="458">تم</text>
+      <text class="condition" x="196" y="408">نجاح</text>
+      <text class="terminal-label" x="354" y="570">الإبلاغ عن الفشل</text>
+      <text class="condition" x="476" y="530">فشل ونفدت المحاولات</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="meaning" x="354" y="64">Створити й записати</text>
+      <text class="condition" x="354" y="158">Перший тест</text>
+      <text class="terminal-label" x="135" y="158">Готово</text>
+      <text class="condition" x="196" y="108">Успіх</text>
+      <text class="meaning" x="594" y="171" style="font-size:16px">Виправити й записати</text>
+      <text class="condition" x="512" y="108">Збій</text>
+      <text class="condition" x="354" y="308">Другий тест</text>
+      <text class="terminal-label" x="135" y="308">Готово</text>
+      <text class="condition" x="196" y="258">Успіх</text>
+      <text class="meaning" x="594" y="321" style="font-size:16px">Виправити й записати</text>
+      <text class="condition" x="512" y="258">Збій</text>
+      <text class="condition" x="354" y="458">Третій тест</text>
+      <text class="terminal-label" x="135" y="458">Готово</text>
+      <text class="condition" x="196" y="408">Успіх</text>
+      <text class="terminal-label" x="354" y="570">Повідомити про збій</text>
+      <text class="condition" x="476" y="530">Збій, ліміт вичерпано</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="meaning" x="354" y="64">Generează și scrie</text>
+      <text class="condition" x="354" y="158">Primul test</text>
+      <text class="terminal-label" x="135" y="158">Gata</text>
+      <text class="condition" x="196" y="108">Reușită</text>
+      <text class="meaning" x="594" y="171">Corectează și scrie</text>
+      <text class="condition" x="512" y="108">Eșec</text>
+      <text class="condition" x="354" y="308">Al doilea test</text>
+      <text class="terminal-label" x="135" y="308">Gata</text>
+      <text class="condition" x="196" y="258">Reușită</text>
+      <text class="meaning" x="594" y="321">Corectează și scrie</text>
+      <text class="condition" x="512" y="258">Eșec</text>
+      <text class="condition" x="354" y="458">Al treilea test</text>
+      <text class="terminal-label" x="135" y="458">Gata</text>
+      <text class="condition" x="196" y="408">Reușită</text>
+      <text class="terminal-label" x="354" y="570">Raportează eșecul</text>
+      <text class="condition" x="476" y="530">Eșec, limită atinsă</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="meaning" x="354" y="64">تولید و نوشتن</text>
+      <text class="condition" x="354" y="158">آزمون اول</text>
+      <text class="terminal-label" x="135" y="158">پایان</text>
+      <text class="condition" x="196" y="108">موفق</text>
+      <text class="meaning" x="594" y="171">اصلاح و نوشتن</text>
+      <text class="condition" x="512" y="108">شکست</text>
+      <text class="condition" x="354" y="308">آزمون دوم</text>
+      <text class="terminal-label" x="135" y="308">پایان</text>
+      <text class="condition" x="196" y="258">موفق</text>
+      <text class="meaning" x="594" y="321">اصلاح و نوشتن</text>
+      <text class="condition" x="512" y="258">شکست</text>
+      <text class="condition" x="354" y="458">آزمون سوم</text>
+      <text class="terminal-label" x="135" y="458">پایان</text>
+      <text class="condition" x="196" y="408">موفق</text>
+      <text class="terminal-label" x="354" y="570">گزارش شکست</text>
+      <text class="condition" x="476" y="530">شکست، سقف تلاش</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="meaning" x="354" y="64">Előállítás és írás</text>
+      <text class="condition" x="354" y="158">Első teszt</text>
+      <text class="terminal-label" x="135" y="158">Kész</text>
+      <text class="condition" x="196" y="108">Siker</text>
+      <text class="meaning" x="594" y="171">Javítás és írás</text>
+      <text class="condition" x="512" y="108">Hiba</text>
+      <text class="condition" x="354" y="308">Második teszt</text>
+      <text class="terminal-label" x="135" y="308">Kész</text>
+      <text class="condition" x="196" y="258">Siker</text>
+      <text class="meaning" x="594" y="321">Javítás és írás</text>
+      <text class="condition" x="512" y="258">Hiba</text>
+      <text class="condition" x="354" y="458">Harmadik teszt</text>
+      <text class="terminal-label" x="135" y="458">Kész</text>
+      <text class="condition" x="196" y="408">Siker</text>
+      <text class="terminal-label" x="354" y="570">A hiba jelzése</text>
+      <text class="condition" x="476" y="530">Hiba, nincs több kísérlet</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="meaning" x="354" y="64">Generér og skriv</text>
+      <text class="condition" x="354" y="158">Første test</text>
+      <text class="terminal-label" x="135" y="158">Færdig</text>
+      <text class="condition" x="196" y="108">Bestået</text>
+      <text class="meaning" x="594" y="171">Ret og skriv</text>
+      <text class="condition" x="512" y="108">Fejl</text>
+      <text class="condition" x="354" y="308">Anden test</text>
+      <text class="terminal-label" x="135" y="308">Færdig</text>
+      <text class="condition" x="196" y="258">Bestået</text>
+      <text class="meaning" x="594" y="321">Ret og skriv</text>
+      <text class="condition" x="512" y="258">Fejl</text>
+      <text class="condition" x="354" y="458">Tredje test</text>
+      <text class="terminal-label" x="135" y="458">Færdig</text>
+      <text class="condition" x="196" y="408">Bestået</text>
+      <text class="terminal-label" x="354" y="570">Rapportér fejlen</text>
+      <text class="condition" x="476" y="530">Fejl, grænsen nået</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="meaning" x="354" y="64" style="font-size:16px">Παραγωγή και εγγραφή</text>
+      <text class="condition" x="354" y="158">Πρώτη δοκιμή</text>
+      <text class="terminal-label" x="135" y="158">Τέλος</text>
+      <text class="condition" x="196" y="108">Επιτυχία</text>
+      <text class="meaning" x="594" y="171">Διόρθωση και εγγραφή</text>
+      <text class="condition" x="512" y="108">Αποτυχία</text>
+      <text class="condition" x="354" y="308">Δεύτερη δοκιμή</text>
+      <text class="terminal-label" x="135" y="308">Τέλος</text>
+      <text class="condition" x="196" y="258">Επιτυχία</text>
+      <text class="meaning" x="594" y="321">Διόρθωση και εγγραφή</text>
+      <text class="condition" x="512" y="258">Αποτυχία</text>
+      <text class="condition" x="354" y="458">Τρίτη δοκιμή</text>
+      <text class="terminal-label" x="135" y="458">Τέλος</text>
+      <text class="condition" x="196" y="408">Επιτυχία</text>
+      <text class="terminal-label" x="354" y="570">Αναφορά αποτυχίας</text>
+      <text class="condition" x="476" y="529" style="font-size:14px">Αποτυχία, τέλος προσπαθειών</text>
+    </g>
+  </defs>
+  <rect width="708" height="598" fill="#F7F8FA" />
+  <g>
+    <path id="generate-test" class="edge" d="M354 74 V100" />
+    <path id="test1-done" class="edge passed" d="M237 152 H209" />
+    <path id="test1-repair" class="edge retry" d="M471 152 H496" />
+    <path id="repair-test2" class="edge retry" d="M594 181 V215 Q594 227 582 227 H366 Q354 227 354 239 V250" />
+    <path id="test2-done" class="edge passed" d="M237 302 H209" />
+    <path id="test2-repair" class="edge retry" d="M471 302 H496" />
+    <path id="repair-test3" class="edge retry" d="M594 331 V365 Q594 377 582 377 H366 Q354 377 354 389 V400" />
+    <path id="test3-done" class="edge passed" d="M237 452 H209" />
+    <path id="test3-failed" class="edge exhausted" d="M354 504 V546" />
+  </g>
+  <g>
+    <rect class="operation" x="256" y="16" width="196" height="58" rx="10" />
+    <text class="code" x="354" y="40" style="font-size:18px">RepairCount = 0</text>
+    <path d="M354 100 L471 152 L354 204 L237 152 Z" fill="#FFD93D" />
+    <rect class="terminal" x="61" y="134" width="148" height="36" rx="18" />
+    <rect class="operation" x="496" y="123" width="196" height="58" rx="10" />
+    <text class="code" x="594" y="147" style="font-size:18px">RepairCount = 1</text>
+    <path d="M354 250 L471 302 L354 354 L237 302 Z" fill="#FFD93D" />
+    <rect class="terminal" x="61" y="284" width="148" height="36" rx="18" />
+    <rect class="operation" x="496" y="273" width="196" height="58" rx="10" />
+    <text class="code" x="594" y="297" style="font-size:18px">RepairCount = 2</text>
+    <path d="M354 400 L471 452 L354 504 L237 452 Z" fill="#FFD93D" />
+    <rect class="terminal" x="61" y="434" width="148" height="36" rx="18" />
+    <rect class="terminal" x="242" y="546" width="224" height="36" rx="18" />
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

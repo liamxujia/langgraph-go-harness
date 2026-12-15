@@ -1,0 +1,655 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="690" viewBox="0 0 732 690" role="img">
+  <title lang="zh-CN">从业务断言到下一步</title>
+  <title lang="en">From an endpoint assertion to the next step</title>
+  <title lang="ru">От утверждений по бизнесу к следующему шагу</title>
+  <title lang="de">Von den Geschäftsvorstellungen bis zum nächsten Schritt</title>
+  <title lang="ja">ビジネスアプリケーションから次のステップへ</title>
+  <title lang="fr">De l’affirmation commerciale à la prochaine étape</title>
+  <title lang="es">De las afirmaciones comerciales al siguiente paso</title>
+  <title lang="it">Dalla affermazione commerciale al passo successivo</title>
+  <title lang="pt">Da afirmação de negócio ao próximo passo</title>
+  <title lang="pl">Od twierdzeń biznesowych do następnego kroku</title>
+  <title lang="nl">Van zakelijke beweringen naar de volgende stap</title>
+  <title lang="cs">Od obchodních tvrzení k dalšímu kroku</title>
+  <title lang="tr">İş tezinden bir sonraki adıma</title>
+  <title lang="id">Dari pernyataan bisnis ke langkah selanjutnya</title>
+  <title lang="vi">Từ những tuyên bố về hoạt động kinh doanh đến bước tiếp theo</title>
+  <title lang="ko">비즈니스 주장에서 다음 단계까지</title>
+  <title lang="sv">Från affärsverklighet till nästa steg</title>
+  <title lang="ar">من الادعاءات التجارية إلى الخطوة التالية</title>
+  <title lang="uk">Від бізнес-заявки до наступного кроку</title>
+  <title lang="ro">De la afirmațiile de business la următorul pas</title>
+  <title lang="fa">از ادعاهای کاری تا مرحله بعدی</title>
+  <title lang="hu">A vállalati állításoktól a következő lépésekig</title>
+  <title lang="da">Fra forretningsmæssige antagelser til næste skridt</title>
+  <title lang="el">Από τις επιχειρηματικές δηλώσεις προς τα επόμενα βήματα</title>
+  <desc lang="zh-CN">runGraph 调用测试工具，runTests 在项目中启动 go test，业务测试检查 HTTP 响应。runTests 收集命令退出结果和输出，runGraph 保存结果，再由 afterTest 选择完成、修复或失败。命令无法启动时直接返回 error。</desc>
+  <desc lang="en">runGraph invokes the test tool. The endpoint test checks the HTTP response. runTests collects output and exit status, runGraph stores the result, and afterTest selects completion, repair, or failure. A command startup error returns immediately.</desc>
+  <desc lang="ru">runGraph вызывает инструменты тестирования, а runTests запускает команду go test в проекте. Тестирование функционала проверяет HTTP-ответы. runTests собирает результаты и выводы команды, а runGraph сохраняет эти результаты. Затем afterTest определяет, что произошло: успех, исправления или ошибки. Если команда не может запуститься, она сразу возвращает ошибку.</desc>
+  <desc lang="de">runGraph ruft das Testtool auf, und runTests startet in dem Projekt „go test“. Die Geschäftstests prüfen die HTTP-Antworten. runTests sammelt die Ausgaben sowie die Ergebnisse der Befehle, während runGraph diese Ergebnisse speichert. Anschließend wird durch afterTest entschieden, ob alles erfolgreich, korrigiert oder fehlgeschlagen ist. Wenn der Befehl nicht starten kann, gibt er direkt einen „error“ zurück.</desc>
+  <desc lang="ja">runGraphはテストツールを呼び出し、runTestsはプロジェクト内でgo testを実行し、ビジネステストではHTTP応答がチェックされます。runTestsはコマンドの終了結果と出力を収集し、runGraphはその結果を保存します。その後、afterTestが完了、修正、または失敗を選択します。コマンドが起動できない場合は直接errorを返します。</desc>
+  <desc lang="fr">runGraph appelle l’outil de test, runTests lance go test dans le projet, les tests métier vérifient la réponse HTTP. runTests collecte les résultats et les sorties de commande, runGraph enregistre ces résultats, puis afterTest choisit si tout est terminé, corrigé ou échoué. La commande ne renvoie pas directement une erreur lorsqu’elle ne peut pas se démarrer.</desc>
+  <desc lang="es">runGraph llama a la herramienta de pruebas, runTests inicia go test en el proyecto. Las pruebas de negocio verifican la respuesta HTTP. runTests recopila los resultados y el output del comando, mientras que runGraph guarda esos resultados. Luego, afterTest decide si todo está completo, corregido o fallido. Cuando el comando no puede iniciarse, devuelve directamente un error.</desc>
+  <desc lang="it">runGraph chiama lo strumento di test, runTests avvia go test nel progetto, i test di business verificano la risposta HTTP. runTests raccoglie i risultati e l’output dell’esecuzione del comando, runGraph salva i risultati, mentre afterTest decide se il processo è completato, corretto o fallito. Quando il comando non riesce ad avviarsi, restituisce direttamente un errore.</desc>
+  <desc lang="pt">runGraph chama o ferramenta de teste, e runTests inicia o comando “go test” no projeto. Os testes de negócio verificam a resposta HTTP. runTests coleta os resultados e o output do comando, enquanto runGraph salva esses resultados. Em seguida, afterTest decide se o processo foi concluído, corrigido ou falhou. Quando o comando não consegue ser iniciado, ele retorna um erro diretamente.</desc>
+  <desc lang="pl">runGraph wywołuje narzędzie testowanie, runTests uruchamia go test w projekcie, testy biznesowe sprawdzają odpowiedź HTTP. runTests zbiera wyniki i wyjścia polecenia, runGraph zapamiętuje te wyniki, a afterTest decyduje o zakończeniu, naprawie czy porażce. Polecenie nie może uruchomić się bez błędu.</desc>
+  <desc lang="nl">runGraph roept de testtools aan, en runTests start de go test in het project. De businesstests controleren de HTTP-respons. runTests verzamelt de uitkomsten en output van de commando’s, en runGraph slaat deze resultaten op. Vervolgens selecteert afterTest of het proces voltooid, gerepareerd of mislukt is. Als de commando’s niet kunnen worden gestart, wordt er direct een error teruggegeven.</desc>
+  <desc lang="cs">runGraph volá testovací nástroj, runTests spouští go test v projektu a obchodní testy kontrolují HTTP odpověď. runTests shromažďuje výsledky a výstup příkazu, runGraph ukládá výsledky a afterTest poté vybere, zda bylo dokončeno, opraveno nebo selhalo. Příkaz nemůže být spuštěn a vrací se přímo s chybou.</desc>
+  <desc lang="tr">runGraph test aracını çağırır, runTests projede go test'ı başlatır, işlem testleri HTTP yanıtlarını kontrol eder. runTests komutun çıkış sonuçlarını ve çıktıyı toplar, runGraph sonuçları kaydeder ve ardından afterTest tamamlanma, düzeltme veya başarısızlık seçimini yapar. Komut başlatılamadığında doğrudan error döner.</desc>
+  <desc lang="id">runGraph memanggil alat uji, runTests mengaktifkan go test dalam proyek, dan uji bisnis memeriksa respons HTTP. runTests mengumpulkan hasil dan output perintah, runGraph menyimpan hasilnya, lalu afterTest memilih apakah proses berhasil, diperbaiki, atau gagal. Perintah tidak dapat dijalankan tanpa mengembalikan error langsung.</desc>
+  <desc lang="vi">runGraph gọi công cụ kiểm tra, runTests khởi động go test trong dự án, các bài kiểm tra nghiệp vụ kiểm tra phản hồi HTTP. runTests thu thập kết quả và dữ liệu đầu ra của lệnh, runGraph lưu kết quả lại, sau đó afterTest chọn lựa việc hoàn thành, sửa chữa hay thất bại. Nếu lệnh không thể khởi động, nó sẽ trả về lỗi ngay lập tức.</desc>
+  <desc lang="ko">runGraph는 테스트 도구를 호출하고, runTests는 프로젝트에서 go test을 실행합니다. 비즈니스 테스트에서는 HTTP 응답을 확인합니다. runTests는 명령의 종료 결과와 출력을 수집하며, runGraph는 그 결과를 저장합니다. 그 후 afterTest가 완료, 수정 또는 실패를 선택합니다. 명령이 시작되지 못할 경우에는 직접 error를 반환합니다.</desc>
+  <desc lang="sv">runGraph anropar testverktyget och runTests startar go test i projektet. Applikationstestet kontrollerar HTTP-svaret. runTests samlar in kommandots avslutningsstatus och utdata, runGraph sparar resultatet och afterTest väljer mellan att avsluta, försöka rätta felet och rapportera misslyckande. Om kommandot inte kan starta returneras error direkt.</desc>
+  <desc lang="ar">يستدعي runGraph أداة الاختبار، بينما يبدأ runTests تنفيذ go test في المشروع، ويتم فحص الاختبارات التجارية للاستجابة HTTP. يجمع runTests نتائج الخروج ونتائج الإخراج، بينما يحفظ runGraph النتائج، ثم يقوم afterTest باختيار ما إذا كان الاختبار ناجحًا أو معيبًا أو فاشلًا. عندما لا يمكن بدء الأمر، يتم إرجاع خطأ مباشرة.</desc>
+  <desc lang="uk">runGraph викликає інструмент тестування, runTests запускає go test у проекті, а бізнес-тести перевіряють HTTP-відповідь. runTests збирає результат та вивід команди, а runGraph зберігає результати, після чого afterTest вибирає, чи є все завершено, виправлено чи невдало. Команда не може запуститися безпосередньо, повертаючи error.</desc>
+  <desc lang="ro">runGraph apelează instrumentul de testare, iar runTests pornește go test în proiect. Testul aplicației verifică răspunsul HTTP. runTests colectează starea de ieșire și rezultatul comenzii, runGraph le salvează, iar afterTest alege între finalizare, corecție și eșec. Dacă procesul nu poate porni, se returnează imediat error.</desc>
+  <desc lang="fa">runGraph ابزار تست را فراخوانی می‌کند، runTests در پروژه دستور go test را اجرا می‌کند و تست‌های کاری پاسخ HTTP را بررسی می‌کنند. runTests نتایج و خروجی دستورات را جمع‌آوری می‌کند، runGraph نتایج را ذخیره می‌کند و بعداً afterTest تصمیم می‌گیرد که آیا کار به پایان رسیده، اصلاح شده یا شکست خورده است. دستورات در صورت عدم اجرا، مستقیماً با خطا برمی‌خورند.</desc>
+  <desc lang="hu">A runGraph meghívja a teszteszközt, a runTests pedig elindítja a go test parancsot a projektben. Az alkalmazásteszt ellenőrzi a HTTP-választ. A runTests összegyűjti a kilépési állapotot és a parancs kimenetét, a runGraph elmenti az eredményt, majd az afterTest dönt a sikeres befejezés, a javítás vagy a hiba között. Ha a parancs nem indul el, a függvény azonnal error értéket ad vissza.</desc>
+  <desc lang="da">runGraph kalder testværktøjet, og runTests starter go test i projektet. Applikationstesten kontrollerer HTTP-svaret. runTests indsamler afslutningsstatus og kommandooutput, runGraph gemmer resultatet, og afterTest vælger mellem afslutning, rettelse og fejl. Hvis kommandoen ikke kan starte, returneres error med det samme.</desc>
+  <desc lang="el">Η runGraph καλεί το εργαλείο δοκιμών και η runTests εκκινεί την εντολή go test στο έργο. Η δοκιμή της εφαρμογής ελέγχει την απόκριση HTTP. Η runTests συλλέγει την κατάσταση εξόδου και το κείμενο που παρήγαγε η εντολή, η runGraph αποθηκεύει το αποτέλεσμα και η afterTest επιλέγει ολοκλήρωση, διόρθωση ή αποτυχία. Αν δεν ξεκινήσει η εντολή, επιστρέφεται αμέσως τιμή error.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .code { font-family: "JetBrains Mono", Menlo, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .retry { stroke-dasharray: 7 5; }
+      .exhausted { stroke: #B42318; }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .decision-label { font-size: 16px; }
+      .localized-labels text:not(.code) { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="code" x="366" y="41">runGraph：StepTest</text>
+      <text class="meaning" x="366" y="64">调用 tools.Test()</text>
+      <text class="meaning" x="366" y="148">在项目目录启动 go test</text>
+      <text class="condition" x="634" y="220">命令无法启动</text>
+      <text class="meaning" x="634" y="243">返回 error</text>
+      <text class="condition" x="366" y="208">go test 执行 TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">提交 product_id=americano</text>
+      <text class="meaning" x="366" y="254">断言：HTTP 200 与 americano</text>
+      <text class="condition" x="366" y="316">runTests 返回 TestResult</text>
+      <text class="meaning" x="366" y="339">退出结果 → Passed</text>
+      <text class="meaning" x="366" y="362">命令输出 → Output</text>
+      <text class="condition" x="534" y="424">runGraph 保存 state.Result</text>
+      <text class="decision-label" x="366" y="539">结果与修复次数</text>
+      <text class="meaning" x="114" y="541">报告未完成</text>
+      <text class="meaning" x="618" y="541">再调用模型</text>
+      <text class="meaning" x="366" y="664">结束任务</text>
+      <text class="condition" x="120" y="477">未通过，次数用完</text>
+      <text class="condition" x="612" y="477">未通过，还能修复</text>
+      <text class="condition" x="420" y="600">通过</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Call tools.Test()</text>
+      <text class="meaning" x="366" y="148">Start go test in project</text>
+      <text class="condition" x="634" y="220">Cannot start go</text>
+      <text class="meaning" x="634" y="243">Return error</text>
+      <text class="condition" x="366" y="208">go test runs TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Submit product_id=americano</text>
+      <text class="meaning" x="366" y="254">Expect HTTP 200 and americano</text>
+      <text class="condition" x="366" y="316">runTests returns TestResult</text>
+      <text class="meaning" x="366" y="339">Exit status → Passed</text>
+      <text class="meaning" x="366" y="362">Command output → Output</text>
+      <text class="condition" x="534" y="424">runGraph sets state.Result</text>
+      <text class="decision-label" x="366" y="539">Result and repairs</text>
+      <text class="meaning" x="114" y="541">Report failure</text>
+      <text class="meaning" x="618" y="541">Call model again</text>
+      <text class="meaning" x="366" y="664">Finish task</text>
+      <text class="condition" x="120" y="477">Fail, limit reached</text>
+      <text class="condition" x="612" y="477">Fail, repair available</text>
+      <text class="condition" x="420" y="600">Pass</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Вызвать tools.Test()</text>
+      <text class="meaning" x="366" y="148">Запустить go test в проекте</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">Не удалось</tspan> <tspan x="634" y="228">запустить go</tspan></text>
+      <text class="meaning" x="634" y="250">Вернуть error</text>
+      <text class="condition" x="366" y="208">go test запускает TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Отправить product_id=americano</text>
+      <text class="meaning" x="366" y="254">Ожидать HTTP 200 и americano</text>
+      <text class="condition" x="366" y="316">runTests возвращает TestResult</text>
+      <text class="meaning" x="366" y="339">Код завершения → Passed</text>
+      <text class="meaning" x="366" y="362">Вывод команды → Output</text>
+      <text class="condition" x="534" y="424">runGraph задаёт state.Result</text>
+      <text class="decision-label" x="366" y="534" style="font-size:12px">Результат и число попыток</text>
+      <text class="meaning" x="114" y="541">Сообщить о сбое</text>
+      <text class="meaning" x="618" y="541" style="font-size:16px">Снова вызвать модель</text>
+      <text class="meaning" x="366" y="664">Завершить задачу</text>
+      <text class="condition" x="120" y="477">Сбой, лимит исчерпан</text>
+      <text class="condition" x="612" y="477">Сбой, попытка осталась</text>
+      <text class="condition" x="420" y="600">Успех</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">tools.Test() aufrufen</text>
+      <text class="meaning" x="366" y="148">go test im Projekt starten</text>
+      <text class="condition" x="634" y="220">go startet nicht</text>
+      <text class="meaning" x="634" y="243">error zurückgeben</text>
+      <text class="condition" x="366" y="208">go test führt TestSubmitOrder aus</text>
+      <text class="meaning" x="366" y="231">product_id=americano senden</text>
+      <text class="meaning" x="366" y="254">HTTP 200 und americano erwarten</text>
+      <text class="condition" x="366" y="316">runTests liefert TestResult</text>
+      <text class="meaning" x="366" y="339">Exitstatus → Passed</text>
+      <text class="meaning" x="366" y="362">Befehlsausgabe → Output</text>
+      <text class="condition" x="534" y="424">runGraph setzt state.Result</text>
+      <text class="decision-label" x="366" y="535" style="font-size:15px">Ergebnis und Versuche</text>
+      <text class="meaning" x="114" y="541">Fehler melden</text>
+      <text class="meaning" x="618" y="541">Modell erneut aufrufen</text>
+      <text class="meaning" x="366" y="664">Aufgabe beenden</text>
+      <text class="condition" x="120" y="477">Fehler, Limit erreicht</text>
+      <text class="condition" x="612" y="477">Fehler, Versuch frei</text>
+      <text class="condition" x="420" y="600">Bestanden</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">tools.Test() を呼ぶ</text>
+      <text class="meaning" x="366" y="148">プロジェクトで go test を起動</text>
+      <text class="condition" x="634" y="220" style="font-size:16px">go を起動できない</text>
+      <text class="meaning" x="634" y="243">error を返す</text>
+      <text class="condition" x="366" y="208">go test で TestSubmitOrder を実行</text>
+      <text class="meaning" x="366" y="231">product_id=americano を送信</text>
+      <text class="meaning" x="366" y="254">HTTP 200 と americano を期待</text>
+      <text class="condition" x="366" y="316">runTests が TestResult を返す</text>
+      <text class="meaning" x="366" y="339">終了状態 → Passed</text>
+      <text class="meaning" x="366" y="362">コマンド出力 → Output</text>
+      <text class="condition" x="534" y="424">runGraph が state.Result を設定</text>
+      <text class="decision-label" x="366" y="539">結果と修正回数</text>
+      <text class="meaning" x="114" y="541">未完了を報告</text>
+      <text class="meaning" x="618" y="541">モデルを再度呼ぶ</text>
+      <text class="meaning" x="366" y="664">タスクを終了</text>
+      <text class="condition" x="120" y="477">失敗・上限到達</text>
+      <text class="condition" x="612" y="477">失敗・修正可能</text>
+      <text class="condition" x="420" y="600">成功</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Appeler tools.Test()</text>
+      <text class="meaning" x="366" y="148">Lancer go test dans le projet</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">Impossible</tspan> <tspan x="634" y="228">de lancer go</tspan></text>
+      <text class="meaning" x="634" y="250">Renvoyer error</text>
+      <text class="condition" x="366" y="208">go test exécute TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Envoyer product_id=americano</text>
+      <text class="meaning" x="366" y="254">Attendre HTTP 200 et americano</text>
+      <text class="condition" x="366" y="316">runTests renvoie TestResult</text>
+      <text class="meaning" x="366" y="339">Code de sortie → Passed</text>
+      <text class="meaning" x="366" y="362">Sortie de commande → Output</text>
+      <text class="condition" x="534" y="424">runGraph définit state.Result</text>
+      <text class="decision-label" x="366" y="539">Résultat et essais</text>
+      <text class="meaning" x="114" y="541">Signaler l’échec</text>
+      <text class="meaning" x="618" y="541">Rappeler le modèle</text>
+      <text class="meaning" x="366" y="664">Finir la tâche</text>
+      <text class="condition" x="120" y="477">Échec, limite atteinte</text>
+      <text class="condition" x="612" y="477">Échec, essai restant</text>
+      <text class="condition" x="420" y="600">Réussi</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Llamar a tools.Test()</text>
+      <text class="meaning" x="366" y="148">Iniciar go test en el proyecto</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">No se puede</tspan> <tspan x="634" y="228">iniciar go</tspan></text>
+      <text class="meaning" x="634" y="250">Devolver error</text>
+      <text class="condition" x="366" y="208">go test ejecuta TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Enviar product_id=americano</text>
+      <text class="meaning" x="366" y="254">Esperar HTTP 200 y americano</text>
+      <text class="condition" x="366" y="316">runTests devuelve TestResult</text>
+      <text class="meaning" x="366" y="339">Estado de salida → Passed</text>
+      <text class="meaning" x="366" y="362">Salida del comando → Output</text>
+      <text class="condition" x="534" y="424">runGraph asigna state.Result</text>
+      <text class="decision-label" x="366" y="535">Resultado e intentos</text>
+      <text class="meaning" x="114" y="541">Informar del fallo</text>
+      <text class="meaning" x="618" y="540" style="font-size:15px">Volver a llamar al modelo</text>
+      <text class="meaning" x="366" y="664">Terminar la tarea</text>
+      <text class="condition" x="120" y="477">Fallo, límite alcanzado</text>
+      <text class="condition" x="612" y="477">Fallo, queda un intento</text>
+      <text class="condition" x="420" y="600">Éxito</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Chiama tools.Test()</text>
+      <text class="meaning" x="366" y="148">Avvia go test nel progetto</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">Impossibile</tspan> <tspan x="634" y="228">avviare go</tspan></text>
+      <text class="meaning" x="634" y="250">Restituisci error</text>
+      <text class="condition" x="366" y="208">go test esegue TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Invia product_id=americano</text>
+      <text class="meaning" x="366" y="254">Attendi HTTP 200 e americano</text>
+      <text class="condition" x="366" y="316">runTests restituisce TestResult</text>
+      <text class="meaning" x="366" y="339">Stato di uscita → Passed</text>
+      <text class="meaning" x="366" y="362">Output del comando → Output</text>
+      <text class="condition" x="534" y="424">runGraph imposta state.Result</text>
+      <text class="decision-label" x="366" y="539">Esito e tentativi</text>
+      <text class="meaning" x="114" y="541">Segnala il fallimento</text>
+      <text class="meaning" x="618" y="541">Richiama il modello</text>
+      <text class="meaning" x="366" y="664">Termina il compito</text>
+      <text class="condition" x="120" y="477">Errore, limite raggiunto</text>
+      <text class="condition" x="612" y="476" style="font-size:15px">Errore, tentativo disponibile</text>
+      <text class="condition" x="420" y="600">Superato</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Chamar tools.Test()</text>
+      <text class="meaning" x="366" y="148">Iniciar go test no projeto</text>
+      <text class="condition" x="634" y="220" style="font-size:16px">Falha ao iniciar go</text>
+      <text class="meaning" x="634" y="243">Devolver error</text>
+      <text class="condition" x="366" y="208">go test executa TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Enviar product_id=americano</text>
+      <text class="meaning" x="366" y="254">Esperar HTTP 200 e americano</text>
+      <text class="condition" x="366" y="316">runTests devolve TestResult</text>
+      <text class="meaning" x="366" y="339">Estado de saída → Passed</text>
+      <text class="meaning" x="366" y="362">Saída do comando → Output</text>
+      <text class="condition" x="534" y="424">runGraph define state.Result</text>
+      <text class="decision-label" x="366" y="535">Resultado e tentativas</text>
+      <text class="meaning" x="114" y="541">Informar a falha</text>
+      <text class="meaning" x="618" y="540" style="font-size:14px">Chamar o modelo de novo</text>
+      <text class="meaning" x="366" y="664">Concluir a tarefa</text>
+      <text class="condition" x="120" y="477">Falha, limite atingido</text>
+      <text class="condition" x="612" y="477">Falha, resta tentativa</text>
+      <text class="condition" x="420" y="600">Passou</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Wywołaj tools.Test()</text>
+      <text class="meaning" x="366" y="148">Uruchom go test w projekcie</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">Nie można</tspan> <tspan x="634" y="228">uruchomić go</tspan></text>
+      <text class="meaning" x="634" y="250">Zwróć error</text>
+      <text class="condition" x="366" y="208">go test uruchamia TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Wyślij product_id=americano</text>
+      <text class="meaning" x="366" y="254">Oczekuj HTTP 200 i americano</text>
+      <text class="condition" x="366" y="316">runTests zwraca TestResult</text>
+      <text class="meaning" x="366" y="339">Kod wyjścia → Passed</text>
+      <text class="meaning" x="366" y="362">Wyjście polecenia → Output</text>
+      <text class="condition" x="534" y="424">runGraph ustawia state.Result</text>
+      <text class="decision-label" x="366" y="539">Wynik i liczba prób</text>
+      <text class="meaning" x="114" y="541">Zgłoś niepowodzenie</text>
+      <text class="meaning" x="618" y="540" style="font-size:15px">Wywołaj model ponownie</text>
+      <text class="meaning" x="366" y="664">Zakończ zadanie</text>
+      <text class="condition" x="120" y="477">Błąd, limit osiągnięty</text>
+      <text class="condition" x="612" y="477">Błąd, jest próba</text>
+      <text class="condition" x="420" y="600">Sukces</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Roep tools.Test() aan</text>
+      <text class="meaning" x="366" y="148">Start go test in het project</text>
+      <text class="condition" x="634" y="219" style="font-size:15px">Kan go niet starten</text>
+      <text class="meaning" x="634" y="243">Geef error terug</text>
+      <text class="condition" x="366" y="208">go test draait TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Stuur product_id=americano</text>
+      <text class="meaning" x="366" y="254">Verwacht HTTP 200 en americano</text>
+      <text class="condition" x="366" y="316">runTests geeft TestResult terug</text>
+      <text class="meaning" x="366" y="339">Afsluitstatus → Passed</text>
+      <text class="meaning" x="366" y="362">Opdrachtuitvoer → Output</text>
+      <text class="condition" x="534" y="424">runGraph stelt state.Result in</text>
+      <text class="decision-label" x="366" y="535" style="font-size:15px">Resultaat en pogingen</text>
+      <text class="meaning" x="114" y="541">Meld de fout</text>
+      <text class="meaning" x="618" y="540" style="font-size:15px">Roep model opnieuw aan</text>
+      <text class="meaning" x="366" y="664">Voltooi de taak</text>
+      <text class="condition" x="120" y="477">Fout, limiet bereikt</text>
+      <text class="condition" x="612" y="477">Fout, poging over</text>
+      <text class="condition" x="420" y="600">Geslaagd</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Zavolat tools.Test()</text>
+      <text class="meaning" x="366" y="148">Spustit go test v projektu</text>
+      <text class="condition" x="634" y="220">Nelze spustit go</text>
+      <text class="meaning" x="634" y="243">Vrátit error</text>
+      <text class="condition" x="366" y="208">go test spouští TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Odeslat product_id=americano</text>
+      <text class="meaning" x="366" y="254">Očekávat HTTP 200 a americano</text>
+      <text class="condition" x="366" y="316">runTests vrátí TestResult</text>
+      <text class="meaning" x="366" y="339">Návratový kód → Passed</text>
+      <text class="meaning" x="366" y="362">Výstup příkazu → Output</text>
+      <text class="condition" x="534" y="424">runGraph nastaví state.Result</text>
+      <text class="decision-label" x="366" y="535" style="font-size:15px">Výsledek a počet oprav</text>
+      <text class="meaning" x="114" y="541">Ohlásit neúspěch</text>
+      <text class="meaning" x="618" y="541">Znovu zavolat model</text>
+      <text class="meaning" x="366" y="664">Dokončit úlohu</text>
+      <text class="condition" x="120" y="477">Chyba, dosažen limit</text>
+      <text class="condition" x="612" y="477">Chyba, zbývá pokus</text>
+      <text class="condition" x="420" y="600">Úspěch</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">tools.Test() çağır</text>
+      <text class="meaning" x="366" y="148">Projede go test başlat</text>
+      <text class="condition" x="634" y="220">go başlatılamadı</text>
+      <text class="meaning" x="634" y="243">error döndür</text>
+      <text class="condition" x="366" y="208">go test, TestSubmitOrder çalıştırır</text>
+      <text class="meaning" x="366" y="231">product_id=americano gönder</text>
+      <text class="meaning" x="366" y="254">HTTP 200 ve americano bekle</text>
+      <text class="condition" x="366" y="316">runTests, TestResult döndürür</text>
+      <text class="meaning" x="366" y="339">Çıkış durumu → Passed</text>
+      <text class="meaning" x="366" y="362">Komut çıktısı → Output</text>
+      <text class="condition" x="534" y="424">runGraph, state.Result atar</text>
+      <text class="decision-label" x="366" y="535">Sonuç ve denemeler</text>
+      <text class="meaning" x="114" y="541">Başarısızlığı bildir</text>
+      <text class="meaning" x="618" y="541">Modeli yeniden çağır</text>
+      <text class="meaning" x="366" y="664">Görevi bitir</text>
+      <text class="condition" x="120" y="477">Hata, sınırda</text>
+      <text class="condition" x="612" y="477">Hata, hak var</text>
+      <text class="condition" x="420" y="600">Geçti</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Panggil tools.Test()</text>
+      <text class="meaning" x="366" y="148">Mulai go test di proyek</text>
+      <text class="condition" x="634" y="220" style="font-size:16px">Gagal memulai go</text>
+      <text class="meaning" x="634" y="243">Kembalikan error</text>
+      <text class="condition" x="366" y="208">go test menjalankan TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Kirim product_id=americano</text>
+      <text class="meaning" x="366" y="254">Harapkan HTTP 200 dan americano</text>
+      <text class="condition" x="366" y="316">runTests mengembalikan TestResult</text>
+      <text class="meaning" x="366" y="339">Status keluar → Passed</text>
+      <text class="meaning" x="366" y="362">Keluaran perintah → Output</text>
+      <text class="condition" x="534" y="424">runGraph mengisi state.Result</text>
+      <text class="decision-label" x="366" y="539">Hasil dan perbaikan</text>
+      <text class="meaning" x="114" y="541">Laporkan kegagalan</text>
+      <text class="meaning" x="618" y="541">Panggil model lagi</text>
+      <text class="meaning" x="366" y="664">Akhiri tugas</text>
+      <text class="condition" x="120" y="477">Gagal, batas tercapai</text>
+      <text class="condition" x="612" y="476" style="font-size:14px">Gagal, masih ada kesempatan</text>
+      <text class="condition" x="420" y="600">Lulus</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Gọi tools.Test()</text>
+      <text class="meaning" x="366" y="148">Chạy go test trong dự án</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">Không khởi</tspan> <tspan x="634" y="228">chạy được go</tspan></text>
+      <text class="meaning" x="634" y="250">Trả error</text>
+      <text class="condition" x="366" y="208">go test chạy TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Gửi product_id=americano</text>
+      <text class="meaning" x="366" y="254">Mong đợi HTTP 200 và americano</text>
+      <text class="condition" x="366" y="316">runTests trả TestResult</text>
+      <text class="meaning" x="366" y="339">Mã thoát → Passed</text>
+      <text class="meaning" x="366" y="362">Đầu ra lệnh → Output</text>
+      <text class="condition" x="534" y="424">runGraph gán state.Result</text>
+      <text class="decision-label" x="366" y="535">Kết quả và số lần sửa</text>
+      <text class="meaning" x="114" y="541">Báo chưa hoàn thành</text>
+      <text class="meaning" x="618" y="541">Gọi lại mô hình</text>
+      <text class="meaning" x="366" y="664">Kết thúc tác vụ</text>
+      <text class="condition" x="120" y="477">Lỗi, hết lượt</text>
+      <text class="condition" x="612" y="477">Lỗi, còn lượt sửa</text>
+      <text class="condition" x="420" y="600">Đạt</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">tools.Test() 호출</text>
+      <text class="meaning" x="366" y="148">프로젝트에서 go test 실행</text>
+      <text class="condition" x="634" y="220">go 시작 실패</text>
+      <text class="meaning" x="634" y="243">error 반환</text>
+      <text class="condition" x="366" y="208">go test가 TestSubmitOrder 실행</text>
+      <text class="meaning" x="366" y="231">product_id=americano 전송</text>
+      <text class="meaning" x="366" y="254">HTTP 200 및 americano 기대</text>
+      <text class="condition" x="366" y="316">runTests가 TestResult 반환</text>
+      <text class="meaning" x="366" y="339">종료 상태 → Passed</text>
+      <text class="meaning" x="366" y="362">명령 출력 → Output</text>
+      <text class="condition" x="534" y="424">runGraph가 state.Result 설정</text>
+      <text class="decision-label" x="366" y="539">결과와 수정 횟수</text>
+      <text class="meaning" x="114" y="541">미완료 보고</text>
+      <text class="meaning" x="618" y="541">모델 다시 호출</text>
+      <text class="meaning" x="366" y="664">작업 종료</text>
+      <text class="condition" x="120" y="477">실패, 한도 도달</text>
+      <text class="condition" x="612" y="477">실패, 수정 가능</text>
+      <text class="condition" x="420" y="600">통과</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Anropa tools.Test()</text>
+      <text class="meaning" x="366" y="148">Starta go test i projektet</text>
+      <text class="condition" x="634" y="220">Kan inte starta go</text>
+      <text class="meaning" x="634" y="243">Returnera error</text>
+      <text class="condition" x="366" y="208">go test kör TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Skicka product_id=americano</text>
+      <text class="meaning" x="366" y="254">Vänta HTTP 200 och americano</text>
+      <text class="condition" x="366" y="316">runTests returnerar TestResult</text>
+      <text class="meaning" x="366" y="339">Avslutsstatus → Passed</text>
+      <text class="meaning" x="366" y="362">Kommandoutdata → Output</text>
+      <text class="condition" x="534" y="424">runGraph sätter state.Result</text>
+      <text class="decision-label" x="366" y="539">Resultat och försök</text>
+      <text class="meaning" x="114" y="541">Rapportera felet</text>
+      <text class="meaning" x="618" y="541">Anropa modellen igen</text>
+      <text class="meaning" x="366" y="664">Avsluta uppgiften</text>
+      <text class="condition" x="120" y="477">Fel, gränsen nådd</text>
+      <text class="condition" x="612" y="477">Fel, försök kvar</text>
+      <text class="condition" x="420" y="600">Godkänt</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="code" x="366" y="41" direction="ltr">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">استدعاء tools.Test()</text>
+      <text class="meaning" x="366" y="148">تشغيل go test في المشروع</text>
+      <text class="condition" x="634" y="220">تعذّر تشغيل go</text>
+      <text class="meaning" x="634" y="243">إرجاع error</text>
+      <text class="condition" x="366" y="208">يشغّل go test الاختبار TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">إرسال product_id=americano</text>
+      <text class="meaning" x="366" y="254">توقّع HTTP 200 وamericano</text>
+      <text class="condition" x="366" y="316">يعيد runTests قيمة TestResult</text>
+      <text class="meaning" x="366" y="339">حالة الخروج ← Passed</text>
+      <text class="meaning" x="366" y="362">مخرجات الأمر ← Output</text>
+      <text class="condition" x="534" y="424">يضبط runGraph قيمة state.Result</text>
+      <text class="decision-label" x="366" y="539">النتيجة وعدد المحاولات</text>
+      <text class="meaning" x="114" y="541">الإبلاغ عن الفشل</text>
+      <text class="meaning" x="618" y="541">استدعاء النموذج مجددًا</text>
+      <text class="meaning" x="366" y="664">إنهاء المهمة</text>
+      <text class="condition" x="120" y="477">فشل ونفدت المحاولات</text>
+      <text class="condition" x="612" y="477">فشل مع بقاء محاولة</text>
+      <text class="condition" x="420" y="600">نجاح</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Викликати tools.Test()</text>
+      <text class="meaning" x="366" y="148">Запустити go test у проєкті</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">Не вдалося</tspan> <tspan x="634" y="228">запустити go</tspan></text>
+      <text class="meaning" x="634" y="250">Повернути error</text>
+      <text class="condition" x="366" y="208">go test запускає TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Надіслати product_id=americano</text>
+      <text class="meaning" x="366" y="254">Очікувати HTTP 200 та americano</text>
+      <text class="condition" x="366" y="316">runTests повертає TestResult</text>
+      <text class="meaning" x="366" y="339">Код виходу → Passed</text>
+      <text class="meaning" x="366" y="362">Вивід команди → Output</text>
+      <text class="condition" x="534" y="424">runGraph задає state.Result</text>
+      <text class="decision-label" x="366" y="539">Результат і спроби</text>
+      <text class="meaning" x="114" y="541">Повідомити про збій</text>
+      <text class="meaning" x="618" y="540" style="font-size:15px">Знову викликати модель</text>
+      <text class="meaning" x="366" y="664">Завершити завдання</text>
+      <text class="condition" x="120" y="477">Збій, ліміт вичерпано</text>
+      <text class="condition" x="612" y="477">Збій, ще є спроба</text>
+      <text class="condition" x="420" y="600">Успіх</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Apelează tools.Test()</text>
+      <text class="meaning" x="366" y="148">Pornește go test în proiect</text>
+      <text class="condition" x="634" y="220">go nu poate porni</text>
+      <text class="meaning" x="634" y="243">Returnează error</text>
+      <text class="condition" x="366" y="208">go test rulează TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Trimite product_id=americano</text>
+      <text class="meaning" x="366" y="254">Așteaptă HTTP 200 și americano</text>
+      <text class="condition" x="366" y="316">runTests returnează TestResult</text>
+      <text class="meaning" x="366" y="339">Stare de ieșire → Passed</text>
+      <text class="meaning" x="366" y="362">Ieșirea comenzii → Output</text>
+      <text class="condition" x="534" y="424">runGraph setează state.Result</text>
+      <text class="decision-label" x="366" y="539">Rezultat și încercări</text>
+      <text class="meaning" x="114" y="541">Raportează eșecul</text>
+      <text class="meaning" x="618" y="540" style="font-size:15px">Apelează din nou modelul</text>
+      <text class="meaning" x="366" y="664">Încheie sarcina</text>
+      <text class="condition" x="120" y="477">Eșec, limită atinsă</text>
+      <text class="condition" x="612" y="477" style="font-size:16px">Eșec, mai este o încercare</text>
+      <text class="condition" x="420" y="600">Reușită</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="code" x="366" y="41" direction="ltr">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">فراخوانی tools.Test()</text>
+      <text class="meaning" x="366" y="148">اجرای go test در پروژه</text>
+      <text class="condition" x="634" y="220">اجرای go ممکن نیست</text>
+      <text class="meaning" x="634" y="243">بازگرداندن error</text>
+      <text class="condition" x="366" y="208">اجرای TestSubmitOrder با go test</text>
+      <text class="meaning" x="366" y="231">ارسال product_id=americano</text>
+      <text class="meaning" x="366" y="254">انتظار HTTP 200 و americano</text>
+      <text class="condition" x="366" y="316">بازگشت TestResult از runTests</text>
+      <text class="meaning" x="366" y="339">وضعیت خروج ← Passed</text>
+      <text class="meaning" x="366" y="362">خروجی دستور ← Output</text>
+      <text class="condition" x="534" y="424">تنظیم state.Result در runGraph</text>
+      <text class="decision-label" x="366" y="539">نتیجه و شمار تلاش‌ها</text>
+      <text class="meaning" x="114" y="541">گزارش شکست</text>
+      <text class="meaning" x="618" y="541">فراخوانی دوبارهٔ مدل</text>
+      <text class="meaning" x="366" y="664">پایان کار</text>
+      <text class="condition" x="120" y="477">شکست، سقف تلاش</text>
+      <text class="condition" x="612" y="477">شکست، فرصت باقی است</text>
+      <text class="condition" x="420" y="600">موفق</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">tools.Test() hívása</text>
+      <text class="meaning" x="366" y="148">go test indítása a projektben</text>
+      <text class="condition" x="634" y="219" style="font-size:15px">A go nem indítható</text>
+      <text class="meaning" x="634" y="243">error visszaadása</text>
+      <text class="condition" x="366" y="207" style="font-size:15px">A go test futtatja a TestSubmitOrder tesztet</text>
+      <text class="meaning" x="366" y="231">product_id=americano küldése</text>
+      <text class="meaning" x="366" y="254">Elvárt: HTTP 200 és americano</text>
+      <text class="condition" x="366" y="316">A runTests eredménye TestResult</text>
+      <text class="meaning" x="366" y="339">Kilépési állapot → Passed</text>
+      <text class="meaning" x="366" y="362">Parancskimenet → Output</text>
+      <text class="condition" x="534" y="424">A runGraph beállítja: state.Result</text>
+      <text class="decision-label" x="366" y="535" style="font-size:15px">Eredmény és kísérletek</text>
+      <text class="meaning" x="114" y="541">A hiba jelzése</text>
+      <text class="meaning" x="618" y="541">A modell újrahívása</text>
+      <text class="meaning" x="366" y="664">Feladat befejezése</text>
+      <text class="condition" x="120" y="477">Hiba, nincs több kísérlet</text>
+      <text class="condition" x="612" y="477">Hiba, még javítható</text>
+      <text class="condition" x="420" y="600">Siker</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Kald tools.Test()</text>
+      <text class="meaning" x="366" y="148">Start go test i projektet</text>
+      <text class="condition" x="634" y="220" style="font-size:16px">Kan ikke starte go</text>
+      <text class="meaning" x="634" y="243">Returnér error</text>
+      <text class="condition" x="366" y="208">go test kører TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Send product_id=americano</text>
+      <text class="meaning" x="366" y="254">Forvent HTTP 200 og americano</text>
+      <text class="condition" x="366" y="316">runTests returnerer TestResult</text>
+      <text class="meaning" x="366" y="339">Afslutningsstatus → Passed</text>
+      <text class="meaning" x="366" y="362">Kommandooutput → Output</text>
+      <text class="condition" x="534" y="424">runGraph sætter state.Result</text>
+      <text class="decision-label" x="366" y="539">Resultat og forsøg</text>
+      <text class="meaning" x="114" y="541">Rapportér fejlen</text>
+      <text class="meaning" x="618" y="541">Kald modellen igen</text>
+      <text class="meaning" x="366" y="664">Afslut opgaven</text>
+      <text class="condition" x="120" y="477">Fejl, grænsen nået</text>
+      <text class="condition" x="612" y="477">Fejl, forsøg tilbage</text>
+      <text class="condition" x="420" y="600">Bestået</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="code" x="366" y="41">runGraph: StepTest</text>
+      <text class="meaning" x="366" y="64">Κλήση tools.Test()</text>
+      <text class="meaning" x="366" y="148">Έναρξη go test στο έργο</text>
+      <text class="condition" x="634" y="218"><tspan x="634" y="208">Αδυναμία</tspan> <tspan x="634" y="228">εκκίνησης του go</tspan></text>
+      <text class="meaning" x="634" y="250">Επιστροφή error</text>
+      <text class="condition" x="366" y="208">Το go test εκτελεί TestSubmitOrder</text>
+      <text class="meaning" x="366" y="231">Αποστολή product_id=americano</text>
+      <text class="meaning" x="366" y="254">Αναμένονται HTTP 200 και americano</text>
+      <text class="condition" x="366" y="316">Το runTests επιστρέφει TestResult</text>
+      <text class="meaning" x="366" y="339">Κατάσταση εξόδου → Passed</text>
+      <text class="meaning" x="366" y="362">Έξοδος εντολής → Output</text>
+      <text class="condition" x="534" y="424">Το runGraph ορίζει state.Result</text>
+      <text class="decision-label" x="366" y="534" style="font-size:12px">Αποτέλεσμα και προσπάθειες</text>
+      <text class="meaning" x="114" y="541">Αναφορά αποτυχίας</text>
+      <text class="meaning" x="618" y="541">Νέα κλήση μοντέλου</text>
+      <text class="meaning" x="366" y="664">Τερματισμός εργασίας</text>
+      <text class="condition" x="120" y="476" style="font-size:14px">Αποτυχία, τέλος προσπαθειών</text>
+      <text class="condition" x="612" y="476" style="font-size:13px">Αποτυχία, απομένει προσπάθεια</text>
+      <text class="condition" x="420" y="600">Επιτυχία</text>
+    </g>
+  </defs>
+  <rect width="732" height="690" fill="#F7F8FA" />
+  <g>
+    <path id="graph-test" class="edge" d="M366 74 V100" />
+    <path id="test-order" class="edge" d="M366 158 V184" />
+    <path id="test-error" class="edge exhausted" d="M536 129 H622 Q634 129 634 141 V184" />
+    <path id="order-result" class="edge" d="M366 266 V292" />
+    <path id="result-route" class="edge" d="M366 374 V470" />
+    <path id="route-failed" class="edge exhausted" d="M249 522 H212" />
+    <path id="route-model" class="edge retry" d="M483 522 H520" />
+    <path id="route-done" class="edge passed" d="M366 574 V616" />
+  </g>
+  <g>
+    <rect class="operation" x="196" y="16" width="340" height="58" rx="10" />
+    <rect class="operation" x="196" y="100" width="340" height="58" rx="10" />
+    <text class="code" x="366" y="125">LocalTools.Test → runTests</text>
+    <rect class="operation" x="552" y="184" width="164" height="82" rx="10" />
+    <rect class="operation" x="196" y="184" width="340" height="82" rx="10" />
+    <rect class="operation" x="196" y="292" width="340" height="82" rx="10" />
+    <path d="M366 470 L483 522 L366 574 L249 522 Z" fill="#FFD93D" />
+    <text class="code" x="366" y="518">afterTest</text>
+    <rect class="operation" x="16" y="493" width="196" height="58" rx="10" />
+    <text class="code" x="114" y="518">StepFailed</text>
+    <rect class="operation" x="520" y="493" width="196" height="58" rx="10" />
+    <text class="code" x="618" y="518">StepModel</text>
+    <rect class="operation" x="268" y="616" width="196" height="58" rx="10" />
+    <text class="code" x="366" y="641">StepDone</text>
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>

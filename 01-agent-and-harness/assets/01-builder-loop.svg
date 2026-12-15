@@ -1,0 +1,502 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="732" height="456" viewBox="0 0 732 456" role="img">
+  <title lang="zh-CN">构建器的写入、测试与修复循环</title>
+  <title lang="en">The builder’s write, test, and repair loop</title>
+  <title lang="ru">Цикл записи, тестирования и исправления конструктора</title>
+  <title lang="de">Der Schreib-, Test- und Reparierzyklus des Builders</title>
+  <title lang="ja">ビルダーの書き込み、テスト、修正のサイクル</title>
+  <title lang="fr">Le cycle d’écriture, de test et de correction du constructeur</title>
+  <title lang="es">El ciclo de escritura, prueba y reparación del constructor</title>
+  <title lang="it">Il ciclo di scrittura, test e riparazione del costruttore</title>
+  <title lang="pt">Ciclo de escrita, teste e correção do construtor</title>
+  <title lang="pl">Cykl zapisu, testowania i naprawy konstruktora</title>
+  <title lang="nl">Het cyclus van schrijven, testen en repareren van de builder</title>
+  <title lang="cs">Cyklus zápisu, testování a opravy konstruktoru</title>
+  <title lang="tr">Yapıcının yazma, test ve düzeltme döngüsü</title>
+  <title lang="id">Siklus penulisan, pengujian, dan perbaikan oleh builder</title>
+  <title lang="vi">Vòng lặp ghi đè, kiểm thử và sửa chữa của trình xây dựng</title>
+  <title lang="ko">빌드러의 쓰기, 테스트, 수정 루프</title>
+  <title lang="sv">Processen för att skapa, testa och åtgärda fel i en konstruktion.</title>
+  <title lang="ar">دورة الكتابة والاختبار والإصلاح في المُنشئ</title>
+  <title lang="uk">Цикл запису, тестування та виправлення конструктора</title>
+  <title lang="ro">Ciclu de scriere, testare și depanare al constructorului.</title>
+  <title lang="fa">چرخه نوشتن، تست و تعمیر ساخت‌کننده</title>
+  <title lang="hu">A létrehozó (build) folyamat, a tesztelés és a hibajavítás ciklusának végrehajtása.</title>
+  <title lang="da">Processen med at oprette, teste og reparere en konstruktion.</title>
+  <title lang="el">Η διαδικασία δημιουργίας, δοκιμής και διόρθωσης του κατασκευασμένου προϊόντος.</title>
+  <desc lang="zh-CN">模型生成代码，工具写入并测试。测试通过向下准备预览；失败且次数用完从判断节点左侧报告未完成；仍能修复从右侧将错误交回模型。</desc>
+  <desc lang="en">The model generates code. The tools write it and test an order. A pass leads down to preview preparation. Failure with no repairs left leads left to a failure report. Otherwise the error returns to the model on the right.</desc>
+  <desc lang="ru">Код для создания модели формируется, инструменты записываются и тестируются. При неудачных тестах, после того как количество попыток исчерпано, информация о неуспехе сообщается с левой стороны узла принятия решений; ошибки можно исправить, передавая их обратно в модель с правой стороны.</desc>
+  <desc lang="de">Das Modell erzeugt den Code, die Tools werden eingeschrieben und getestet. Bei Fehlern wird ein Vorschau angezeigt; wenn das Testen fehlschlägt und die Anzahl der Tests aufgebraucht ist, wird eine Meldung auf der linken Seite des Entscheidungspunkts ausgegeben, dass das Modell noch nicht abgeschlossen ist. Die Fehler können weiterhin auf der rechten Seite an das Modell zurückgegeben werden, damit sie behoben werden können.</desc>
+  <desc lang="ja">モデル生成コードを作成し、ツールで書き込み・テストを行う。テストが成功した場合は下向きにプレビューを準備する。失敗し、回数が尽きた場合は判断ノードの左側から「未完了」と報告される。修正可能な場合は右側からエラーをモデルに戻す。</desc>
+  <desc lang="fr">Le modèle génère le code, l’outil écrit et teste. Le test est validé en prévisualisation descendante ; en cas d’échec et lorsque le nombre de tentatives est épuisé, un rapport indique que l’opération n’est pas terminée du côté gauche du nœud de jugement ; il est possible de corriger les erreurs en renvoyant les problèmes au modèle depuis la droite.</desc>
+  <desc lang="es">Se genera el código del modelo, las herramientas se escriben y se prueban. Las pruebas se realizan con un vistazo previo hacia abajo; si fallan y se agota el número de intentos, se reporta desde la izquierda del nodo de evaluación que no se completó; sin embargo, los errores pueden ser corregidos y devueltos al modelo desde la derecha.</desc>
+  <desc lang="it">Il modello genera il codice, gli strumenti vengono scritti e testati. I test vengono eseguiti in modo preliminare; in caso di fallimento e quando i tentativi sono esauriti, viene segnalato che il processo non è completato dalla parte sinistra del nodo di valutazione; tuttavia, gli errori possono essere corretti riportando il modello sulla parte destra.</desc>
+  <desc lang="pt">O modelo gera o código, as ferramentas são escritas e testadas. Os testes são realizados em etapas; se falhar e o número de tentativas estiver esgotado, o resultado é relatado à esquerda do nó de decisão, indicando que a tarefa não foi concluída. No entanto, os erros podem ser corrigidos, sendo devolvidos ao modelo pelo lado direito.</desc>
+  <desc lang="pl">Model generuje kod, narzędzie zapisywa i testuje. Testy są przeprowadzane poprzez przygotowanie wizualnego prezentu w dół; nieudane testy, po wyczerpaniu liczby prób, są zgłaszane po lewej stronie węzła oceny jako niedoskonałe; błędy nadal można naprawić, oddając je z prawej strony z powrotem do modelu.</desc>
+  <desc lang="nl">Het model genereert de code, de tools worden opgeslagen en getest. Als de test mislukt en het aantal keren is uitgeput, wordt dit gemeld aan de linkerkant van het beoordelingspunt; als het nog steeds kan worden gerepareerd, wordt de fout teruggegeven aan het model via de rechterkant.</desc>
+  <desc lang="cs">Model generuje kód, nástroj zapisuje a testuje. Test proběhne s předstihem směřujícím dolů; pokud selže a počet pokusů se vyčerpá, bude hlášen jako nedokončený z levé strany rozhodovacího uzlu; chyba může být opravena tím, že je vrácena modelu zpět na pravou stranu.</desc>
+  <desc lang="tr">Model için kod üretilir, aracı yazılır ve test edilir. Test, aşağıya doğru önizleme hazırlanmasıyla geçer; başarısız olursa ve sayısı tükenirse, karar düğümünün sol tarafında tamamlanmamış olarak rapor edilir; hala düzeltilebilir, hata sağ taraftan modela geri gönderilir.</desc>
+  <desc lang="id">Kode untuk membuat model dihasilkan, alat ditulis dan diuji. Uji dilakukan dengan menunjukkan tampilan awal; jika gagal dan jumlahnya habis, laporan tentang ketidaksesuaian akan diberikan di sisi kiri node penilaian; kesalahan dapat diperbaiki dengan mengembalikannya ke model dari sisi kanan.</desc>
+  <desc lang="vi">Mô hình tạo ra mã nguồn, công cụ được ghi lại và kiểm thử. Nếu thử nghiệm thất bại và số lần thử đã hết, thông báo sẽ được đưa ra từ bên trái nút phân tích, cho biết rằng việc hoàn thành vẫn chưa xảy ra; tuy nhiên, lỗi có thể được sửa chữa bằng cách gửi lại mô hình từ bên phải.</desc>
+  <desc lang="ko">모델 생성 코드를 작성하고, 도구를 저장하여 테스트합니다. 테스트가 통과되면 미리보기를 준비합니다; 실패하고 횟수가 소진되면 판단 노드 왼쪽에서 완료되지 않았다고 보고됩니다; 여전히 수정 가능하며 오류를 모델로 돌려줍니다.</desc>
+  <desc lang="sv">Kod för att generera modellen, verktyget skrivs in och testas. Testet genomförs genom att visa en förhandsvisning nedåt; om testet misslyckas och antalet försök är slut, rapporteras att det inte har lyckats från den vänstra sidan av "beslutspunkt"; modellen kan fortfarande repareras genom att returnera felet från den högra sidan.</desc>
+  <desc lang="ar">يتم إنشاء الكود الخاص بالنموذج، ويتم كتابة الأدوات وتجربتها. إذا فشلت التجربة وانتهى عدد المرات المسموح بها، يتم الإبلاغ عن ذلك من الجانب الأيسر من العقدة الحكمية؛ أما إذا تم إصلاح الخطأ، فيتم إعادة الخطأ إلى النموذج من الجانب الأيمن.</desc>
+  <desc lang="uk">Модель генерує код, інструмент записує та тестує. Перевірка пройдена, але попередній проміжний варіант не готовий; якщо невдача трапляється і кількість спроб вичерпана, це повідомляється з лівого боку вузла оцінки; помилку можна виправити, повернувши її до моделі з правого боку.</desc>
+  <desc lang="ro">Codul pentru generarea modelului, împreună cu instrumentele aferente, este creat și testat. Testarea se realizează prin simularea procesului de descărcare; în cazul în care testarea eșuează după un număr limitat de încercări, sistemul raportează că nu s-a finalizat încă procesul de descărcare din starea inițială. Totuși, este posibil să se corecteze erorile prin returnarea informațiilor din starea dreaptă către model.</desc>
+  <desc lang="fa">مدل کد تولید می‌کند، ابزارها آن را ثبت و آزمایش می‌کنند. اگر آزمایش موفق نباشد و تعداد آزمایش‌ها تمام شود، این موضوع از سمت چپ گره قضاوت گزارش خواهد شد؛ اما اگر مشکل برطرف شود، اشتباهات را از سمت راست به مدل بازگردانده می‌شوند.</desc>
+  <desc lang="hu">A modell generálására szolgáló kód, valamint a hozzá tartozó eszközök be vannak írva és tesztelve. A tesztelés a "leeresztés" módon történik, ahol előzetes megjelenítést kapunk. Ha a teszt sikertelen, és a lehetőségek ki is merültek, a rendszer azonosítja, hogy a bal oldalon lévő "döntési pont" nem teljesült. Azonban továbbra is lehetséges hibát bevinni a jobb oldalon, és a modellhez visszaküldeni.</desc>
+  <desc lang="da">Kode til at generere modeller, værktøjet er skrevet og testet. Testen gennemføres ved at downloade en forhåndsvisning; hvis testen fejler og der er nået et maksimum antal forsøg, rapporteres fejlen fra den venstre side af det relevante punkt; der er stadig mulighed for at rette fejlen ved at returnere den fra den højre side til modellen.</desc>
+  <desc lang="el">Κώδικας δημιουργίας μοντέλου, εργαλεία και δοκιμές. Οι δοκιμές πραγματοποιούνται με την προβολή των αποτελεσμάτων από το κάτω μέρος. Σε περίπτωση αποτυχίας και εξάντλησης των προσπαθειών, το σύστημα αναφέρει ότι η διαδικασία δεν ολοκληρώθηκε από το σημείο εκκίνησης. Ωστόσο, παραμένει η δυνατότητα διόρθωσης, όπου το σφάλμα μπορεί να διορθωθεί από το δεξί μέρος και να επιστραφεί στο μοντέλο.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1.5 L8 5 L1 8.5" fill="none" stroke="context-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <style>
+      text { text-anchor: middle; fill: #17191D; font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .operation { fill: #FFFFFF; stroke: #C7CCD6; stroke-width: 1.25; }
+      .meaning { fill: #5F6570; font-size: 17px; }
+      .edge { fill: none; stroke: #2244FF; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+      .retry { stroke-dasharray: 7 5; }
+      .exhausted { stroke: #B42318; }
+      .passed { stroke: #10B981; }
+      .condition { font-size: 17px; font-weight: 600; }
+      .decision-label { font-size: 16px; }
+      .localized-labels text { font-family: Arial, sans-serif; }
+      .article-language { display: none; }
+      .article-language:target { display: inline; }
+      .article-language:target ~ switch { display: none; }
+    </style>
+  </defs>
+  <defs>
+    <g id="labels-zh" lang="zh-CN">
+      <text class="condition" x="366" y="47">模型生成或修改代码</text>
+      <text class="condition" x="366" y="123">工具更新项目文件</text>
+      <text class="condition" x="366" y="199">编译并运行下单测试</text>
+      <text class="condition" x="366" y="292">测试结果与</text>
+      <text class="decision-label" x="366" y="315">修复次数</text>
+      <text class="condition" x="366" y="421">准备预览</text>
+      <text class="condition" x="114" y="291">报告未完成</text>
+      <text class="meaning" x="114" y="314">和失败原因</text>
+      <text class="condition" x="618" y="291">把错误交回模型</text>
+      <text class="meaning" x="618" y="314">修复计数加一</text>
+      <text class="condition" x="420" y="374">通过</text>
+      <text class="condition" x="194" y="243">次数用完</text>
+      <text class="condition" x="530" y="243">还能修复</text>
+    </g>
+    <g id="labels-en" lang="en">
+      <text class="condition" x="366" y="47">Generate or revise code</text>
+      <text class="condition" x="366" y="123">Write project files</text>
+      <text class="condition" x="366" y="199">Compile and test order</text>
+      <text class="condition" x="366" y="292">Test result and</text>
+      <text class="decision-label" x="366" y="315">repair count</text>
+      <text class="condition" x="366" y="421">Prepare preview</text>
+      <text class="condition" x="114" y="291">Report failure</text>
+      <text class="meaning" x="114" y="314">and its cause</text>
+      <text class="condition" x="618" y="291">Return error to model</text>
+      <text class="meaning" x="618" y="314">Count one repair</text>
+      <text class="condition" x="420" y="374">Pass</text>
+      <text class="condition" x="194" y="243">Limit reached</text>
+      <text class="condition" x="530" y="243">Can repair</text>
+    </g>
+    <g id="labels-ru" lang="ru" class="localized-labels">
+      <text class="condition" x="366" y="47" style="font-size:16px">Создать или исправить код</text>
+      <text class="condition" x="366" y="123">Записать файлы проекта</text>
+      <text class="condition" x="366" y="199" style="font-size:16px">Собрать и проверить заказ</text>
+      <text class="condition" x="366" y="292" style="font-size:16px">Результат теста и</text>
+      <text class="decision-label" x="366" y="314" style="font-size:14px">число исправлений</text>
+      <text class="condition" x="366" y="421" style="font-size:16px">Подготовить предпросмотр</text>
+      <text class="condition" x="114" y="291">Сообщить о сбое</text>
+      <text class="meaning" x="114" y="314">и его причине</text>
+      <text class="condition" x="618" y="290" style="font-size:14px">Вернуть ошибку модели</text>
+      <text class="meaning" x="618" y="314">Учесть исправление</text>
+      <text class="condition" x="420" y="374">Успех</text>
+      <text class="condition" x="194" y="243">Лимит исчерпан</text>
+      <text class="condition" x="530" y="243" style="font-size:16px">Можно исправить</text>
+    </g>
+    <g id="labels-de" lang="de" class="localized-labels">
+      <text class="condition" x="366" y="47" style="font-size:16px">Code erzeugen oder ändern</text>
+      <text class="condition" x="366" y="123">Projektdateien schreiben</text>
+      <text class="condition" x="366" y="199" style="font-size:16px">Bauen und Bestellung testen</text>
+      <text class="condition" x="366" y="292" style="font-size:16px">Testergebnis und</text>
+      <text class="decision-label" x="366" y="314" style="font-size:13px">Anzahl der Korrekturen</text>
+      <text class="condition" x="366" y="421">Vorschau vorbereiten</text>
+      <text class="condition" x="114" y="291">Fehler melden</text>
+      <text class="meaning" x="114" y="314">und Ursache angeben</text>
+      <text class="condition" x="618" y="290" style="font-size:15px">Fehler ans Modell geben</text>
+      <text class="meaning" x="618" y="314">Korrektur mitzählen</text>
+      <text class="condition" x="420" y="374">Bestanden</text>
+      <text class="condition" x="194" y="243">Limit erreicht</text>
+      <text class="condition" x="530" y="243">Korrektur möglich</text>
+    </g>
+    <g id="labels-ja" lang="ja" class="localized-labels">
+      <text class="condition" x="366" y="47">コードの生成・修正</text>
+      <text class="condition" x="366" y="123">プロジェクトに書き込み</text>
+      <text class="condition" x="366" y="199">ビルドと注文テスト</text>
+      <text class="condition" x="366" y="292">テスト結果と</text>
+      <text class="decision-label" x="366" y="315">修正回数</text>
+      <text class="condition" x="366" y="421">プレビューを準備</text>
+      <text class="condition" x="114" y="291">未完了を報告</text>
+      <text class="meaning" x="114" y="314">失敗理由を添える</text>
+      <text class="condition" x="618" y="291">エラーをモデルへ返す</text>
+      <text class="meaning" x="618" y="314">修正回数を加算</text>
+      <text class="condition" x="420" y="374">成功</text>
+      <text class="condition" x="194" y="243">上限に到達</text>
+      <text class="condition" x="530" y="243">修正可能</text>
+    </g>
+    <g id="labels-fr" lang="fr" class="localized-labels">
+      <text class="condition" x="366" y="47">Générer ou corriger le code</text>
+      <text class="condition" x="366" y="123">Écrire les fichiers du projet</text>
+      <text class="condition" x="366" y="198" style="font-size:14px">Compiler et tester la commande</text>
+      <text class="condition" x="366" y="292" style="font-size:16px">Résultat du test et</text>
+      <text class="decision-label" x="366" y="314" style="font-size:13px">nombre de corrections</text>
+      <text class="condition" x="366" y="421">Préparer l’aperçu</text>
+      <text class="condition" x="114" y="291">Signaler l’échec</text>
+      <text class="meaning" x="114" y="314">et sa cause</text>
+      <text class="condition" x="618" y="289"><tspan x="618" y="279">Renvoyer l’erreur</tspan> <tspan x="618" y="299">au modèle</tspan></text>
+      <text class="meaning" x="618" y="321" style="font-size:16px">Compter une correction</text>
+      <text class="condition" x="420" y="374">Réussi</text>
+      <text class="condition" x="194" y="243">Limite atteinte</text>
+      <text class="condition" x="530" y="242" style="font-size:15px">Correction possible</text>
+    </g>
+    <g id="labels-es" lang="es" class="localized-labels">
+      <text class="condition" x="366" y="47">Generar o corregir código</text>
+      <text class="condition" x="366" y="122" style="font-size:15px">Escribir archivos del proyecto</text>
+      <text class="condition" x="366" y="199" style="font-size:16px">Compilar y probar el pedido</text>
+      <text class="condition" x="366" y="290" style="font-size:12px">Resultado de la prueba</text>
+      <text class="decision-label" x="366" y="314" style="font-size:14px">y número de intentos</text>
+      <text class="condition" x="366" y="421">Preparar vista previa</text>
+      <text class="condition" x="114" y="291">Informar del fallo</text>
+      <text class="meaning" x="114" y="314">y de su causa</text>
+      <text class="condition" x="618" y="290" style="font-size:13px">Devolver el error al modelo</text>
+      <text class="meaning" x="618" y="314">Contar una corrección</text>
+      <text class="condition" x="420" y="374">Éxito</text>
+      <text class="condition" x="194" y="243">Límite alcanzado</text>
+      <text class="condition" x="530" y="243">Se puede corregir</text>
+    </g>
+    <g id="labels-it" lang="it" class="localized-labels">
+      <text class="condition" x="366" y="47">Genera o correggi il codice</text>
+      <text class="condition" x="366" y="123">Scrivi i file del progetto</text>
+      <text class="condition" x="366" y="199">Compila e prova l’ordine</text>
+      <text class="condition" x="366" y="292">Esito del test e</text>
+      <text class="decision-label" x="366" y="314" style="font-size:14px">numero di correzioni</text>
+      <text class="condition" x="366" y="421">Prepara l’anteprima</text>
+      <text class="condition" x="114" y="291">Segnala il fallimento</text>
+      <text class="meaning" x="114" y="314">e la sua causa</text>
+      <text class="condition" x="618" y="289"><tspan x="618" y="279">Rimanda l’errore</tspan> <tspan x="618" y="299">al modello</tspan></text>
+      <text class="meaning" x="618" y="321">Conta una correzione</text>
+      <text class="condition" x="420" y="374">Superato</text>
+      <text class="condition" x="194" y="243">Limite raggiunto</text>
+      <text class="condition" x="530" y="243">Si può correggere</text>
+    </g>
+    <g id="labels-pt" lang="pt" class="localized-labels">
+      <text class="condition" x="366" y="47">Gerar ou corrigir código</text>
+      <text class="condition" x="366" y="123">Gravar arquivos do projeto</text>
+      <text class="condition" x="366" y="199">Compilar e testar o pedido</text>
+      <text class="condition" x="366" y="291" style="font-size:14px">Resultado do teste e</text>
+      <text class="decision-label" x="366" y="314" style="font-size:14px">número de correções</text>
+      <text class="condition" x="366" y="421">Preparar prévia</text>
+      <text class="condition" x="114" y="291">Informar a falha</text>
+      <text class="meaning" x="114" y="314">e sua causa</text>
+      <text class="condition" x="618" y="290" style="font-size:13px">Devolver o erro ao modelo</text>
+      <text class="meaning" x="618" y="314">Contar uma correção</text>
+      <text class="condition" x="420" y="374">Passou</text>
+      <text class="condition" x="194" y="243">Limite atingido</text>
+      <text class="condition" x="530" y="243">Pode corrigir</text>
+    </g>
+    <g id="labels-pl" lang="pl" class="localized-labels">
+      <text class="condition" x="366" y="47">Wygeneruj lub popraw kod</text>
+      <text class="condition" x="366" y="123">Zapisz pliki projektu</text>
+      <text class="condition" x="366" y="198" style="font-size:15px">Zbuduj i sprawdź zamówienie</text>
+      <text class="condition" x="366" y="292">Wynik testu i</text>
+      <text class="decision-label" x="366" y="315">liczba poprawek</text>
+      <text class="condition" x="366" y="421">Przygotuj podgląd</text>
+      <text class="condition" x="114" y="291">Zgłoś niepowodzenie</text>
+      <text class="meaning" x="114" y="314">i jego przyczynę</text>
+      <text class="condition" x="618" y="291" style="font-size:16px">Przekaż błąd modelowi</text>
+      <text class="meaning" x="618" y="314">Zlicz poprawkę</text>
+      <text class="condition" x="420" y="374">Sukces</text>
+      <text class="condition" x="194" y="243">Limit osiągnięty</text>
+      <text class="condition" x="530" y="243" style="font-size:16px">Możliwa poprawka</text>
+    </g>
+    <g id="labels-nl" lang="nl" class="localized-labels">
+      <text class="condition" x="366" y="47">Genereer of herstel code</text>
+      <text class="condition" x="366" y="123">Schrijf projectbestanden</text>
+      <text class="condition" x="366" y="199">Bouw en test de bestelling</text>
+      <text class="condition" x="366" y="292">Testresultaat en</text>
+      <text class="decision-label" x="366" y="314" style="font-size:13px">aantal herstelpogingen</text>
+      <text class="condition" x="366" y="421">Bereid voorbeeld voor</text>
+      <text class="condition" x="114" y="291">Meld de fout</text>
+      <text class="meaning" x="114" y="314">en de oorzaak</text>
+      <text class="condition" x="618" y="290" style="font-size:14px">Geef fout terug aan model</text>
+      <text class="meaning" x="618" y="314">Tel één herstelpoging</text>
+      <text class="condition" x="420" y="374">Geslaagd</text>
+      <text class="condition" x="194" y="243">Limiet bereikt</text>
+      <text class="condition" x="530" y="243">Herstel mogelijk</text>
+    </g>
+    <g id="labels-cs" lang="cs" class="localized-labels">
+      <text class="condition" x="366" y="47">Vytvořit nebo opravit kód</text>
+      <text class="condition" x="366" y="123">Zapsat soubory projektu</text>
+      <text class="condition" x="366" y="198" style="font-size:14px">Sestavit a otestovat objednávku</text>
+      <text class="condition" x="366" y="292">Výsledek testu a</text>
+      <text class="decision-label" x="366" y="315">počet oprav</text>
+      <text class="condition" x="366" y="421">Připravit náhled</text>
+      <text class="condition" x="114" y="291">Ohlásit neúspěch</text>
+      <text class="meaning" x="114" y="314">a jeho příčinu</text>
+      <text class="condition" x="618" y="291">Vrátit chybu modelu</text>
+      <text class="meaning" x="618" y="314">Započítat opravu</text>
+      <text class="condition" x="420" y="374">Úspěch</text>
+      <text class="condition" x="194" y="243">Dosažen limit</text>
+      <text class="condition" x="530" y="243">Lze opravit</text>
+    </g>
+    <g id="labels-tr" lang="tr" class="localized-labels">
+      <text class="condition" x="366" y="47">Kod üret veya düzelt</text>
+      <text class="condition" x="366" y="123">Proje dosyalarını yaz</text>
+      <text class="condition" x="366" y="199">Derle ve siparişi sına</text>
+      <text class="condition" x="366" y="292">Test sonucu ve</text>
+      <text class="decision-label" x="366" y="315">düzeltme sayısı</text>
+      <text class="condition" x="366" y="421">Önizlemeyi hazırla</text>
+      <text class="condition" x="114" y="291">Başarısızlığı bildir</text>
+      <text class="meaning" x="114" y="314">ve nedenini belirt</text>
+      <text class="condition" x="618" y="291">Hatayı modele ilet</text>
+      <text class="meaning" x="618" y="314">Düzeltme sayısını artır</text>
+      <text class="condition" x="420" y="374">Geçti</text>
+      <text class="condition" x="194" y="243">Sınıra ulaşıldı</text>
+      <text class="condition" x="530" y="243">Düzeltilebilir</text>
+    </g>
+    <g id="labels-id" lang="id" class="localized-labels">
+      <text class="condition" x="366" y="47">Buat atau perbaiki kode</text>
+      <text class="condition" x="366" y="123">Tulis berkas proyek</text>
+      <text class="condition" x="366" y="199">Kompilasi dan uji pesanan</text>
+      <text class="condition" x="366" y="291" style="font-size:14px">Hasil pengujian dan</text>
+      <text class="decision-label" x="366" y="315">jumlah perbaikan</text>
+      <text class="condition" x="366" y="421">Siapkan pratinjau</text>
+      <text class="condition" x="114" y="291">Laporkan kegagalan</text>
+      <text class="meaning" x="114" y="314">dan penyebabnya</text>
+      <text class="condition" x="618" y="291">Kirim galat ke model</text>
+      <text class="meaning" x="618" y="314">Hitung satu perbaikan</text>
+      <text class="condition" x="420" y="374">Lulus</text>
+      <text class="condition" x="194" y="243">Batas tercapai</text>
+      <text class="condition" x="530" y="243">Bisa diperbaiki</text>
+    </g>
+    <g id="labels-vi" lang="vi" class="localized-labels">
+      <text class="condition" x="366" y="47">Tạo hoặc sửa mã</text>
+      <text class="condition" x="366" y="123">Ghi tệp dự án</text>
+      <text class="condition" x="366" y="198" style="font-size:15px">Biên dịch và kiểm thử đặt món</text>
+      <text class="condition" x="366" y="291" style="font-size:14px">Kết quả kiểm thử và</text>
+      <text class="decision-label" x="366" y="315">số lần sửa</text>
+      <text class="condition" x="366" y="421">Chuẩn bị bản xem trước</text>
+      <text class="condition" x="114" y="291">Báo chưa hoàn thành</text>
+      <text class="meaning" x="114" y="314">và nêu nguyên nhân</text>
+      <text class="condition" x="618" y="291">Gửi lỗi về mô hình</text>
+      <text class="meaning" x="618" y="314">Tăng số lần sửa</text>
+      <text class="condition" x="420" y="374">Đạt</text>
+      <text class="condition" x="194" y="243">Đã hết lượt</text>
+      <text class="condition" x="530" y="243">Còn lượt sửa</text>
+    </g>
+    <g id="labels-ko" lang="ko" class="localized-labels">
+      <text class="condition" x="366" y="47">코드 생성 또는 수정</text>
+      <text class="condition" x="366" y="123">프로젝트 파일 쓰기</text>
+      <text class="condition" x="366" y="199">빌드 및 주문 테스트</text>
+      <text class="condition" x="366" y="292">테스트 결과와</text>
+      <text class="decision-label" x="366" y="315">수정 횟수</text>
+      <text class="condition" x="366" y="421">미리보기 준비</text>
+      <text class="condition" x="114" y="291">미완료 보고</text>
+      <text class="meaning" x="114" y="314">실패 원인 포함</text>
+      <text class="condition" x="618" y="291">모델에 오류 전달</text>
+      <text class="meaning" x="618" y="314">수정 횟수 증가</text>
+      <text class="condition" x="420" y="374">통과</text>
+      <text class="condition" x="194" y="243">한도 도달</text>
+      <text class="condition" x="530" y="243">수정 가능</text>
+    </g>
+    <g id="labels-sv" lang="sv" class="localized-labels">
+      <text class="condition" x="366" y="47">Skapa eller rätta kod</text>
+      <text class="condition" x="366" y="123">Skriv projektfiler</text>
+      <text class="condition" x="366" y="199" style="font-size:16px">Bygg och testa beställningen</text>
+      <text class="condition" x="366" y="292">Testresultat och</text>
+      <text class="decision-label" x="366" y="315">antal rättningar</text>
+      <text class="condition" x="366" y="421">Förbered förhandsvisning</text>
+      <text class="condition" x="114" y="291">Rapportera felet</text>
+      <text class="meaning" x="114" y="314">och dess orsak</text>
+      <text class="condition" x="618" y="290" style="font-size:15px">Skicka felet till modellen</text>
+      <text class="meaning" x="618" y="314">Räkna en rättning</text>
+      <text class="condition" x="420" y="374">Godkänt</text>
+      <text class="condition" x="194" y="243">Gränsen nådd</text>
+      <text class="condition" x="530" y="243">Kan rättas</text>
+    </g>
+    <g id="labels-ar" lang="ar" class="localized-labels" direction="rtl">
+      <text class="condition" x="366" y="47">توليد الشيفرة أو تعديلها</text>
+      <text class="condition" x="366" y="123">كتابة ملفات المشروع</text>
+      <text class="condition" x="366" y="199">بناء الشيفرة واختبار الطلب</text>
+      <text class="condition" x="366" y="292">نتيجة الاختبار</text>
+      <text class="decision-label" x="366" y="315">وعدد الإصلاحات</text>
+      <text class="condition" x="366" y="421">إعداد المعاينة</text>
+      <text class="condition" x="114" y="291">الإبلاغ عن الفشل</text>
+      <text class="meaning" x="114" y="314">وذكر سببه</text>
+      <text class="condition" x="618" y="291">إرجاع الخطأ إلى النموذج</text>
+      <text class="meaning" x="618" y="314">زيادة عدّاد الإصلاحات</text>
+      <text class="condition" x="420" y="374">نجاح</text>
+      <text class="condition" x="194" y="243">بلوغ الحد</text>
+      <text class="condition" x="530" y="243">يمكن الإصلاح</text>
+    </g>
+    <g id="labels-uk" lang="uk" class="localized-labels">
+      <text class="condition" x="366" y="46" style="font-size:15px">Створити або виправити код</text>
+      <text class="condition" x="366" y="123">Записати файли проєкту</text>
+      <text class="condition" x="366" y="198" style="font-size:13px">Зібрати й перевірити замовлення</text>
+      <text class="condition" x="366" y="292" style="font-size:16px">Результат тесту й</text>
+      <text class="decision-label" x="366" y="314" style="font-size:13px">кількість виправлень</text>
+      <text class="condition" x="366" y="420" style="font-size:13px">Підготувати попередній перегляд</text>
+      <text class="condition" x="114" y="291">Повідомити про збій</text>
+      <text class="meaning" x="114" y="314">та його причину</text>
+      <text class="condition" x="618" y="289"><tspan x="618" y="279">Повернути</tspan> <tspan x="618" y="299">помилку моделі</tspan></text>
+      <text class="meaning" x="618" y="320" style="font-size:15px">Врахувати виправлення</text>
+      <text class="condition" x="420" y="374">Успіх</text>
+      <text class="condition" x="194" y="243">Ліміт вичерпано</text>
+      <text class="condition" x="530" y="243" style="font-size:16px">Можна виправити</text>
+    </g>
+    <g id="labels-ro" lang="ro" class="localized-labels">
+      <text class="condition" x="366" y="46" style="font-size:15px">Generează sau corectează cod</text>
+      <text class="condition" x="366" y="123">Scrie fișierele proiectului</text>
+      <text class="condition" x="366" y="198" style="font-size:14px">Compilează și testează comanda</text>
+      <text class="condition" x="366" y="291" style="font-size:14px">Rezultatul testului și</text>
+      <text class="decision-label" x="366" y="315" style="font-size:15px">numărul de corecții</text>
+      <text class="condition" x="366" y="421">Pregătește previzualizarea</text>
+      <text class="condition" x="114" y="291">Raportează eșecul</text>
+      <text class="meaning" x="114" y="314">și cauza acestuia</text>
+      <text class="condition" x="618" y="289"><tspan x="618" y="279">Retrimite eroarea</tspan> <tspan x="618" y="299">modelului</tspan></text>
+      <text class="meaning" x="618" y="321">Numără o corecție</text>
+      <text class="condition" x="420" y="374">Reușită</text>
+      <text class="condition" x="194" y="243">Limită atinsă</text>
+      <text class="condition" x="530" y="243">Se poate corecta</text>
+    </g>
+    <g id="labels-fa" lang="fa" class="localized-labels" direction="rtl">
+      <text class="condition" x="366" y="47">تولید یا اصلاح کد</text>
+      <text class="condition" x="366" y="123">نوشتن فایل‌های پروژه</text>
+      <text class="condition" x="366" y="199">ساخت و آزمون سفارش</text>
+      <text class="condition" x="366" y="292">نتیجهٔ آزمون و</text>
+      <text class="decision-label" x="366" y="315">تعداد اصلاح‌ها</text>
+      <text class="condition" x="366" y="421">آماده‌سازی پیش‌نمایش</text>
+      <text class="condition" x="114" y="291">گزارش شکست</text>
+      <text class="meaning" x="114" y="314">و علت آن</text>
+      <text class="condition" x="618" y="291">بازگرداندن خطا به مدل</text>
+      <text class="meaning" x="618" y="314">افزایش شمار اصلاح‌ها</text>
+      <text class="condition" x="420" y="374">موفق</text>
+      <text class="condition" x="194" y="243">رسیدن به حد</text>
+      <text class="condition" x="530" y="243">اصلاح ممکن است</text>
+    </g>
+    <g id="labels-hu" lang="hu" class="localized-labels">
+      <text class="condition" x="366" y="47">Kódírás vagy javítás</text>
+      <text class="condition" x="366" y="123">Projektfájlok írása</text>
+      <text class="condition" x="366" y="199">Fordítás és rendelésteszt</text>
+      <text class="condition" x="366" y="291" style="font-size:13px">A teszt eredménye és</text>
+      <text class="decision-label" x="366" y="315">a javítások száma</text>
+      <text class="condition" x="366" y="421">Előnézet előkészítése</text>
+      <text class="condition" x="114" y="291">A hiba jelzése</text>
+      <text class="meaning" x="114" y="314">az okával együtt</text>
+      <text class="condition" x="618" y="289"><tspan x="618" y="279">Hiba visszaadása</tspan> <tspan x="618" y="299">a modellnek</tspan></text>
+      <text class="meaning" x="618" y="321" style="font-size:16px">Egy javítás elszámolása</text>
+      <text class="condition" x="420" y="374">Siker</text>
+      <text class="condition" x="194" y="243">A korlát elérve</text>
+      <text class="condition" x="530" y="243">Javítható</text>
+    </g>
+    <g id="labels-da" lang="da" class="localized-labels">
+      <text class="condition" x="366" y="47">Generér eller ret kode</text>
+      <text class="condition" x="366" y="123">Skriv projektfiler</text>
+      <text class="condition" x="366" y="199">Byg og test bestillingen</text>
+      <text class="condition" x="366" y="292">Testresultat og</text>
+      <text class="decision-label" x="366" y="315">antal rettelser</text>
+      <text class="condition" x="366" y="421">Klargør forhåndsvisning</text>
+      <text class="condition" x="114" y="291">Rapportér fejlen</text>
+      <text class="meaning" x="114" y="314">og dens årsag</text>
+      <text class="condition" x="618" y="290" style="font-size:15px">Send fejlen til modellen</text>
+      <text class="meaning" x="618" y="314">Tæl én rettelse</text>
+      <text class="condition" x="420" y="374">Bestået</text>
+      <text class="condition" x="194" y="243">Grænsen nået</text>
+      <text class="condition" x="530" y="243">Kan rettes</text>
+    </g>
+    <g id="labels-el" lang="el" class="localized-labels">
+      <text class="condition" x="366" y="46" style="font-size:15px">Παραγωγή ή διόρθωση κώδικα</text>
+      <text class="condition" x="366" y="123">Εγγραφή αρχείων έργου</text>
+      <text class="condition" x="366" y="197" style="font-size:12px">Μεταγλώττιση και δοκιμή παραγγελίας</text>
+      <text class="condition" x="366" y="291" style="font-size:14px">Αποτέλεσμα δοκιμής</text>
+      <text class="decision-label" x="366" y="314" style="font-size:12px">και πλήθος διορθώσεων</text>
+      <text class="condition" x="366" y="420" style="font-size:14px">Προετοιμασία προεπισκόπησης</text>
+      <text class="condition" x="114" y="291">Αναφορά αποτυχίας</text>
+      <text class="meaning" x="114" y="314">και της αιτίας της</text>
+      <text class="condition" x="618" y="288" style="font-size:15px"><tspan x="618" y="278">Επιστροφή σφάλματος</tspan> <tspan x="618" y="298">στο μοντέλο</tspan></text>
+      <text class="meaning" x="618" y="320" style="font-size:15px">Καταμέτρηση διόρθωσης</text>
+      <text class="condition" x="420" y="374">Επιτυχία</text>
+      <text class="condition" x="194" y="242" style="font-size:15px">Εξαντλήθηκε το όριο</text>
+      <text class="condition" x="530" y="243">Δυνατή διόρθωση</text>
+    </g>
+  </defs>
+  <rect width="732" height="456" fill="#F7F8FA" />
+  <g>
+    <path id="model-write" class="edge" d="M366 66 V92" />
+    <path id="write-test" class="edge" d="M366 142 V168" />
+    <path id="test-route" class="edge" d="M366 218 V244" />
+    <path id="route-preview" class="edge passed" d="M366 348 V390" />
+    <path id="route-report" class="edge exhausted" d="M249 296 H212" />
+    <path id="route-repair" class="edge retry" d="M483 296 H520" />
+    <path id="repair-model" class="edge retry" d="M618 258 V53 Q618 41 606 41 H490" />
+  </g>
+  <g>
+    <rect class="operation" x="242" y="16" width="248" height="50" rx="10" />
+    <rect class="operation" x="242" y="92" width="248" height="50" rx="10" />
+    <rect class="operation" x="242" y="168" width="248" height="50" rx="10" />
+    <path d="M366 244 L483 296 L366 348 L249 296 Z" fill="#FFD93D" />
+    <rect class="operation" x="242" y="390" width="248" height="50" rx="10" />
+    <rect class="operation" x="16" y="258" width="196" height="76" rx="10" />
+    <rect class="operation" x="520" y="258" width="196" height="76" rx="10" />
+  </g>
+  <use id="zh" class="article-language" href="#labels-zh" />
+  <use id="en" class="article-language" href="#labels-en" />
+  <use id="ru" class="article-language" href="#labels-ru" />
+  <use id="de" class="article-language" href="#labels-de" />
+  <use id="ja" class="article-language" href="#labels-ja" />
+  <use id="fr" class="article-language" href="#labels-fr" />
+  <use id="es" class="article-language" href="#labels-es" />
+  <use id="it" class="article-language" href="#labels-it" />
+  <use id="pt" class="article-language" href="#labels-pt" />
+  <use id="pl" class="article-language" href="#labels-pl" />
+  <use id="nl" class="article-language" href="#labels-nl" />
+  <use id="cs" class="article-language" href="#labels-cs" />
+  <use id="tr" class="article-language" href="#labels-tr" />
+  <use id="id" class="article-language" href="#labels-id" />
+  <use id="vi" class="article-language" href="#labels-vi" />
+  <use id="ko" class="article-language" href="#labels-ko" />
+  <use id="sv" class="article-language" href="#labels-sv" />
+  <use id="ar" class="article-language" href="#labels-ar" />
+  <use id="uk" class="article-language" href="#labels-uk" />
+  <use id="ro" class="article-language" href="#labels-ro" />
+  <use id="fa" class="article-language" href="#labels-fa" />
+  <use id="hu" class="article-language" href="#labels-hu" />
+  <use id="da" class="article-language" href="#labels-da" />
+  <use id="el" class="article-language" href="#labels-el" />
+  <switch>
+    <use systemLanguage="zh" href="#labels-zh" />
+    <use systemLanguage="ru" href="#labels-ru" />
+    <use systemLanguage="de" href="#labels-de" />
+    <use systemLanguage="ja" href="#labels-ja" />
+    <use systemLanguage="fr" href="#labels-fr" />
+    <use systemLanguage="es" href="#labels-es" />
+    <use systemLanguage="it" href="#labels-it" />
+    <use systemLanguage="pt" href="#labels-pt" />
+    <use systemLanguage="pl" href="#labels-pl" />
+    <use systemLanguage="nl" href="#labels-nl" />
+    <use systemLanguage="cs" href="#labels-cs" />
+    <use systemLanguage="tr" href="#labels-tr" />
+    <use systemLanguage="id" href="#labels-id" />
+    <use systemLanguage="vi" href="#labels-vi" />
+    <use systemLanguage="ko" href="#labels-ko" />
+    <use systemLanguage="sv" href="#labels-sv" />
+    <use systemLanguage="ar" href="#labels-ar" />
+    <use systemLanguage="uk" href="#labels-uk" />
+    <use systemLanguage="ro" href="#labels-ro" />
+    <use systemLanguage="fa" href="#labels-fa" />
+    <use systemLanguage="hu" href="#labels-hu" />
+    <use systemLanguage="da" href="#labels-da" />
+    <use systemLanguage="el" href="#labels-el" />
+    <use systemLanguage="en" href="#labels-en" />
+    <use href="#labels-en" />
+  </switch>
+</svg>
